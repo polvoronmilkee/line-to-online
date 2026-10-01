@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Cubao";
+  src: url("../assets/fonts/cubao-free-regular.otf") format("opentype");
+  font-style: normal;
+  font-display: swap;
+  font-color: #e87229;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    @apply font-display tracking-wider;
+  }
+}
