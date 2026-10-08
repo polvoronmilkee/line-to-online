@@ -79,8 +79,7 @@ export default function VerifyEmail() {
     return (
       <AuthLayout title="You're all set!" subtitle="Your email is verified and your account is ready.">
         {notice && <p className="mb-4 text-sm text-lto-orange">{notice}</p>}
-        {/* TODO: go to the student home page once it exists. */}
-        <Button to="/" replace>
+        <Button to="/home" replace>
           Continue
         </Button>
       </AuthLayout>
