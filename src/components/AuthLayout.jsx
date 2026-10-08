@@ -39,12 +39,12 @@ export default function AuthLayout({ title, subtitle, children }) {
             </svg>
           </button>
 
-          <header className="mt-10 lg:mt-8">
-            <h1 className="text-4xl text-lto-orange sm:text-5xl">{title}</h1>
+          <header className="mt-8 lg:mt-6">
+            <h1 className="text-4xl leading-[0.95] text-lto-orange sm:text-5xl">{title}</h1>
             <p className="mt-1 text-xs text-lto-orange sm:text-sm">{subtitle}</p>
           </header>
 
-          <div className="mt-10 flex flex-1 flex-col">{children}</div>
+          <div className="mt-8 flex flex-1 flex-col">{children}</div>
         </div>
       </main>
     </div>
