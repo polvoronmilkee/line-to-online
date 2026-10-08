@@ -1,0 +1,55 @@
+import { useId, useState } from 'react'
+
+const inputClasses =
+  'w-full rounded-xl border-[1.5px] border-lto-orange/50 bg-transparent px-4 py-3.5 text-sm text-lto-black placeholder:text-lto-orange/60 transition focus:border-lto-orange focus:outline-none focus:ring-2 focus:ring-lto-orange/20 sm:text-base'
+
+export default function TextField({ label, type = 'text', ...props }) {
+  const id = useId()
+  const [visible, setVisible] = useState(false)
+  const isPassword = type === 'password'
+
+  return (
+    <div className="relative">
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <input
+        id={id}
+        type={isPassword && visible ? 'text' : type}
+        placeholder={label}
+        className={`${inputClasses} ${isPassword ? 'pr-12' : ''}`}
+        {...props}
+      />
+      {isPassword && (
+        <button
+          type="button"
+          onClick={() => setVisible((v) => !v)}
+          aria-label={visible ? 'Hide password' : 'Show password'}
+          className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-lto-orange/70 hover:text-lto-orange"
+        >
+          <EyeIcon off={visible} />
+        </button>
+      )}
+    </div>
+  )
+}
+
+function EyeIcon({ off }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+      {off && <path d="M3 3l18 18" />}
+    </svg>
+  )
+}

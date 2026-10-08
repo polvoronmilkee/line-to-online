@@ -1,15 +1,17 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import GetStarted from './pages/GetStarted.jsx'
+import Login from './pages/Login.jsx'
+import SignUp from './pages/SignUp.jsx'
+
 export default function App() {
   return (
-    <div style={{ padding: '2rem' }}>
-      <h1 style={{ fontFamily: 'Cubao', fontSize: '3rem', color: '#e87229', letterSpacing: '0.03em' }}>
-        Cubao — Line to Online
-      </h1>
-      <h1 style={{ fontFamily: 'Poppins', fontSize: '3rem' }}>
-        Poppins — Line to Online
-      </h1>
-      <h1 style={{ fontFamily: 'Times New Roman', fontSize: '3rem' }}>
-        Times New Roman (control)
-      </h1>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<GetStarted />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }

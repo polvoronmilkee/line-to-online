@@ -1,25 +1,32 @@
+@import "tailwindcss";
+
 @font-face {
   font-family: "Cubao";
   src: url("../assets/fonts/cubao-free-regular.otf") format("opentype");
   font-style: normal;
   font-display: swap;
-  font-color: #e87229;
 }
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cubao", "Poppins", sans-serif;
+
+  --color-lto-orange: #DE6E27; /* Primary action color (buttons, highlights) */
+  --color-lto-peach: #FFF0E2;  /* Secondary background / accents */
+  --color-lto-navy: #444776;   /* accents / dark UI elements */
+  --color-lto-cream: #FBF8EF;  /* Main page background */
+  --color-lto-black: #000000;  /* High-contrast text / borders */
+}
 
 @layer base {
   body {
-    @apply font-sans;
+    @apply font-sans bg-lto-cream;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display;
     @apply font-display tracking-wider;
   }
 }
