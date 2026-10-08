@@ -1,19 +1,73 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router'
 import AuthLayout from '../components/AuthLayout.jsx'
+import { useSession } from '../hooks/useSession.js'
 import Button from '../components/Button.jsx'
 import OrDivider from '../components/OrDivider.jsx'
 import TextField from '../components/TextField.jsx'
+import { setRememberMe } from '../utils/supabaseClient.js'
+import { getProfile, resendSignUpOtp, signIn, signOut } from '../services/authService.js'
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export default function Login() {
+  const navigate = useNavigate()
+  const session = useSession()
   const [searchParams] = useSearchParams()
   const isVendor = searchParams.get('as') === 'vendor'
-  const [identifier, setIdentifier] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [fieldErrors, setFieldErrors] = useState({})
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  function handleSubmit(event) {
+  // Already logged in. Skipped mid-submit so the role check below can finish.
+  if (session && !submitting) return <Navigate to="/home" replace />
+
+  async function handleSubmit(event) {
     event.preventDefault()
-    // TODO: sign in with Supabase once the auth schema is ready.
+    setError('')
+
+    const cleanEmail = email.trim().toLowerCase()
+    const errors = {}
+    if (!cleanEmail) errors.email = 'This field is required'
+    else if (!EMAIL.test(cleanEmail)) errors.email = 'Enter a valid email address'
+    if (!password) errors.password = 'This field is required'
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors)
+      return
+    }
+    setFieldErrors({})
+
+    setSubmitting(true)
+    try {
+      setRememberMe(true)
+      const user = await signIn({ email: cleanEmail, password })
+      const profile = await getProfile(user.id).catch(() => null)
+
+      if (isVendor && profile?.role !== 'vendor') {
+        await signOut()
+        setError('This is not a vendor account. Log in as a student instead.')
+        setSubmitting(false)
+        return
+      }
+      navigate('/home', { replace: true })
+    } catch (err) {
+      if (err.code === 'email_not_confirmed') {
+        // Signed up but never entered the code: send a fresh one.
+        await resendSignUpOtp(cleanEmail).catch(() => {})
+        navigate('/verify-email', { state: { email: cleanEmail } })
+        return
+      }
+      setError(
+        err.code === 'invalid_credentials' ? 'Incorrect email or password.' : err.message,
+      )
+      setSubmitting(false)
+    }
+  }
+
+  function clearError(field) {
+    setFieldErrors((errs) => ({ ...errs, [field]: undefined }))
   }
 
   return (
@@ -25,22 +79,28 @@ export default function Login() {
           : 'Log in to your Line To Online account'
       }
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         <TextField
-          label={isVendor ? 'Vendor Email' : 'Student ID / School Email'}
-          type={isVendor ? 'email' : 'text'}
-          autoComplete="username"
-          value={identifier}
-          onChange={(e) => setIdentifier(e.target.value)}
-          required
+          label={isVendor ? 'Vendor Email' : 'School Email'}
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value)
+            clearError('email')
+          }}
+          error={fieldErrors.email}
         />
         <TextField
           label="Password"
           type="password"
           autoComplete="current-password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
+          onChange={(e) => {
+            setPassword(e.target.value)
+            clearError('password')
+          }}
+          error={fieldErrors.password}
         />
         <div className="-mt-1 flex justify-end">
           {/* TODO: point to the password reset flow. */}
@@ -49,8 +109,14 @@ export default function Login() {
           </button>
         </div>
 
-        <Button type="submit" className="mt-4">
-          Log In
+        {error && (
+          <p role="alert" className="text-sm text-red-600">
+            {error}
+          </p>
+        )}
+
+        <Button type="submit" disabled={submitting} className="mt-4">
+          {submitting ? 'Logging in…' : 'Log In'}
         </Button>
       </form>
 

@@ -36,6 +36,27 @@ export async function resendSignUpOtp(email) {
   if (error) throw error
 }
 
+export async function signIn({ email, password }) {
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+  if (error) throw error
+  return data.user
+}
+
+export async function signOut() {
+  const { error } = await supabase.auth.signOut()
+  if (error) throw error
+}
+
+export async function getProfile(userId) {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('role, full_name, avatar_url')
+    .eq('id', userId)
+    .single()
+  if (error) throw error
+  return data
+}
+
 // The chosen photo waits here between the sign-up and verify pages, because
 // the upload needs the session that only exists after verification.
 let pendingAvatar = null
