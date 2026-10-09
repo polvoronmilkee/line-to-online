@@ -47,7 +47,7 @@ export default function Login() {
 
       if (isVendor && profile?.role !== 'vendor') {
         await signOut()
-        setError('This is not a vendor account. Log in as a student instead.')
+        setError('This is not a vendor account. Log in as a CPU Customer instead.')
         setSubmitting(false)
         return
       }
@@ -81,7 +81,7 @@ export default function Login() {
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         <TextField
-          label={isVendor ? 'Vendor Email' : 'School Email'}
+          label={isVendor ? 'Vendor Email' : 'CPU Email'}
           type="email"
           autoComplete="email"
           value={email}
@@ -103,10 +103,13 @@ export default function Login() {
           error={fieldErrors.password}
         />
         <div className="-mt-1 flex justify-end">
-          {/* TODO: point to the password reset flow. */}
-          <button type="button" className="text-xs font-medium text-lto-black hover:underline sm:text-sm">
+          <Link
+            to="/forgot-password"
+            state={{ email: email.trim() }}
+            className="text-xs font-medium text-lto-black hover:underline sm:text-sm"
+          >
             Forgot password?
-          </button>
+          </Link>
         </div>
 
         {error && (
@@ -123,7 +126,7 @@ export default function Login() {
       <OrDivider />
 
       <Button to={isVendor ? '/login' : '/login?as=vendor'} variant="outline" replace>
-        {isVendor ? 'Continue as Student' : 'Continue as Vendor'}
+        {isVendor ? 'Continue as CPU Customer' : 'Continue as Vendor'}
       </Button>
 
       <p className="mt-auto pt-10 text-center text-xs text-lto-orange sm:text-sm lg:mt-10 lg:pt-0">

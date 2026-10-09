@@ -1,5 +1,10 @@
 import { supabase } from '../utils/supabaseClient.js'
 
+// Must match "Email OTP Length" in Supabase (Authentication → Providers → Email).
+export const OTP_LENGTH = 8
+// Supabase allows one email per address every 60 seconds by default.
+export const RESEND_COOLDOWN = 60
+
 export class EmailExistsError extends Error {
   constructor() {
     super('This email is already registered')
@@ -33,6 +38,25 @@ export async function verifyEmailOtp({ email, token }) {
 
 export async function resendSignUpOtp(email) {
   const { error } = await supabase.auth.resend({ type: 'signup', email })
+  if (error) throw error
+}
+
+// Password reset, step 1: email a one-time code. Supabase doesn't say whether
+// the email has an account, so this succeeds either way.
+export async function sendPasswordResetOtp(email) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email)
+  if (error) throw error
+}
+
+// Step 2: check the code. This signs the user in so step 3 can change the password.
+export async function verifyPasswordResetOtp({ email, token }) {
+  const { error } = await supabase.auth.verifyOtp({ email, token, type: 'recovery' })
+  if (error) throw error
+}
+
+// Step 3: set the new password on the signed-in user.
+export async function updatePassword(password) {
+  const { error } = await supabase.auth.updateUser({ password })
   if (error) throw error
 }
 

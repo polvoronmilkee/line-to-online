@@ -6,7 +6,7 @@ import TextField from '../components/TextField.jsx'
 import { setRememberMe } from '../utils/supabaseClient.js'
 import { EmailExistsError, setPendingAvatar, signUpStudent } from '../services/authService.js'
 
-const MAX_PHOTO_MB = 2
+const MAX_PHOTO_MB = 5
 const CPU_EMAIL = /^[^\s@]+@cpu\.edu\.ph$/i
 const PH_MOBILE = /^(\+63|0)9\d{9}$/
 const MIN_PASSWORD = 8

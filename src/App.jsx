@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AuthProvider, GuestOnly, RequireAuth } from './components/AuthProvider.jsx'
+import ForgotPassword from './pages/ForgotPassword.jsx'
 import GetStarted from './pages/GetStarted.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
@@ -16,6 +17,8 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<GuestOnly><SignUp /></GuestOnly>} />
           <Route path="/verify-email" element={<VerifyEmail />} />
+          {/* Not GuestOnly: verifying the reset code signs the user in mid-flow. */}
+          <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/home" element={<RequireAuth><Home /></RequireAuth>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
