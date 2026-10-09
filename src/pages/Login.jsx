@@ -103,10 +103,13 @@ export default function Login() {
           error={fieldErrors.password}
         />
         <div className="-mt-1 flex justify-end">
-          {/* TODO: point to the password reset flow. */}
-          <button type="button" className="text-xs font-medium text-lto-black hover:underline sm:text-sm">
+          <Link
+            to="/forgot-password"
+            state={{ email: email.trim() }}
+            className="text-xs font-medium text-lto-black hover:underline sm:text-sm"
+          >
             Forgot password?
-          </button>
+          </Link>
         </div>
 
         {error && (

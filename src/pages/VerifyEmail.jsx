@@ -4,16 +4,13 @@ import AuthLayout from '../components/AuthLayout.jsx'
 import Button from '../components/Button.jsx'
 import OtpInput from '../components/OtpInput.jsx'
 import {
+  OTP_LENGTH,
+  RESEND_COOLDOWN,
   resendSignUpOtp,
   takePendingAvatar,
   uploadAvatar,
   verifyEmailOtp,
 } from '../services/authService.js'
-
-// Must match "Email OTP Length" in Supabase (Authentication → Providers → Email).
-const OTP_LENGTH = 8
-// Supabase allows one email per address every 60 seconds by default.
-const RESEND_COOLDOWN = 60
 
 export default function VerifyEmail() {
   const email = useLocation().state?.email
