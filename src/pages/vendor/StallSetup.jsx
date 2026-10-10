@@ -117,8 +117,8 @@ export default function StallSetupPage() {
 
   return (
     <div className="min-h-screen bg-[#FBF8F0] pb-10 text-neutral-700">
-      <header className="bg-[#FF9A5C] px-5 pb-6 pt-8 md:px-10">
-        <h1 className="mx-auto max-w-5xl font-display text-3xl leading-tight text-white md:text-4xl">
+      <header className="bg-lto-orange px-5 pb-6 pt-8 md:px-10">
+        <h1 className="mx-auto max-w-5xl font-display mt-10 text-4xl leading-tight text-white md:text-4xl">
           DIGITAL STALL CUSTOMIZATION
         </h1>
       </header>
