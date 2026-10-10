@@ -19,7 +19,7 @@ export default function StallDetails() {
   const pickLocation = () => {} // TODO: department & building picker
   const openNotifications = () => {} // TODO: notifications page
   const handleNavigate = () => {} // TODO: favorites, search, cart and profile pages
-  const selectFood = () => {} // TODO: food details page
+  const selectFood = (item) => navigate(`/stall/${id}/food/${item.id}`)
 
   async function handleLogout() {
     await signOut()
