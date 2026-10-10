@@ -212,7 +212,7 @@ export default function StallProfile({
         {/* Cards: status, hours, theme on mobile; 2 columns on md+ */}
         <div className="mt-4 grid gap-4 md:mt-6 md:grid-cols-[1fr_2fr] md:items-start md:gap-6">
           <div className="md:col-start-1 md:row-start-1">
-            <StatusCard isOpen={stall.is_open_manual} onToggle={onToggleOpen} />
+            <StatusCard isOpen={stall.is_open} onToggle={onToggleOpen} />
           </div>
           <HoursCard rows={rows} closure={nextClosure(closures)} onOpen={onOpenHours} />
           <div className="md:col-start-1 md:row-start-2">
