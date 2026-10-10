@@ -66,9 +66,10 @@ export async function signIn({ email, password }) {
   return data.user
 }
 
+// Supabase removes the session from this device even when the sign-out
+// request fails (e.g. offline), so the user is logged out either way.
 export async function signOut() {
-  const { error } = await supabase.auth.signOut()
-  if (error) throw error
+  await supabase.auth.signOut()
 }
 
 export async function getProfile(userId) {
