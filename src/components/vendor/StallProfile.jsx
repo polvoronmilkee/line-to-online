@@ -1,4 +1,5 @@
-import { PencilLine, ChevronRight } from "lucide-react";
+import { PencilLine, ChevronRight, ChevronLeft } from "lucide-react";
+import { Link } from "react-router";
 
 const NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const ORDER = [1, 2, 3, 4, 5, 6, 0]; // Mon -> Sun (day_of_week: 0 = Sunday)
@@ -94,24 +95,24 @@ function StatusCard({ isOpen, onToggle }) {
   );
 }
 
-function ThemeCard({ color, onChange }) {
-  return (
-    <section className="flex items-center gap-3 rounded-2xl border border-neutral-300 bg-white p-4 md:px-5">
-      <span className="h-9 w-9 rounded-full" style={{ backgroundColor: color || "#FF8F4A" }} />
-      <div className="flex-1">
-        <p className="text-sm font-semibold">Theme color</p>
-        <p className="text-xs text-neutral-500">{color || "#FF8F4A"}</p>
-      </div>
-      <button
-        type="button"
-        onClick={onChange}
-        className="h-11 rounded-xl border border-[#C2571A] px-4 text-sm text-[#C2571A]"
-      >
-        Change
-      </button>
-    </section>
-  );
-}
+// function ThemeCard({ color, onChange }) {
+//   return (
+//     <section className="flex items-center gap-3 rounded-2xl border border-neutral-300 bg-white p-4 md:px-5">
+//       <span className="h-9 w-9 rounded-full" style={{ backgroundColor: color || "#DE6E27" }} />
+//       <div className="flex-1">
+//         <p className="text-sm font-semibold">Theme color</p>
+//         <p className="text-xs text-neutral-500">{color || "#FF8F4A"}</p>
+//       </div>
+//       <button
+//         type="button"
+//         onClick={onChange}
+//         className="h-11 rounded-xl border border-[#C2571A] px-4 text-sm text-[#C2571A]"
+//       >
+//         Change
+//       </button>
+//     </section>
+//   );
+// }
 
 function HoursCard({ rows, closure, onOpen }) {
   const summary = summarize(rows);
@@ -168,15 +169,18 @@ export default function StallProfile({
   onToggleOpen,
   onEditStall,
   onOpenHours,       
-  onChangeTheme,
+  // onChangeTheme,
 }) {
   const rows = buildRows(hours);
 
   return (
     <div className="min-h-screen bg-[#FBF8F0] pb-12 text-neutral-700">
       {/* Mobile title band */}
-      <div className="h-36 bg-[#FF9A5C] px-5 pt-7 md:hidden">
-        {/* <h1 className="font-display text-2xl leading-tight text-white">MY STALL</h1> */}
+      <div className="h-36 bg-lto-orange px-5 pt-7 md:h-auto md:bg-transparent md:px-6 md:pt-5">
+        <Link to="/home" aria-label="Back to home" className="mb-2 inline-flex items-center gap-1 text-sm text-white md:text-[#C2571A]">
+          <ChevronLeft className="h-10" />
+          <span>Home</span>
+        </Link>
       </div>
 
       <div className="mx-auto max-w-5xl px-5 md:px-6 md:pt-6">
@@ -188,15 +192,15 @@ export default function StallProfile({
         </div>
 
         {/* Logo + name + edit */}
-        <div className="-mt-9 flex items-end gap-3 md:-mt-11 md:gap-4 md:px-6">
+        <div className="-mt-10 flex items-end gap-3 md:-mt-11 md:gap-4 md:px-6">
           <div className="h-19 w-19 shrink-0 overflow-hidden rounded-2xl border-4 border-[#FBF8F0] bg-[#C2571A] md:h-26 md:w-26 md:border-[5px]">
             {stall.logo_url && (
               <img src={stall.logo_url} alt={`${stall.name} logo`} className="h-full w-full object-cover" />
             )}
           </div>
           <div className="min-w-0 flex-1 pb-0.5 md:pb-1.5">
-            <h2 className="truncate text-xl font-semibold md:text-3xl">{stall.name}</h2>
-            {stall.tagline && <p className="truncate text-sm text-neutral-500">{stall.tagline}</p>}
+            <h2 className="truncate text-2xl font-semibold md:text-3xl">{stall.name}</h2>
+            {stall.description && <p className="truncate text-sm text-neutral-500">{stall.description}</p>}
           </div>
           <button
             type="button"
@@ -215,9 +219,6 @@ export default function StallProfile({
             <StatusCard isOpen={stall.is_open} onToggle={onToggleOpen} />
           </div>
           <HoursCard rows={rows} closure={nextClosure(closures)} onOpen={onOpenHours} />
-          <div className="md:col-start-1 md:row-start-2">
-            <ThemeCard color={stall.theme_color} onChange={onChangeTheme} />
-          </div>
         </div>
       </div>
     </div>
