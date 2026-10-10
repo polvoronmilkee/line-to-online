@@ -6,6 +6,8 @@ import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import SignUp from './pages/SignUp.jsx'
 import VerifyEmail from './pages/VerifyEmail.jsx'
+import StallProfilePage from './pages/vendor/StallProfile.jsx'
+import StallSetupPage from './pages/vendor/StallSetup.jsx'
 
 export default function App() {
   return (
@@ -20,6 +22,8 @@ export default function App() {
           {/* Not GuestOnly: verifying the reset code signs the user in mid-flow. */}
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/home" element={<RequireAuth><Home /></RequireAuth>} />
+          <Route path="/vendor/profile" element={<RequireAuth><StallProfilePage /></RequireAuth>} />
+          <Route path="/vendor/setup" element={<RequireAuth><StallSetupPage /></RequireAuth>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

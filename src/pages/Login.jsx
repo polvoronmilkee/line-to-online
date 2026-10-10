@@ -5,7 +5,7 @@ import { useSession } from '../hooks/useSession.js'
 import Button from '../components/Button.jsx'
 import OrDivider from '../components/OrDivider.jsx'
 import TextField from '../components/TextField.jsx'
-import { setRememberMe } from '../utils/supabaseClient.js'
+import { setRememberMe, supabase } from '../utils/supabaseClient.js'
 import { getProfile, resendSignUpOtp, signIn, signOut } from '../services/authService.js'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -51,6 +51,15 @@ export default function Login() {
         setSubmitting(false)
         return
       }
+
+      const { data: stallRow, error: stallError } = await supabase
+        .from('stalls')
+        .select('id')
+        .eq('owner_id', user.id)
+        .maybeSingle()
+
+      if (isVendor && stallError) throw stallError
+      if (isVendor) return navigate(stallRow ? '/home' : '/vendor/setup', { replace: true })
       navigate('/home', { replace: true })
     } catch (err) {
       if (err.code === 'email_not_confirmed') {
