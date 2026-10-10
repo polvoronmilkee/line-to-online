@@ -34,7 +34,15 @@ export default function Home() {
       <p className="mt-2 text-sm text-lto-orange">
         You&apos;re logged in as a {role}. The {role} home page is coming soon.
       </p>
-      <div className="mt-10 w-full max-w-xs">
+      <div className="mt-10 flex w-full max-w-xs flex-col gap-3">
+        {role === 'vendor' && (
+          <>
+            <Button to="/vendor/menu">Manage menu</Button>
+            <Button to="/vendor/profile" variant="outline">
+              Stall profile
+            </Button>
+          </>
+        )}
         <Button variant="outline" onClick={handleLogout}>
           Log Out
         </Button>

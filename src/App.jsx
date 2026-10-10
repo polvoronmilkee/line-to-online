@@ -6,6 +6,8 @@ import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import SignUp from './pages/SignUp.jsx'
 import VerifyEmail from './pages/VerifyEmail.jsx'
+import MenuItemForm from './pages/vendor/MenuItemForm.jsx'
+import MenuManagement from './pages/vendor/MenuManagement.jsx'
 import StallProfilePage from './pages/vendor/StallProfile.jsx'
 import StallSetupPage from './pages/vendor/StallSetup.jsx'
 
@@ -24,6 +26,9 @@ export default function App() {
           <Route path="/home" element={<RequireAuth><Home /></RequireAuth>} />
           <Route path="/vendor/profile" element={<RequireAuth><StallProfilePage /></RequireAuth>} />
           <Route path="/vendor/setup" element={<RequireAuth><StallSetupPage /></RequireAuth>} />
+          <Route path="/vendor/menu" element={<RequireAuth><MenuManagement /></RequireAuth>} />
+          <Route path="/vendor/menu/new" element={<RequireAuth><MenuItemForm /></RequireAuth>} />
+          <Route path="/vendor/menu/:id" element={<RequireAuth><MenuItemForm /></RequireAuth>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
