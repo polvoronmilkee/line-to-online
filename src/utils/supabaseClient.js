@@ -11,6 +11,15 @@ if (!supabaseUrl || !supabaseKey) {
 
 const REMEMBER_KEY = "lto-remember-me";
 
+// The last choice on this device, so the checkbox starts where the user left it.
+export function getRememberMe() {
+  try {
+    return localStorage.getItem(REMEMBER_KEY) !== "0";
+  } catch {
+    return true;
+  }
+}
+
 export function setRememberMe(remember) {
   try {
     localStorage.setItem(REMEMBER_KEY, remember ? "1" : "0");
