@@ -160,16 +160,18 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-black/40 md:items-center md:p-6">
       <div role="dialog" aria-modal="true" aria-label="Business hours and closures" className="flex w-full flex-col overflow-hidden bg-[#FBF8F0] md:max-h-full md:max-w-xl md:rounded-2xl">
-        <div className="bg-[#FF9A5C] px-5 pb-5 pt-7">
-          <h2 className="font-display text-2xl leading-tight text-white">BUSINESS HOURS AND CLOSURES</h2>
+        <div className="bg-lto-orange px-5 pb-5 pt-7">
+          <h2 className="font-display mt-10 text-4xl leading-tight text-white">BUSINESS HOURS 
+            <br/> AND CLOSURES
+          </h2>
         </div>
 
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
           <section>
-            <h3 className="mb-2 text-lg font-semibold text-[#C2571A]">Weekly Business Hours</h3>
+            <h3 className="mb-2 text-xl font-bold font-sans text-lto-orange">Weekly Business Hours</h3>
             <div className="divide-y divide-neutral-100 rounded-2xl border border-neutral-300 bg-white px-4">
               {week.map((w) => (
-                <div key={w.day_of_week} className="py-3">
+                <div key={w.day_of_week} className="py-2">
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-semibold">{NAMES[w.day_of_week]}</span>
                     <span className="flex items-center gap-2 text-sm">
@@ -198,7 +200,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
           </section>
 
           <section className="space-y-3">
-            <h3 className="text-lg font-semibold text-[#C2571A]">Schedule Temporary Closure</h3>
+            <h3 className="text-xl font-bold font-sans text-[#C2571A]">Schedule Temporary Closure</h3>
             {form ? (
               <div className="space-y-3 rounded-2xl border border-neutral-300 bg-white p-4">
                 <label className="block text-sm">
