@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import AuthLayout from '../components/AuthLayout.jsx'
 import Button from '../components/Button.jsx'
+import RememberMeCheckbox from '../components/RememberMeCheckbox.jsx'
 import TextField from '../components/TextField.jsx'
 import { setRememberMe } from '../utils/supabaseClient.js'
 import { EmailExistsError, setPendingAvatar, signUpStudent } from '../services/authService.js'
@@ -171,15 +172,7 @@ export default function SignUp() {
           error={fieldErrors.password}
         />
 
-        <label className="mt-2 flex cursor-pointer items-center gap-1.5 self-start text-xs text-lto-orange">
-          <input
-            type="checkbox"
-            checked={remember}
-            onChange={(e) => setRemember(e.target.checked)}
-            className="h-4 w-4 cursor-pointer appearance-none rounded-full border-[1.5px] border-lto-orange checked:bg-lto-orange checked:shadow-[inset_0_0_0_3px_var(--color-lto-cream)]"
-          />
-          Remember me?
-        </label>
+        <RememberMeCheckbox checked={remember} onChange={setRemember} className="mt-2 self-start" />
 
         {error && (
           <p role="alert" className="mt-4 text-sm text-red-600">

@@ -5,7 +5,8 @@ import { useSession } from '../hooks/useSession.js'
 import Button from '../components/Button.jsx'
 import OrDivider from '../components/OrDivider.jsx'
 import TextField from '../components/TextField.jsx'
-import { setRememberMe, supabase } from '../utils/supabaseClient.js'
+import RememberMeCheckbox from '../components/RememberMeCheckbox.jsx'
+import { getRememberMe, setRememberMe, supabase } from '../utils/supabaseClient.js'
 import { getProfile, resendSignUpOtp, signIn, signOut } from '../services/authService.js'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -17,6 +18,7 @@ export default function Login() {
   const isVendor = searchParams.get('as') === 'vendor'
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [remember, setRemember] = useState(getRememberMe)
   const [fieldErrors, setFieldErrors] = useState({})
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -41,7 +43,7 @@ export default function Login() {
 
     setSubmitting(true)
     try {
-      setRememberMe(true)
+      setRememberMe(remember)
       const user = await signIn({ email: cleanEmail, password })
       const profile = await getProfile(user.id).catch(() => null)
 
@@ -111,7 +113,8 @@ export default function Login() {
           }}
           error={fieldErrors.password}
         />
-        <div className="-mt-1 flex justify-end">
+        <div className="-mt-1 flex items-center justify-between gap-4">
+          <RememberMeCheckbox checked={remember} onChange={setRemember} />
           <Link
             to="/forgot-password"
             state={{ email: email.trim() }}
