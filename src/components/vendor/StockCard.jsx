@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import ItemThumb from './ItemThumb.jsx'
-import { statusLabels, stockStatus } from './stock.js'
+import { categoryName, statusLabels, stockStatus } from './stock.js'
+import { useVendor } from '../../hooks/useVendor.js'
 
 const statusText = {
   available: 'text-lto-orange',
@@ -8,13 +9,12 @@ const statusText = {
   unavailable: 'text-red-600',
 }
 
-// One item on the inventory and low stock pages: photo, SKU, an editable
-// stock count and a button to commit it. `actionLabel` and `onAction`
-// default to updating the stock; the low stock page swaps in "Restock now".
-export default function StockCard({ item, stock, onStockChange, onAction, actionLabel = 'Update', highlight = false }) {
+// One item on the inventory and low stock pages: photo, category, an
+// editable stock count and a button that saves it.
+export default function StockCard({ item, stock, onStockChange, onAction, saving = false, actionLabel = 'Update', highlight = false }) {
+  const { categories } = useVendor()
   const status = stockStatus(item)
   const isDirty = stock !== item.stock
-  const actionEnabled = actionLabel !== 'Update' || isDirty
 
   return (
     <article
@@ -22,14 +22,14 @@ export default function StockCard({ item, stock, onStockChange, onAction, action
         highlight ? 'border-lto-orange/60 bg-lto-peach' : status === 'unavailable' ? 'border-neutral-300 bg-lto-peach/60' : 'border-neutral-300 bg-white'
       }`}
     >
-      <Link to={`/vendor/menu/${item.id}/details`} className="self-start">
+      <Link to={`/vendor/menu/${item.id}`} className="self-start">
         <ItemThumb item={item} className="h-16 w-16 sm:h-20 sm:w-20" />
       </Link>
 
       <div className="min-w-0 flex-1">
         <h3 className="truncate font-sans text-base font-bold tracking-normal text-lto-black sm:text-lg">{item.name}</h3>
         <div className="mt-1 grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
-          <p className="font-semibold text-neutral-600">SKU: {item.sku}</p>
+          <p className="truncate font-semibold text-neutral-600">{categoryName(categories, item.categoryId)}</p>
           <p className="font-semibold text-neutral-600">
             Status: <span className={`block text-xs font-bold uppercase sm:inline ${statusText[status]}`}>[{statusLabels[status]}]</span>
           </p>
@@ -49,14 +49,14 @@ export default function StockCard({ item, stock, onStockChange, onAction, action
           </label>
 
           <div className="flex flex-col justify-end">
-            {status === 'low' && <span className="text-[0.65rem] text-neutral-600">Maximum set: {item.maxStock}</span>}
+            <span className="text-[0.65rem] text-neutral-600">Low stock alert at {item.lowStockThreshold}</span>
             <button
               type="button"
               onClick={onAction}
-              disabled={!actionEnabled}
+              disabled={!isDirty || saving}
               className="mt-0.5 rounded-lg bg-lto-orange px-3 py-2 text-xs font-bold tracking-wide text-white uppercase shadow-sm hover:brightness-95 disabled:bg-neutral-500"
             >
-              {actionLabel}
+              {saving ? 'Saving…' : actionLabel}
             </button>
           </div>
         </div>

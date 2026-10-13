@@ -27,7 +27,7 @@ function closureStatus({ startDate, endDate }) {
 }
 
 // Weekly opening hours and temporary closures. Edits stay local until
-// "Save changes".
+// "Save changes" writes them to the database.
 export default function BusinessHours() {
   const vendor = useVendor()
   const [hours, setHours] = useState(vendor.businessHours)
@@ -35,6 +35,8 @@ export default function BusinessHours() {
   const [editingDay, setEditingDay] = useState(null)
   const [closureForm, setClosureForm] = useState(null) // null when closed; holds the closure being added or edited
   const [showPast, setShowPast] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
 
   const isDirty = hours !== vendor.businessHours || closures !== vendor.closures
 
@@ -53,10 +55,25 @@ export default function BusinessHours() {
     setClosureForm(null)
   }
 
-  function handleSave() {
-    vendor.setBusinessHours(hours)
-    vendor.setClosures(closures)
-    setEditingDay(null)
+  async function handleSave() {
+    const badDay = hours.find((entry) => entry.isOpen && entry.closesAt <= entry.opensAt)
+    if (badDay) {
+      setEditingDay(badDay.day)
+      return setError(`${badDay.day}: the closing time must be after the opening time.`)
+    }
+    setSaving(true)
+    setError('')
+    try {
+      const saved = await vendor.saveSchedule({ businessHours: hours, closures })
+      setHours(saved.businessHours)
+      setClosures(saved.closures)
+      setEditingDay(null)
+    } catch (err) {
+      console.error(err)
+      setError("We couldn't save your changes. Check your connection and try again.")
+    } finally {
+      setSaving(false)
+    }
   }
 
   function handleCancel() {
@@ -64,6 +81,7 @@ export default function BusinessHours() {
     setClosures(vendor.closures)
     setEditingDay(null)
     setClosureForm(null)
+    setError('')
   }
 
   const sorted = closures.toSorted((a, b) => a.startDate.localeCompare(b.startDate))
@@ -185,7 +203,7 @@ export default function BusinessHours() {
           ) : (
             <button
               type="button"
-              onClick={() => setClosureForm({ id: `c${Date.now()}`, name: '', startDate: today(), endDate: today() })}
+              onClick={() => setClosureForm({ id: `new-${Date.now()}`, name: '', startDate: today(), endDate: today() })}
               className="flex w-full items-center gap-3 rounded-xl bg-lto-black px-5 py-3 text-lg font-bold text-white hover:bg-neutral-800"
             >
               <PlusIcon className="h-5 w-5" />
@@ -231,11 +249,17 @@ export default function BusinessHours() {
         </section>
       </div>
 
+      {error && (
+        <p role="alert" className="mt-6 text-sm text-red-700 lg:text-right">
+          {error}
+        </p>
+      )}
+
       <div className="mt-8 flex gap-3 lg:justify-end">
         <button
           type="button"
           onClick={handleCancel}
-          disabled={!isDirty}
+          disabled={!isDirty || saving}
           className="flex-1 rounded-full border-[1.5px] border-lto-orange px-6 py-3 text-lg font-semibold text-lto-orange hover:bg-lto-peach disabled:opacity-50 lg:flex-none lg:px-12"
         >
           Cancel
@@ -243,10 +267,10 @@ export default function BusinessHours() {
         <button
           type="button"
           onClick={handleSave}
-          disabled={!isDirty}
+          disabled={!isDirty || saving}
           className="flex-[1.5] rounded-full bg-lto-orange px-6 py-3 text-lg font-bold text-white uppercase shadow-md hover:brightness-95 disabled:opacity-50 lg:flex-none lg:px-12"
         >
-          Save Changes
+          {saving ? 'Saving…' : 'Save Changes'}
         </button>
       </div>
     </VendorPage>

@@ -1,9 +1,7 @@
 // Stock rules shared by the menu, inventory and low stock pages.
 
-// At or below this share of an item's maximum stock, it's flagged as low.
-const LOW_STOCK_RATIO = 0.35
-
-export const isLowStock = (item) => item.stock > 0 && item.stock <= item.maxStock * LOW_STOCK_RATIO
+// At or below the item's own threshold, it's flagged as low.
+export const isLowStock = (item) => item.stock > 0 && item.stock <= item.lowStockThreshold
 
 // 'unavailable' | 'low' | 'available'
 export function stockStatus(item) {
@@ -20,12 +18,16 @@ export const statusLabels = {
 export const formatPeso = (amount) =>
   `₱${amount.toLocaleString('en-PH', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`
 
-// Items matching the search text and category.
+export const categoryName = (categories, id) => categories.find((category) => category.id === id)?.name ?? 'Uncategorized'
+
+// The categories that at least one item uses, for filter pills.
+export const usedCategories = (categories, items) =>
+  categories.filter((category) => items.some((item) => item.categoryId === category.id))
+
+// Items matching the search text and category id.
 export function filterItems(items, { query, category }) {
   const needle = query.trim().toLowerCase()
   return items.filter(
-    (item) =>
-      (!category || item.category === category) &&
-      (!needle || item.name.toLowerCase().includes(needle) || item.sku.toLowerCase().includes(needle))
+    (item) => (!category || item.categoryId === category) && (!needle || item.name.toLowerCase().includes(needle))
   )
 }

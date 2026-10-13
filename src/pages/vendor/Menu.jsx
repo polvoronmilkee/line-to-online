@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import { menuCategories } from '../../data/placeholderVendor.js'
 import { ChevronIcon, PlusIcon } from '../../components/vendor/Icons.jsx'
 import ItemThumb from '../../components/vendor/ItemThumb.jsx'
 import MenuItemEditor from '../../components/vendor/MenuItemEditor.jsx'
-import { formatPeso, statusLabels, stockStatus } from '../../components/vendor/stock.js'
+import { categoryName, formatPeso, statusLabels, stockStatus, usedCategories } from '../../components/vendor/stock.js'
 import { useVendor } from '../../hooks/useVendor.js'
 import VendorPage from '../../components/vendor/VendorPage.jsx'
 
@@ -16,13 +15,13 @@ const selectClasses =
 // it on phones.
 export default function Menu() {
   const { itemId } = useParams()
-  const { menuItems } = useVendor()
+  const { menuItems, categories } = useVendor()
   const [category, setCategory] = useState('')
   const [status, setStatus] = useState('')
 
   const items = menuItems.filter(
     (item) =>
-      (!category || item.category === category) &&
+      (!category || item.categoryId === category) &&
       (!status || (status === 'available' ? stockStatus(item) !== 'unavailable' : stockStatus(item) === 'unavailable'))
   )
   const editing = itemId === 'new' ? null : menuItems.find((item) => item.id === itemId)
@@ -47,8 +46,10 @@ export default function Menu() {
               <span className="sr-only">Category</span>
               <select value={category} onChange={(event) => setCategory(event.target.value)} className={selectClasses}>
                 <option value="">All Categories</option>
-                {menuCategories.map((name) => (
-                  <option key={name}>{name}</option>
+                {usedCategories(categories, menuItems).map(({ id, name }) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
                 ))}
               </select>
             </label>
@@ -69,7 +70,11 @@ export default function Menu() {
               </li>
             ))}
           </ul>
-          {items.length === 0 && <p className="mt-8 text-center text-sm text-neutral-500">No items match these filters.</p>}
+          {items.length === 0 && (
+            <p className="mt-8 text-center text-sm text-neutral-500">
+              {menuItems.length === 0 ? 'Your menu is empty. Add your first item with "New Item".' : 'No items match these filters.'}
+            </p>
+          )}
         </section>
 
         <section className={itemId ? '' : 'hidden lg:block'}>
@@ -87,6 +92,7 @@ export default function Menu() {
 }
 
 function MenuRow({ item, selected }) {
+  const { categories } = useVendor()
   const status = stockStatus(item)
   return (
     <Link
@@ -100,7 +106,7 @@ function MenuRow({ item, selected }) {
       <span className="min-w-0 flex-1">
         <span className="block truncate font-bold text-lto-black">{item.name}</span>
         <span className="block text-xs text-neutral-500">
-          {item.category} • {formatPeso(item.price)}
+          {categoryName(categories, item.categoryId)} • {formatPeso(item.price)} • {item.stock} in stock
         </span>
         <span className={`text-[0.65rem] font-bold uppercase ${status === 'unavailable' ? 'text-red-600' : 'text-lto-orange'}`}>
           {statusLabels[status]}

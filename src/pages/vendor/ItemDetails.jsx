@@ -1,36 +1,82 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
-import { allergenIngredients, allergens } from '../../data/placeholderVendor.js'
 import { CheckIcon, ChevronIcon, InfoIcon } from '../../components/vendor/Icons.jsx'
 import ItemThumb from '../../components/vendor/ItemThumb.jsx'
 import { useVendor } from '../../hooks/useVendor.js'
 import { container } from '../../components/vendor/VendorPage.jsx'
 
-// Ingredients of one menu item. Ticking an ingredient flags the allergen it
-// carries, which customers see when ordering; allergens can also be
-// toggled directly.
+// Words in an ingredient list that point to each allergen, keyed by the
+// allergen's name in the database. Names without an entry match themselves.
+const allergenKeywords = {
+  Peanuts: ['peanut'],
+  'Tree Nuts': ['almond', 'cashew', 'walnut', 'pecan', 'pistachio', 'hazelnut', 'macadamia'],
+  Milk: ['milk', 'cheese', 'butter', 'cream', 'mozzarella', 'parmesan', 'yogurt', 'dairy'],
+  Egg: ['egg'],
+  Fish: ['fish', 'anchov', 'tuna', 'salmon', 'tilapia', 'bangus', 'patis', 'bagoong'],
+  Shellfish: ['shrimp', 'prawn', 'crab', 'lobster', 'squid', 'mussel', 'clam', 'oyster', 'hipon'],
+  Soy: ['soy', 'tofu', 'toyo', 'miso'],
+  Wheat: ['wheat', 'flour', 'bread', 'noodle', 'pasta', 'breadcrumb'],
+  Sesame: ['sesame'],
+  Garlic: ['garlic', 'bawang'],
+  Mushroom: ['mushroom'],
+}
+
+function detectAllergens(allergens, ingredients) {
+  const text = ingredients.toLowerCase()
+  return allergens
+    .filter(({ name }) => (allergenKeywords[name] ?? [name.toLowerCase()]).some((word) => text.includes(word)))
+    .map(({ id }) => id)
+}
+
+// Ingredients of one menu item and the allergens customers see when they
+// order it. Saved to the item and its menu_item_allergens rows.
 export default function ItemDetails() {
   const { itemId } = useParams()
   const navigate = useNavigate()
-  const { menuItems, saveItem } = useVendor()
+  const { menuItems, allergens, saveItem } = useVendor()
   const item = menuItems.find((candidate) => candidate.id === itemId)
 
   const [ingredients, setIngredients] = useState(item?.ingredients ?? '')
-  const [checked, setChecked] = useState(() => new Set(item?.checkedIngredients))
-  const [flagged, setFlagged] = useState(() => new Set(item?.allergens))
+  const [flagged, setFlagged] = useState(() => new Set(item?.allergenIds))
+  const [allergenFree, setAllergenFree] = useState(item?.allergenFree ?? false)
   const [showInfo, setShowInfo] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
 
   if (!item) return <Navigate to="/vendor/menu" replace />
 
-  function toggleIngredient({ id, allergen }) {
-    const isChecked = !checked.has(id)
-    setChecked((current) => toggled(current, id, isChecked))
-    setFlagged((current) => toggled(current, allergen, isChecked))
+  function toggleAllergen(id) {
+    setFlagged((current) => toggled(current, id, !current.has(id)))
+    setAllergenFree(false)
   }
 
-  function handleSave() {
-    saveItem({ ...item, ingredients, checkedIngredients: [...checked], allergens: [...flagged] })
-    navigate(`/vendor/menu/${item.id}`)
+  function detect() {
+    const found = detectAllergens(allergens, ingredients)
+    setFlagged((current) => new Set([...current, ...found]))
+    if (found.length) setAllergenFree(false)
+  }
+
+  function markAllergenFree(on) {
+    setAllergenFree(on)
+    if (on) setFlagged(new Set())
+  }
+
+  async function handleSave() {
+    setSaving(true)
+    setError('')
+    try {
+      await saveItem({
+        id: item.id,
+        ingredients: ingredients.trim() || null,
+        allergenFree,
+        allergenIds: allergenFree ? [] : [...flagged],
+      })
+      navigate(`/vendor/menu/${item.id}`)
+    } catch (err) {
+      console.error(err)
+      setError("We couldn't save these details. Check your connection and try again.")
+      setSaving(false)
+    }
   }
 
   return (
@@ -58,8 +104,7 @@ export default function ItemDetails() {
           <ItemThumb item={item} className="aspect-[4/3] w-full rounded-3xl lg:aspect-square" />
           {showInfo && (
             <p className="absolute top-14 right-2 z-10 max-w-64 rounded-xl bg-white p-3 text-xs text-neutral-600 shadow-lg">
-              Tick the ingredients this dish actually uses. Their allergens are flagged automatically and shown to customers
-              when they order.
+              Flag every allergen this dish contains. Customers see them when they order.
             </p>
           )}
         </div>
@@ -67,8 +112,8 @@ export default function ItemDetails() {
         <div className="-mt-8 rounded-t-3xl bg-white px-5 pt-6 pb-6 shadow-sm lg:mt-0 lg:rounded-3xl lg:p-8">
           <h1 className="font-sans text-3xl leading-tight font-bold tracking-normal text-lto-black sm:text-4xl">{item.name}</h1>
           <p className="mt-1 flex gap-6 text-sm text-neutral-500">
-            <span>SKU: {item.sku}</span>
             <span>Stock: {item.stock}</span>
+            <span>Prep: {item.prepMinutes} mins</span>
           </p>
 
           <hr className="my-4 border-neutral-200" />
@@ -81,56 +126,62 @@ export default function ItemDetails() {
             rows={3}
             value={ingredients}
             onChange={(event) => setIngredients(event.target.value)}
-            className="mt-1 w-full resize-y rounded-xl border-[1.5px] border-transparent bg-transparent text-base text-lto-black hover:border-neutral-200 focus:border-lto-orange focus:px-3 focus:outline-none"
+            placeholder="e.g. Chicken, Egg, Flour, Soy sauce, Garlic"
+            className="mt-1 w-full resize-y rounded-xl border-[1.5px] border-neutral-200 bg-transparent px-3 py-2 text-base text-lto-black focus:border-lto-orange focus:outline-none"
           />
 
-          <div className="mt-4 grid gap-5 sm:grid-cols-[auto_1fr]">
-            <fieldset>
-              <legend className="mb-2 text-xs font-semibold text-neutral-500 uppercase">Ingredients used</legend>
-              <ul className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-1">
-                {allergenIngredients.map((ingredient) => (
-                  <li key={ingredient.id}>
-                    <label className="flex cursor-pointer items-center gap-3 font-semibold text-lto-black">
-                      <input
-                        type="checkbox"
-                        checked={checked.has(ingredient.id)}
-                        onChange={() => toggleIngredient(ingredient)}
-                        className="peer sr-only"
-                      />
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-lto-orange text-white peer-checked:bg-lto-orange peer-focus-visible:ring-2 peer-focus-visible:ring-lto-orange/40">
-                        <CheckIcon className="h-3 w-3" />
-                      </span>
-                      {ingredient.label}
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            </fieldset>
+          <fieldset className="mt-4">
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <legend className="text-xs font-semibold text-neutral-500 uppercase">Allergens shown to customers</legend>
+              <button
+                type="button"
+                onClick={detect}
+                disabled={!ingredients.trim()}
+                className="text-xs font-semibold text-lto-orange underline disabled:text-neutral-400 disabled:no-underline"
+              >
+                Detect from ingredients
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {allergens.map(({ id, name }) => {
+                const isFlagged = flagged.has(id)
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => toggleAllergen(id)}
+                    aria-pressed={isFlagged}
+                    className={`rounded-lg border-[1.5px] px-4 py-1.5 text-sm font-semibold transition ${
+                      isFlagged
+                        ? 'border-lto-orange bg-lto-orange text-white'
+                        : 'border-neutral-300 bg-white text-neutral-500 hover:border-lto-orange'
+                    }`}
+                  >
+                    {name}
+                  </button>
+                )
+              })}
+            </div>
+          </fieldset>
 
-            <fieldset>
-              <legend className="mb-2 text-xs font-semibold text-neutral-500 uppercase">Allergens shown to customers</legend>
-              <div className="flex flex-wrap gap-2">
-                {allergens.map(({ id, label }) => {
-                  const isFlagged = flagged.has(id)
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setFlagged((current) => toggled(current, id, !isFlagged))}
-                      aria-pressed={isFlagged}
-                      className={`rounded-lg border-[1.5px] px-4 py-1.5 text-sm font-semibold transition ${
-                        isFlagged
-                          ? 'border-lto-orange bg-lto-orange text-white'
-                          : 'border-neutral-300 bg-white text-neutral-500 hover:border-lto-orange'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  )
-                })}
-              </div>
-            </fieldset>
-          </div>
+          <label className="mt-5 flex cursor-pointer items-center gap-3 font-semibold text-lto-black">
+            <input
+              type="checkbox"
+              checked={allergenFree}
+              onChange={(event) => markAllergenFree(event.target.checked)}
+              className="peer sr-only"
+            />
+            <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-lto-orange text-white peer-checked:bg-lto-orange peer-focus-visible:ring-2 peer-focus-visible:ring-lto-orange/40">
+              <CheckIcon className="h-3 w-3" />
+            </span>
+            This item is allergen-free
+          </label>
+
+          {error && (
+            <p role="alert" className="mt-4 text-sm text-red-700">
+              {error}
+            </p>
+          )}
 
           <div className="mt-8 flex gap-3">
             <Link
@@ -142,9 +193,10 @@ export default function ItemDetails() {
             <button
               type="button"
               onClick={handleSave}
-              className="flex-[1.5] rounded-full bg-lto-orange px-4 py-3 text-lg font-bold text-white uppercase shadow-md hover:brightness-95"
+              disabled={saving}
+              className="flex-[1.5] rounded-full bg-lto-orange px-4 py-3 text-lg font-bold text-white uppercase shadow-md hover:brightness-95 disabled:opacity-60"
             >
-              Save Changes
+              {saving ? 'Saving…' : 'Save Changes'}
             </button>
           </div>
         </div>

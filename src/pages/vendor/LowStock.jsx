@@ -11,11 +11,11 @@ import VendorPage from '../../components/vendor/VendorPage.jsx'
 // Low stock items first, then sold out ones, then the rest.
 const urgency = { low: 0, unavailable: 1, available: 2 }
 
-// Items running low or sold out. "Restock now" refills a low item to its
-// maximum stock.
+// Items running low or sold out, most urgent first. Type the new count and
+// press "Restock" to save it.
 export default function LowStock() {
   const { menuItems } = useVendor()
-  const { stockOf, setStock, commit } = useStockDrafts()
+  const { stockOf, setStock, commit, isSaving, error } = useStockDrafts()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState(null)
 
@@ -38,7 +38,13 @@ export default function LowStock() {
         </p>
       ) : (
         <p className="mt-5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-600 shadow-sm lg:mt-8 lg:inline-block">
-          All items are well stocked.
+          {menuItems.length === 0 ? 'No menu items yet.' : 'No items are running low.'}
+        </p>
+      )}
+
+      {error && (
+        <p role="alert" className="mt-4 text-sm text-red-700">
+          {error}
         </p>
       )}
 
@@ -52,20 +58,23 @@ export default function LowStock() {
               stock={stockOf(item)}
               onStockChange={(stock) => setStock(item, stock)}
               highlight={isLow}
-              actionLabel={isLow ? 'Restock now' : 'Update'}
-              onAction={() => (isLow ? commit([item.id], () => item.maxStock) : commit([item.id]))}
+              actionLabel={isLow || stockStatus(item) === 'unavailable' ? 'Restock' : 'Update'}
+              onAction={() => commit([item.id])}
+              saving={isSaving(item.id)}
             />
           )
         })}
       </div>
-      {items.length === 0 && <p className="mt-10 text-center text-sm text-neutral-500">No items match your search.</p>}
+      {menuItems.length > 0 && items.length === 0 && (
+        <p className="mt-10 text-center text-sm text-neutral-500">No items match your search.</p>
+      )}
 
       <div className="mt-6 lg:mt-10 lg:flex lg:justify-end">
         <Link
           to="/vendor/inventory"
           className="block rounded-2xl bg-lto-orange px-6 py-4 text-center font-bold tracking-wide text-white uppercase shadow-lg hover:brightness-95 lg:px-12"
         >
-          Manage Restock Orders
+          Manage Inventory
         </Link>
       </div>
     </VendorPage>
