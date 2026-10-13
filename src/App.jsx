@@ -2,10 +2,13 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AuthProvider, GuestOnly, RequireAuth } from './components/AuthProvider.jsx'
 import VendorLayout from './components/vendor/VendorLayout.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
+import FoodDetails from './pages/FoodDetails.jsx'
 import GetStarted from './pages/GetStarted.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
+import NutritionFacts from './pages/NutritionFacts.jsx'
 import SignUp from './pages/SignUp.jsx'
+import StallDetails from './pages/StallDetails.jsx'
 import VerifyEmail from './pages/VerifyEmail.jsx'
 import StallProfilePage from './pages/vendor/StallProfile.jsx'
 import StallSetupPage from './pages/vendor/StallSetup.jsx'
@@ -32,6 +35,12 @@ export default function App() {
           {/* Not GuestOnly: verifying the reset code signs the user in mid-flow. */}
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/home" element={<RequireAuth><Home /></RequireAuth>} />
+          <Route path="/stall/:id" element={<RequireAuth><StallDetails /></RequireAuth>} />
+          <Route path="/stall/:id/food/:foodId" element={<RequireAuth><FoodDetails /></RequireAuth>} />
+          <Route
+            path="/stall/:id/food/:foodId/nutrition"
+            element={<RequireAuth><NutritionFacts /></RequireAuth>}
+          />
           <Route path="/vendor/profile" element={<RequireAuth><StallProfilePage /></RequireAuth>} />
           <Route path="/vendor/setup" element={<RequireAuth><StallSetupPage /></RequireAuth>} />
           <Route path="/vendor" element={<RequireAuth><VendorLayout /></RequireAuth>}>

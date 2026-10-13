@@ -1,17 +1,16 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router'
 import BottomNav from '../components/customer/BottomNav.jsx'
 import CategoryScroller from '../components/customer/CategoryScroller.jsx'
-import HomeHeader from '../components/customer/HomeHeader.jsx'
+import CustomerHeader, { container } from '../components/customer/CustomerHeader.jsx'
 import RecommendedCarousel from '../components/customer/RecommendedCarousel.jsx'
 import ShopCard from '../components/customer/ShopCard.jsx'
 import { categories, featuredShops, recommendedShops } from '../data/placeholderHome.js'
 
-// Shared width and side padding, so the header and content line up.
-const container = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10'
-
 // Customer home page. Uses placeholder data; the handlers below are no-ops
 // until the stall, category, notification and location pages exist.
 export default function CustomerHome({ onLogout }) {
+  const goTo = useNavigate()
   const [favorites, setFavorites] = useState(() => new Set())
 
   function toggleFavorite(shop) {
@@ -23,7 +22,7 @@ export default function CustomerHome({ onLogout }) {
     })
   }
 
-  const openStall = () => {} // TODO: navigate to the stall page
+  const openStall = (shop) => goTo(`/stall/${shop.id}`)
   const openCategory = () => {} // TODO: show stalls under the category
   const pickLocation = () => {} // TODO: department & building picker
   const openNotifications = () => {} // TODO: notifications page
@@ -31,23 +30,20 @@ export default function CustomerHome({ onLogout }) {
 
   return (
     <div className="min-h-dvh bg-lto-cream pb-36 lg:pb-16">
-      <header className="rounded-b-3xl bg-lto-orange pt-[max(1rem,env(safe-area-inset-top))] shadow-md lg:rounded-b-[2.5rem]">
-        <div className={`${container} pt-4 pb-5 lg:pt-5 lg:pb-8`}>
-          <HomeHeader
-            department="Department"
-            building="Building"
-            active="home"
-            onPickLocation={pickLocation}
-            onOpenNotifications={openNotifications}
-            onNavigate={navigate}
-            onLogout={onLogout}
-          />
-          <p className="mt-5 mb-2 pl-4 text-sm tracking-[0.4em] text-white/90 lg:mt-8 lg:mb-3 lg:pl-0 lg:text-base">
-            recommended
-          </p>
-          <RecommendedCarousel shops={recommendedShops} onSelect={openStall} />
-        </div>
-      </header>
+      <CustomerHeader
+        department="Department"
+        building="Building"
+        active="home"
+        onPickLocation={pickLocation}
+        onOpenNotifications={openNotifications}
+        onNavigate={navigate}
+        onLogout={onLogout}
+      >
+        <p className="mt-5 mb-2 pl-4 text-sm tracking-[0.4em] text-white/90 lg:mt-8 lg:mb-3 lg:pl-0 lg:text-base">
+          recommended
+        </p>
+        <RecommendedCarousel shops={recommendedShops} onSelect={openStall} />
+      </CustomerHeader>
 
       <main className={container}>
         <section className="mt-6 lg:mt-10">

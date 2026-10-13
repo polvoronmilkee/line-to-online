@@ -93,3 +93,12 @@ export function UtensilsIcon({ className }) {
     </svg>
   )
 }
+
+export function InfoIcon({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="currentColor" />
+      <path fill="#fff" d="M11 10.5h2v7h-2v-7Zm0-3.5h2v2h-2V7Z" />
+    </svg>
+  )
+}
