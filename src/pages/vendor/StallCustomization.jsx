@@ -83,7 +83,7 @@ export default function StallCustomization() {
               value={draft.description}
               onChange={(event) => update({ description: event.target.value })}
               maxLength={60}
-              placeholder="Burgers and grill"
+              placeholder=""
               className={fieldClasses}
             />
           </label>
@@ -168,7 +168,7 @@ export default function StallCustomization() {
 
 function Logo({ stall, className }) {
   return stall.logoUrl ? (
-    <img src={stall.logoUrl} alt="" className={`shrink-0 rounded-xl bg-white object-cover ${className}`} />
+    <img src={stall.logoUrl} alt="" className={`shrink-0 rounded-2xl h-20 w-20 bg-white object-cover ${className}`} />
   ) : (
     <span className={`flex shrink-0 items-center justify-center rounded-xl bg-white/20 text-white ${className}`}>
       <UtensilsIcon className="h-1/2 w-1/2" />
