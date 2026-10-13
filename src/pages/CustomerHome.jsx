@@ -1,18 +1,37 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router'
-import BottomNav from '../components/customer/BottomNav.jsx'
+import { useCallback, useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
 import CategoryScroller from '../components/customer/CategoryScroller.jsx'
-import CustomerHeader, { container } from '../components/customer/CustomerHeader.jsx'
+import CustomerPage, { PageMessage, SectionTitle } from '../components/customer/CustomerPage.jsx'
 import RecommendedCarousel from '../components/customer/RecommendedCarousel.jsx'
 import ShopCard from '../components/customer/ShopCard.jsx'
-import { categories, featuredShops, recommendedShops } from '../data/placeholderHome.js'
+import { listCategories, listStalls } from '../services/customerService.js'
 
-// Customer home page. Uses placeholder data; the handlers below are no-ops
-// until the stall, category, notification and location pages exist.
-export default function CustomerHome({ onLogout }) {
-  const goTo = useNavigate()
+const SHOWN_ON_HOME = 6
+
+// Customer home page: recommended stalls, categories and the stalls section.
+export default function CustomerHome() {
+  const navigate = useNavigate()
+  const [stalls, setStalls] = useState([])
+  const [categories, setCategories] = useState([])
+  const [status, setStatus] = useState('loading')
   const [favorites, setFavorites] = useState(() => new Set())
 
+  const load = useCallback(async () => {
+    try {
+      const [stallList, categoryList] = await Promise.all([listStalls(), listCategories()])
+      setStalls(stallList)
+      setCategories(categoryList.map((c) => ({ id: c.id, label: c.name })))
+      setStatus('ready')
+    } catch {
+      setStatus('error')
+    }
+  }, [])
+
+  useEffect(() => {
+    load()
+  }, [load])
+
+  // Favorites aren't saved yet; that comes with the favorites page.
   function toggleFavorite(shop) {
     setFavorites((current) => {
       const next = new Set(current)
@@ -22,60 +41,75 @@ export default function CustomerHome({ onLogout }) {
     })
   }
 
-  const openStall = (shop) => goTo(`/stall/${shop.id}`)
-  const openCategory = () => {} // TODO: show stalls under the category
-  const pickLocation = () => {} // TODO: department & building picker
-  const openNotifications = () => {} // TODO: notifications page
-  const navigate = () => {} // TODO: favorites, search, cart and profile pages
+  const openStall = (shop) => navigate(`/stall/${shop.id}`)
+  const openCategory = (category) => navigate(`/category/${category.id}`)
+
+  // Open stalls first, then the best rated.
+  const ranked = [...stalls].sort((a, b) => b.isOpen - a.isOpen || (b.rating ?? 0) - (a.rating ?? 0))
 
   return (
-    <div className="min-h-dvh bg-lto-cream pb-36 lg:pb-16">
-      <CustomerHeader
-        department="Department"
-        building="Building"
-        active="home"
-        onPickLocation={pickLocation}
-        onOpenNotifications={openNotifications}
-        onNavigate={navigate}
-        onLogout={onLogout}
-      >
-        <p className="mt-5 mb-2 pl-4 text-sm tracking-[0.4em] text-white/90 lg:mt-8 lg:mb-3 lg:pl-0 lg:text-base">
-          recommended
-        </p>
-        <RecommendedCarousel shops={recommendedShops} onSelect={openStall} />
-      </CustomerHeader>
+    <CustomerPage
+      active="home"
+      header={
+        ranked.length > 0 && (
+          <>
+            <p className="mt-5 mb-2 pl-4 text-sm tracking-[0.4em] text-white/90 lg:mt-8 lg:mb-3 lg:pl-0 lg:text-base">
+              recommended
+            </p>
+            <RecommendedCarousel shops={ranked.slice(0, 4)} onSelect={openStall} />
+          </>
+        )
+      }
+    >
+      {status === 'loading' && <PageMessage>Loading stalls…</PageMessage>}
+      {status === 'error' && (
+        <PageMessage
+          onRetry={() => {
+            setStatus('loading')
+            load()
+          }}
+        >
+          We couldn&apos;t load the stalls. Check your connection.
+        </PageMessage>
+      )}
 
-      <main className={container}>
-        <section className="mt-6 lg:mt-10">
-          <SectionTitle>categories</SectionTitle>
-          <CategoryScroller categories={categories} onSelect={openCategory} />
-        </section>
+      {status === 'ready' && (
+        <>
+          <section className="mt-6 lg:mt-10">
+            <SectionTitle>categories</SectionTitle>
+            <CategoryScroller categories={categories} onSelect={openCategory} />
+          </section>
 
-        <section className="mt-6 lg:mt-10">
-          <SectionTitle>featured for you</SectionTitle>
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5 lg:gap-5 xl:grid-cols-6">
-            {featuredShops.map((shop) => (
-              <ShopCard
-                key={shop.id}
-                shop={shop}
-                isFavorite={favorites.has(shop.id)}
-                onToggleFavorite={toggleFavorite}
-                onSelect={openStall}
-              />
-            ))}
-          </div>
-        </section>
-      </main>
-
-      <BottomNav active="home" onNavigate={navigate} />
-    </div>
-  )
-}
-
-function SectionTitle({ children }) {
-  return (
-    <h2 className="mb-2 font-sans text-sm font-semibold tracking-normal text-neutral-600 lg:mb-3 lg:text-lg">
-      {children}
-    </h2>
+          <section className="mt-6 lg:mt-10">
+            <SectionTitle
+              action={
+                stalls.length > 0 && (
+                  <Link to="/stalls" className="text-sm font-semibold text-lto-orange hover:underline">
+                    See all stalls
+                  </Link>
+                )
+              }
+            >
+              stalls
+            </SectionTitle>
+            {stalls.length === 0 ? (
+              <PageMessage>No stalls are open on Line to Online yet. Check back soon!</PageMessage>
+            ) : (
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5 lg:gap-5 xl:grid-cols-6">
+                {ranked.slice(0, SHOWN_ON_HOME).map((shop) => (
+                  <ShopCard
+                    key={shop.id}
+                    shop={shop}
+                    isFavorite={favorites.has(shop.id)}
+                    onToggleFavorite={toggleFavorite}
+                    onSelect={openStall}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        </>
+      )}
+    </CustomerPage>
   )
 }

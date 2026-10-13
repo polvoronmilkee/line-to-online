@@ -1,98 +1,153 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import { signOut } from '../services/authService.js'
-import BottomNav from '../components/customer/BottomNav.jsx'
-import CustomerHeader, { container } from '../components/customer/CustomerHeader.jsx'
+import CustomerPage, { PageMessage } from '../components/customer/CustomerPage.jsx'
 import FoodCard from '../components/customer/FoodCard.jsx'
 import { StarIcon } from '../components/customer/Icons.jsx'
-import { menuItems, shopDetails } from '../data/stallDetails.js'
+import { getStall, listStallMenu, watchStallMenu } from '../services/customerService.js'
 
-// Shop details page: cover banner, shop info and the menu grid. Uses
-// sample data until stalls and their menus come from Supabase.
+// Shop details page: cover banner, shop info and the menu grid. The menu
+// updates live when the vendor or another order changes stock or prices.
 export default function StallDetails() {
   const navigate = useNavigate()
   const { id } = useParams()
-  // The URL id identifies the stall; the rest is sample content for now.
-  const shop = { ...shopDetails, id: id ?? shopDetails.id }
+  const [shop, setShop] = useState(null)
+  const [menu, setMenu] = useState([])
+  const [status, setStatus] = useState('loading') // loading | ready | missing | error
+  const [category, setCategory] = useState(null)
   const [isFavorite, setIsFavorite] = useState(false)
 
-  const pickLocation = () => {} // TODO: department & building picker
-  const openNotifications = () => {} // TODO: notifications page
-  const handleNavigate = () => {} // TODO: favorites, search, cart and profile pages
-  const selectFood = (item) => navigate(`/stall/${id}/food/${item.id}`)
+  const load = useCallback(async () => {
+    try {
+      const [stall, items] = await Promise.all([getStall(id), listStallMenu(id)])
+      if (!stall) return setStatus('missing')
+      setShop(stall)
+      setMenu(items)
+      setStatus('ready')
+    } catch {
+      setStatus('error')
+    }
+  }, [id])
 
-  async function handleLogout() {
-    await signOut()
-    navigate('/login', { replace: true })
-  }
+  useEffect(() => {
+    load()
+  }, [load])
+
+  // Reload the menu whenever one of this stall's items changes.
+  useEffect(
+    () =>
+      watchStallMenu(id, () => {
+        listStallMenu(id)
+          .then(setMenu)
+          .catch(() => {})
+      }),
+    [id],
+  )
+
+  // Category chips: only the categories this stall actually has.
+  const categories = [...new Map(menu.filter((i) => i.category).map((i) => [i.categoryId, i.category]))].sort((a, b) =>
+    a[1].localeCompare(b[1]),
+  )
+  const shown = category ? menu.filter((item) => item.categoryId === category) : menu
 
   return (
-    <div className="min-h-dvh bg-lto-cream pb-36 lg:pb-16">
-      <CustomerHeader
-        department="Department"
-        building="Building"
-        active="home"
-        onPickLocation={pickLocation}
-        onOpenNotifications={openNotifications}
-        onNavigate={handleNavigate}
-        onLogout={handleLogout}
-      />
+    <CustomerPage active="home">
+      {status === 'loading' && <PageMessage>Loading stall…</PageMessage>}
+      {status === 'missing' && <PageMessage>This stall doesn&apos;t exist anymore.</PageMessage>}
+      {status === 'error' && (
+        <PageMessage
+          onRetry={() => {
+            setStatus('loading')
+            load()
+          }}
+        >
+          We couldn&apos;t load this stall. Check your connection.
+        </PageMessage>
+      )}
 
-      <main className={container}>
-        <ShopCover shop={shop} />
-        <ShopInfo
-          shop={shop}
-          isFavorite={isFavorite}
-          onToggleFavorite={() => setIsFavorite((value) => !value)}
-        />
+      {status === 'ready' && (
+        <>
+          <ShopCover shop={shop} />
+          <ShopInfo shop={shop} isFavorite={isFavorite} onToggleFavorite={() => setIsFavorite((value) => !value)} />
 
-        <section className="mt-6 lg:mt-10">
-          <h2 className="text-2xl text-lto-black lg:text-3xl">Menu</h2>
-          <p className="mb-3 text-sm text-neutral-500 lg:mb-4">
-            All foods available in real-time.
-          </p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-5">
-            {menuItems.map((item) => (
-              <FoodCard key={item.id} item={item} onSelect={selectFood} />
-            ))}
-          </div>
-        </section>
-      </main>
+          <section className="mt-6 lg:mt-10">
+            <h2 className="text-2xl text-lto-black lg:text-3xl">Menu</h2>
+            <p className="mb-3 text-sm text-neutral-500 lg:mb-4">All foods available in real-time.</p>
 
-      <BottomNav active="home" onNavigate={handleNavigate} />
-    </div>
+            {categories.length > 1 && (
+              <div className="scrollbar-none -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Filter by category">
+                <CategoryChip selected={!category} onClick={() => setCategory(null)}>
+                  All
+                </CategoryChip>
+                {categories.map(([categoryId, name]) => (
+                  <CategoryChip key={categoryId} selected={category === categoryId} onClick={() => setCategory(categoryId)}>
+                    {name}
+                  </CategoryChip>
+                ))}
+              </div>
+            )}
+
+            {menu.length === 0 ? (
+              <PageMessage>This stall hasn&apos;t added any dishes yet.</PageMessage>
+            ) : (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-5">
+                {shown.map((item) => (
+                  <FoodCard key={item.id} item={item} onSelect={() => navigate(`/stall/${id}/food/${item.id}`)} />
+                ))}
+              </div>
+            )}
+          </section>
+        </>
+      )}
+    </CustomerPage>
   )
 }
 
-// Stall banner, styled like the home carousel's shop banners until
-// real banner photos come from Supabase storage.
+function CategoryChip({ selected, onClick, children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={`h-9 shrink-0 rounded-full border-[1.5px] px-4 text-sm font-medium transition ${
+        selected ? 'border-lto-orange bg-lto-orange text-white' : 'border-lto-orange/50 bg-white text-lto-orange'
+      }`}
+    >
+      {children}
+    </button>
+  )
+}
+
+// Stall banner: the vendor's banner photo, or the stall name on a dark panel.
 function ShopCover({ shop }) {
   return (
     <div className="relative mt-3 flex aspect-[16/8] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-neutral-800 to-neutral-950 shadow-md sm:aspect-[16/6] lg:mt-5 lg:aspect-[16/4] lg:rounded-3xl">
-      {/* Placeholder for the stall's banner photo. */}
-      <span className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-lto-orange/40 to-transparent" />
-      <span className="relative self-center pl-[6%] font-display text-4xl leading-[0.85] tracking-wider text-white sm:text-5xl lg:text-6xl">
-        {shop.name.split(' ').map((word, index) => (
-          <span key={index} className="block">
-            {word}
+      {shop.bannerUrl ? (
+        <img src={shop.bannerUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
+        <>
+          <span className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-lto-orange/40 to-transparent" />
+          <span className="relative self-center pl-[6%] font-display text-4xl leading-[0.85] tracking-wider text-white sm:text-5xl lg:text-6xl">
+            {shop.name.split(' ').map((word, index) => (
+              <span key={index} className="block">
+                {word}
+              </span>
+            ))}
           </span>
-        ))}
-      </span>
+        </>
+      )}
     </div>
   )
 }
 
-// Shop name, rating, favorite, address and prep time under the cover.
+// Shop name, rating, favorite, open status and prep time under the cover.
 function ShopInfo({ shop, isFavorite, onToggleFavorite }) {
   return (
     <section className="mt-3 lg:mt-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h1 className="text-3xl leading-tight text-lto-black sm:text-4xl lg:text-5xl">
-          {shop.name}
-        </h1>
+        <h1 className="text-3xl leading-tight text-lto-black sm:text-4xl lg:text-5xl">{shop.name}</h1>
         <span className="flex items-center gap-1 text-sm font-semibold text-lto-navy lg:text-base">
           <StarIcon filled className="h-5 w-5" />
-          {shop.rating.toFixed(1)}
+          {shop.rating === null ? 'New' : shop.rating.toFixed(1)}
         </span>
         <button
           type="button"
@@ -101,24 +156,17 @@ function ShopInfo({ shop, isFavorite, onToggleFavorite }) {
           aria-pressed={isFavorite}
           className="ml-auto flex h-9 w-9 items-center justify-center rounded-full hover:bg-lto-peach"
         >
-          <StarIcon
-            filled={isFavorite}
-            className={`h-7 w-7 ${isFavorite ? 'text-yellow-400' : 'text-lto-orange'}`}
-          />
+          <StarIcon filled={isFavorite} className={`h-7 w-7 ${isFavorite ? 'text-yellow-400' : 'text-lto-orange'}`} />
         </button>
       </div>
 
       <p className="mt-1 text-xs text-neutral-600 sm:text-sm lg:text-base">
-        {shop.address} • {shop.prepTime} for prep
+        <span className={`font-semibold ${shop.isOpen ? 'text-green-700' : 'text-lto-orange'}`}>
+          {shop.isOpen ? 'Open now' : 'Closed'}
+        </span>
+        {shop.prepMinutes && ` • about ${shop.prepMinutes} mins prep`}
       </p>
-      <a
-        href="https://www.google.com/maps"
-        target="_blank"
-        rel="noreferrer"
-        className="mt-0.5 block w-fit text-xs text-lto-orange underline lg:text-sm"
-      >
-        see google maps here
-      </a>
+      {shop.description && <p className="mt-0.5 text-xs text-neutral-500 sm:text-sm">{shop.description}</p>}
     </section>
   )
 }
