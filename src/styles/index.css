@@ -30,12 +30,3 @@
     @apply font-display tracking-wider;
   }
 }
-
-/* Hides the scrollbar on swipeable rows while keeping them scrollable. */
-@utility scrollbar-none {
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
