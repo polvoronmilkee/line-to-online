@@ -68,23 +68,24 @@ export default function FoodDetails() {
   return (
     <div className="min-h-dvh bg-lto-cream">
       <div className="mx-auto w-full max-w-2xl pb-28">
-        <div className="bg-lto-peach pt-[max(1rem,env(safe-area-inset-top))] pb-10">
-          <div className="flex items-center px-4 pt-2">
-            <button
-              type="button"
-              onClick={() => navigate(-1)}
-              aria-label="Back"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-lto-orange hover:bg-white/60"
-            >
-              <ChevronIcon direction="left" className="h-7 w-7" />
-            </button>
-          </div>
-
+        <div className="relative h-64 w-full sm:h-80">
           <FoodImage
             src={item.imageUrl}
-            className={`mx-auto mt-4 h-44 w-44 rounded-full sm:h-52 sm:w-52 ${orderable ? '' : 'grayscale'}`}
+            className={`h-full w-full rounded-none ${orderable ? '' : 'grayscale'}`}
             iconClassName="h-14 w-14 sm:h-16 sm:w-16"
           />
+          <div className="absolute top-0 left-0 pt-[max(1rem,env(safe-area-inset-top))]">
+            <div className="flex items-center px-4 pt-2">
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                aria-label="Back"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 text-lto-orange hover:bg-white/90"
+              >
+                <ChevronIcon direction="left" className="h-7 w-7" />
+              </button>
+            </div>
+          </div>
         </div>
 
         <div className="-mt-6 rounded-t-3xl bg-white px-5 pt-3 pb-10">
