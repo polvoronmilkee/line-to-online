@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useVendor } from '../../hooks/useVendor.js'
 
 // Stock counts typed in but not yet saved, for the inventory and low stock
-// pages. Saving an item with stock above zero also makes it available again.
+// pages. Only the stock is saved: an item the vendor switched off stays off,
+// and an item at 0 already shows as sold out until it's restocked.
 export function useStockDrafts() {
   const { menuItems, updateItems } = useVendor()
   const [drafts, setDrafts] = useState({})
@@ -18,8 +19,7 @@ export function useStockDrafts() {
     if (ids.length === 0) return
     const changes = {}
     for (const id of ids) {
-      const stock = drafts[id]
-      changes[id] = stock > 0 ? { stock, isAvailable: true } : { stock }
+      changes[id] = { stock: drafts[id] }
     }
     setSavingIds((current) => [...current, ...ids])
     setError('')
