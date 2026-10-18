@@ -220,6 +220,9 @@ export function watchStallOrders(stallId, onChange) {
 
 // --- Formatting ---
 
+// "#Q0001", as on the client's order screens.
+export const formatOrderNo = (orderNo) => `#Q${String(orderNo).padStart(4, '0')}`
+
 export const peso = (amount) => `₱${amount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
 export const formatTime = (date) => date.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })

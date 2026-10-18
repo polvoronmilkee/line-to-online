@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import VendorPage from '../../components/vendor/VendorPage.jsx'
 import { useVendor } from '../../hooks/useVendor.js'
 import {
+  formatOrderNo,
   formatPickup,
   formatTime,
   listStallOrders,
@@ -100,7 +101,7 @@ export default function Orders() {
                 {finished.map((order) => (
                   <li key={order.id} className="flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm shadow-sm">
                     <span>
-                      <span className="font-bold">#{order.orderNo}</span> {order.customerName}
+                      <span className="font-bold">{formatOrderNo(order.orderNo)}</span> {order.customerName}
                     </span>
                     <span className={order.status === 'completed' ? 'text-green-700' : 'text-red-700'}>
                       {{ completed: 'Picked up', rejected: 'Rejected', cancelled: 'Cancelled' }[order.status]}
@@ -149,7 +150,7 @@ function OrderCard({ order, onChange }) {
     <li className="rounded-2xl border-[1.5px] border-lto-orange/40 bg-white p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-display text-3xl leading-none tracking-wider text-lto-orange">#{order.orderNo}</p>
+          <p className="font-display text-3xl leading-none tracking-wider text-lto-orange">{formatOrderNo(order.orderNo)}</p>
           <p className="mt-1 font-semibold text-lto-black">{order.customerName}</p>
         </div>
         <div className="text-right text-xs text-neutral-600">

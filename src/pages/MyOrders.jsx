@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import CustomerPage, { PageMessage, SectionTitle } from '../components/customer/CustomerPage.jsx'
 import { useSession } from '../hooks/useSession.js'
-import { ACTIVE_STATUSES, formatPickup, listMyOrders, peso, statusLabels } from '../services/orderService.js'
+import { ACTIVE_STATUSES, formatOrderNo, formatPickup, listMyOrders, peso, statusLabels } from '../services/orderService.js'
 
 // The customer's orders: the ones still in progress first, then past ones.
 export default function MyOrders() {
@@ -58,7 +58,7 @@ function OrderList({ title, orders }) {
               to={`/orders/${order.id}`}
               className="flex items-center gap-4 rounded-2xl border-[1.5px] border-lto-navy/30 bg-white p-4 shadow-sm transition hover:shadow-md"
             >
-              <span className="font-display text-3xl leading-none tracking-wider text-lto-orange">#{order.orderNo}</span>
+              <span className="font-display text-3xl leading-none tracking-wider text-lto-orange">{formatOrderNo(order.orderNo)}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold text-lto-black">{order.stall?.name}</span>
                 <span className="block text-xs text-neutral-500">

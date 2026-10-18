@@ -48,6 +48,9 @@ export default function CartProvider({ children }) {
       removeStall(stallId) {
         update((current) => current.filter((l) => l.stallId !== stallId))
       },
+      clear() {
+        update(() => [])
+      },
     }
   }, [lines, storageKey])
 

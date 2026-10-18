@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import CustomerPage, { PageMessage } from '../components/customer/CustomerPage.jsx'
-import RadioOption from '../components/customer/RadioOption.jsx'
+import PlainPage from '../components/customer/PlainPage.jsx'
 import { useCart } from '../components/customer/cartContext.js'
 import { formatTime, getStallSchedule, orderErrorMessage, peso, placeOrder } from '../services/orderService.js'
 
@@ -33,8 +32,9 @@ function pickupTimes({ stall, hours, closures }, prepMinutes, now = new Date()) 
   return times
 }
 
-// Checkout for one stall's items in the cart: dine-in or take-out, pickup
-// time and payment method. Placing the order checks stock and hours again.
+// "Choose Payment Method", as in the client's screen: the items, the total,
+// then cash or QR. Pickup time and dine-in or take-out are asked right above
+// the payment buttons; tapping a payment button places the order.
 export default function Checkout() {
   const navigate = useNavigate()
   const { stallId } = useParams()
@@ -47,9 +47,8 @@ export default function Checkout() {
   const [loadError, setLoadError] = useState(false)
   const [diningPref, setDiningPref] = useState(null)
   const [pickupAt, setPickupAt] = useState('')
-  const [paymentMethod, setPaymentMethod] = useState(null)
   const [error, setError] = useState('')
-  const [placing, setPlacing] = useState(false)
+  const [placing, setPlacing] = useState(null) // the payment method being placed
 
   useEffect(() => {
     getStallSchedule(stallId)
@@ -59,86 +58,98 @@ export default function Checkout() {
 
   if (lines.length === 0 && !placing) {
     return (
-      <CustomerPage active="cart">
-        <PageMessage>
+      <PlainPage title="Choose Payment Method" backTo="/cart">
+        <p className="mt-16 px-5 text-center text-neutral-600">
           Nothing from this stall is in your cart.{' '}
           <Link to="/cart" className="font-semibold text-lto-orange underline">
             Back to cart
           </Link>
-        </PageMessage>
-      </CustomerPage>
+        </p>
+      </PlainPage>
     )
   }
 
   const times = schedule ? pickupTimes(schedule, prepMinutes) : []
+  // The earliest time unless the customer picks another.
+  const chosenTime = pickupAt || times[0]?.toISOString() || ''
   const hasQr = Boolean(schedule?.stall?.payment_qr_url)
+  const closed = schedule && times.length === 0
 
-  async function handlePlace() {
+  async function pay(paymentMethod) {
     setError('')
-    if (!diningPref) return setError('Choose dine-in or take-out.')
-    if (!pickupAt) return setError('Choose a pickup time.')
-    if (!paymentMethod) return setError('Choose how you’ll pay.')
-    setPlacing(true)
+    if (!diningPref) return setError('Choose dine-in or take-out first.')
+    if (!chosenTime) return setError('This stall isn’t taking orders right now.')
+    setPlacing(paymentMethod)
     try {
-      const orderId = await placeOrder({ stallId, pickupAt: new Date(pickupAt), diningPref, paymentMethod, lines })
+      const orderId = await placeOrder({ stallId, pickupAt: new Date(chosenTime), diningPref, paymentMethod, lines })
       cart.removeStall(stallId)
       navigate(`/orders/${orderId}`, { replace: true })
     } catch (err) {
       console.error(err)
       setError(orderErrorMessage(err))
-      setPlacing(false)
+      setPlacing(null)
     }
   }
 
   return (
-    <CustomerPage active="cart">
-      <div className="mx-auto max-w-2xl">
-        <h1 className="mt-6 text-3xl text-lto-orange lg:mt-10 lg:text-4xl">Checkout</h1>
-        <p className="text-sm text-neutral-600">{schedule?.stall?.name ?? lines[0]?.stallName}</p>
+    <PlainPage title="Choose Payment Method" backTo="/cart">
+      <div className="mx-auto w-full max-w-2xl px-5 pb-[26rem]">
+        <h2 className="mt-8 font-sans text-lg font-bold tracking-normal text-lto-black">Your Cart</h2>
+        <p className="text-xs text-neutral-500">{schedule?.stall?.name ?? lines[0]?.stallName}</p>
+        <ul className="mt-4 space-y-4">
+          {lines.map((line) => (
+            <li key={line.key} className="flex gap-4">
+              <span className="w-6 shrink-0 text-2xl leading-none font-bold text-lto-black">{line.quantity}</span>
+              <div className="min-w-0 flex-1">
+                <p className="leading-tight font-semibold text-neutral-700">{line.name}</p>
+                <ul className="mt-1 list-disc pl-5 text-sm text-neutral-600">
+                  {diningPref && <li>{diningPref === 'dine_in' ? 'Dine in' : 'Take out'}</li>}
+                  <li>{line.cutlery ? 'With utensils' : 'No utensils'}</li>
+                  {line.note && <li>“{line.note}”</li>}
+                </ul>
+              </div>
+              <span className="shrink-0 text-neutral-500">{peso(line.price * line.quantity)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex justify-between font-bold text-lto-black">
+          <span>TOTAL</span>
+          <span className="font-semibold text-neutral-600">{peso(total)}</span>
+        </div>
+      </div>
 
-        <section className="mt-4 rounded-2xl bg-white p-4 shadow-sm">
-          <h2 className="font-sans text-base font-bold tracking-normal text-lto-black">Your order</h2>
-          <ul className="mt-2 space-y-2">
-            {lines.map((line) => (
-              <li key={line.key} className="flex justify-between gap-3 text-sm">
-                <span>
-                  <span className="font-bold">{line.quantity}×</span> {line.name}
-                  <span className="block text-xs text-neutral-500">
-                    {line.cutlery ? 'With utensils' : 'No utensils'}
-                    {line.note && ` • “${line.note}”`}
-                  </span>
-                </span>
-                <span className="shrink-0 font-semibold">{peso(line.price * line.quantity)}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-3 flex justify-between border-t border-neutral-200 pt-3 font-bold">
-            <span>TOTAL</span>
-            <span>{peso(total)}</span>
-          </div>
-        </section>
-
-        <section className="mt-4 rounded-2xl bg-white p-4 shadow-sm">
-          <h2 className="font-sans text-base font-bold tracking-normal text-lto-black">Dine-in or take-out?</h2>
-          <RadioOption label="Dine-in" selected={diningPref === 'dine_in'} onSelect={() => setDiningPref('dine_in')} />
-          <RadioOption label="Take-out" selected={diningPref === 'take_out'} onSelect={() => setDiningPref('take_out')} />
-        </section>
-
-        <section className="mt-4 rounded-2xl bg-white p-4 shadow-sm">
-          <h2 className="font-sans text-base font-bold tracking-normal text-lto-black">Pickup time</h2>
-          {!schedule && !loadError && <p className="mt-2 text-sm text-neutral-500">Loading the stall’s hours…</p>}
-          {loadError && <p className="mt-2 text-sm text-red-700">We couldn’t load the stall’s hours. Check your connection.</p>}
-          {schedule && times.length === 0 && (
-            <p className="mt-2 text-sm text-red-700">This stall isn’t taking orders for the rest of today.</p>
-          )}
-          {times.length > 0 && (
-            <>
-              <select
-                value={pickupAt}
-                onChange={(e) => setPickupAt(e.target.value)}
-                className="mt-2 w-full rounded-xl border-[1.5px] border-lto-orange/50 bg-white px-3 py-3 text-base"
+      <div className="fixed inset-x-0 bottom-0 rounded-t-[2rem] bg-white shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.2)]">
+        <div className="mx-auto w-full max-w-2xl px-8 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              ['dine_in', 'Dine in'],
+              ['take_out', 'Take out'],
+            ].map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => {
+                  setDiningPref(value)
+                  setError('')
+                }}
+                aria-pressed={diningPref === value}
+                className={`rounded-xl border-[1.5px] py-2.5 text-sm font-bold ${
+                  diningPref === value ? 'border-lto-orange bg-lto-orange text-white' : 'border-lto-orange/60 text-lto-orange'
+                }`}
               >
-                <option value="">Choose a time…</option>
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <label className="mt-3 flex items-center justify-between gap-3 text-sm font-semibold text-lto-black">
+            Pickup time
+            {times.length > 0 ? (
+              <select
+                value={chosenTime}
+                onChange={(e) => setPickupAt(e.target.value)}
+                className="rounded-xl border-[1.5px] border-lto-orange/60 bg-white px-3 py-2 text-sm font-semibold text-lto-orange"
+              >
                 {times.map((t, index) => (
                   <option key={t.toISOString()} value={t.toISOString()}>
                     {formatTime(t)}
@@ -146,41 +157,45 @@ export default function Checkout() {
                   </option>
                 ))}
               </select>
-              <p className="mt-1 text-xs text-neutral-500">Your food takes about {prepMinutes} minutes to prepare.</p>
-            </>
-          )}
-        </section>
+            ) : (
+              <span className="text-right font-normal text-red-700">
+                {loadError ? 'Couldn’t load the stall’s hours' : closed ? 'Not taking orders right now' : 'Loading…'}
+              </span>
+            )}
+          </label>
 
-        <section className="mt-4 rounded-2xl bg-white p-4 shadow-sm">
-          <h2 className="font-sans text-base font-bold tracking-normal text-lto-black">Payment</h2>
-          <RadioOption label="Cash upon pick-up" selected={paymentMethod === 'cash'} onSelect={() => setPaymentMethod('cash')} />
-          {hasQr ? (
-            <RadioOption label="Online via QR code" selected={paymentMethod === 'qr'} onSelect={() => setPaymentMethod('qr')} />
-          ) : (
-            schedule && <p className="py-2 text-xs text-neutral-500">This stall only takes cash for now.</p>
-          )}
-          {paymentMethod === 'qr' && (
-            <p className="mt-1 text-xs text-neutral-600">
-              After placing your order, scan the stall’s QR code to pay, then upload a screenshot as proof.
+          {error && (
+            <p role="alert" className="mt-3 text-sm text-red-700">
+              {error}
             </p>
           )}
-        </section>
 
-        {error && (
-          <p role="alert" className="mt-4 text-sm text-red-700">
-            {error}
-          </p>
-        )}
-
-        <button
-          type="button"
-          onClick={handlePlace}
-          disabled={placing || times.length === 0}
-          className="mt-5 w-full rounded-xl bg-lto-orange py-3.5 text-base font-semibold text-white shadow-sm hover:bg-lto-orange/90 disabled:bg-neutral-400"
-        >
-          {placing ? 'Placing your order…' : `Place order • ${peso(total)}`}
-        </button>
+          <div className="mt-5 space-y-4">
+            <PayButton onClick={() => pay('cash')} disabled={Boolean(placing) || closed}>
+              {placing === 'cash' ? 'Placing order…' : 'Cash upon pick-up'}
+            </PayButton>
+            {hasQr && (
+              <PayButton onClick={() => pay('qr')} disabled={Boolean(placing) || closed}>
+                {placing === 'qr' ? 'Placing order…' : 'Online via QR code'}
+              </PayButton>
+            )}
+            {schedule && !hasQr && <p className="text-center text-xs text-neutral-500">This stall only takes cash for now.</p>}
+          </div>
+        </div>
       </div>
-    </CustomerPage>
+    </PlainPage>
+  )
+}
+
+function PayButton({ onClick, disabled, children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className="w-full rounded-2xl border-[1.5px] border-lto-orange py-4 text-base font-bold tracking-wide text-lto-orange uppercase hover:bg-lto-peach disabled:border-neutral-300 disabled:text-neutral-400"
+    >
+      {children}
+    </button>
   )
 }
