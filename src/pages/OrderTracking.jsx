@@ -246,7 +246,10 @@ function PaymentSection({ order, userId, onChange }) {
       {needsProof && (
         <form onSubmit={handleSend} className="mt-4 space-y-3">
           {order.stall?.paymentQrUrl && (
-            <img src={order.stall.paymentQrUrl} alt={`${order.stall.name} payment QR code`} className="mx-auto max-h-72 rounded-xl border border-neutral-200 bg-white" />
+            <div className="text-center">
+              <img src={order.stall.paymentQrUrl} alt={`${order.stall.name} payment QR code`} className="mx-auto max-h-72 rounded-xl border border-neutral-200 bg-white" />
+              <DownloadQrButton url={order.stall.paymentQrUrl} stallName={order.stall.name} />
+            </div>
           )}
           <label className="block text-sm font-medium">
             Payment screenshot
@@ -282,6 +285,49 @@ function PaymentSection({ order, userId, onChange }) {
         </form>
       )}
     </section>
+  )
+}
+
+// Saves the stall's QR as an image, so the customer can open it in GCash
+// or their bank app. Browsers ignore a plain download link for images from
+// another site (the QR is in Supabase storage), so it's fetched first.
+function DownloadQrButton({ url, stallName }) {
+  const [saving, setSaving] = useState(false)
+
+  async function handleDownload() {
+    setSaving(true)
+    try {
+      const response = await fetch(url)
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const blob = await response.blob()
+      const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg'
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(blob)
+      link.download = `${stallName || 'stall'} payment QR.${ext}`
+      document.body.append(link)
+      link.click()
+      link.remove()
+      setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
+    } catch {
+      // Couldn't download it here; open it so it can be saved from the browser.
+      window.open(url, '_blank', 'noopener')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleDownload}
+      disabled={saving}
+      className="mt-3 inline-flex items-center gap-2 rounded-xl border-[1.5px] border-lto-orange px-4 py-2 text-sm font-bold text-lto-orange hover:bg-lto-peach disabled:opacity-60"
+    >
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+      </svg>
+      {saving ? 'Saving…' : 'Download QR code'}
+    </button>
   )
 }
 
