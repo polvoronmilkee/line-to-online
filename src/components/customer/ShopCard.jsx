@@ -23,17 +23,17 @@ export default function ShopCard({ shop, isFavorite, onToggleFavorite, onSelect 
           {(shop.logoUrl || !shop.bannerUrl) && <StallLogo stall={shop} className="relative h-28 w-28 lg:h-24 lg:w-24" />}
         </span>
         <span className="block px-2 pt-1.5 pb-2 lg:px-3 lg:pt-2 lg:pb-3">
-          <span className="flex items-baseline justify-between gap-1">
-            <span className="truncate text-xs font-bold text-lto-black sm:text-sm lg:text-base">{shop.name}</span>
+          <span className="flex items-start justify-between gap-1.5">
+            <span className="line-clamp-2 text-sm leading-tight font-bold break-words text-lto-black lg:text-base">{shop.name}</span>
             <span
-              className={`shrink-0 text-[0.5rem] font-medium tracking-wide uppercase lg:text-[0.65rem] ${
+              className={`mt-0.5 shrink-0 text-[0.6rem] font-medium tracking-wide uppercase lg:text-[0.65rem] ${
                 shop.isOpen ? 'text-neutral-500' : 'text-lto-orange'
               }`}
             >
               {shop.isOpen ? 'Open' : 'Closed'}
             </span>
           </span>
-          <span className="block truncate text-[0.55rem] text-neutral-600 sm:text-[0.65rem] lg:text-xs">
+          <span className="mt-0.5 block truncate text-[0.65rem] text-neutral-600 lg:text-xs">
             {details || 'No menu yet'}
           </span>
         </span>

@@ -47,7 +47,7 @@ export default function StallList() {
           <PageMessage>No stalls are open on Line to Online yet. Check back soon!</PageMessage>
         )}
         {status === 'ready' && stalls.length > 0 && (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
             {stalls.map((shop) => (
               <ShopCard key={shop.id} shop={shop} onSelect={() => navigate(`/stall/${shop.id}`)} />
             ))}
