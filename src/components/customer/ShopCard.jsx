@@ -1,9 +1,10 @@
-import { StarIcon, UtensilsIcon } from './Icons.jsx'
+import { StarIcon } from './Icons.jsx'
+import { DEFAULT_STALL_COLOR, StallLogo } from './StallCover.jsx'
 
 // Stall card for the home grid. Tapping the card opens the stall; tapping
 // the star toggles it in favorites.
 export default function ShopCard({ shop, isFavorite, onToggleFavorite, onSelect }) {
-  const photo = shop.bannerUrl ?? shop.logoUrl
+  const color = shop.color || DEFAULT_STALL_COLOR
   const details = [shop.prepMinutes && `${shop.prepMinutes} mins prep.`, shop.category].filter(Boolean).join(' • ')
 
   return (
@@ -13,12 +14,13 @@ export default function ShopCard({ shop, isFavorite, onToggleFavorite, onSelect 
       }`}
     >
       <button type="button" onClick={() => onSelect(shop)} className="block w-full text-left">
-        <span className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-lto-peach text-lto-orange/50">
-          {photo ? (
-            <img src={photo} alt="" className={`h-full w-full object-cover ${shop.isOpen ? '' : 'grayscale'}`} />
-          ) : (
-            <UtensilsIcon className="h-8 w-8 lg:h-10 lg:w-10" />
-          )}
+        {/* Banner over the theme color, with the logo on top. The color edge shows even under a banner. */}
+        <span
+          className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b-4 ${shop.isOpen ? '' : 'grayscale'}`}
+          style={{ backgroundColor: color, borderColor: color }}
+        >
+          {shop.bannerUrl && <img src={shop.bannerUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+          {(shop.logoUrl || !shop.bannerUrl) && <StallLogo stall={shop} className="relative h-28 w-28 lg:h-24 lg:w-24" />}
         </span>
         <span className="block px-2 pt-1.5 pb-2 lg:px-3 lg:pt-2 lg:pb-3">
           <span className="flex items-baseline justify-between gap-1">

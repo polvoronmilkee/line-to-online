@@ -5,6 +5,7 @@ import { supabase } from '../utils/supabaseClient.js'
 
 const BUCKET = 'stall-assets'
 export const MAX_PHOTO_MB = 2
+export const MAX_BANNER_MB = 4
 
 export const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
@@ -93,21 +94,22 @@ export async function loadVendorData(userId) {
 
 // --- Stall ---
 
-export async function updateStall(stallId, { name, description, color, logoUrl, isOpen }) {
+export async function updateStall(stallId, { name, description, color, logoUrl, bannerUrl, isOpen }) {
   const fields = {}
   if (name !== undefined) fields.name = name
   if (description !== undefined) fields.description = description || null
   if (color !== undefined) fields.layout_theme = color
   if (logoUrl !== undefined) fields.logo_url = logoUrl
+  if (bannerUrl !== undefined) fields.banner_url = bannerUrl
   if (isOpen !== undefined) fields.is_open = isOpen
   const row = check(await supabase.from('stalls').update(fields).eq('id', stallId).select('*').single())
   return toStall(row)
 }
 
 // Returns a message for a photo that can't be uploaded, or '' if it's fine.
-export function checkPhoto(file) {
+export function checkPhoto(file, maxMb = MAX_PHOTO_MB) {
   if (!file.type.startsWith('image/')) return 'Choose an image file (PNG, JPG or WebP).'
-  if (file.size > MAX_PHOTO_MB * 1024 * 1024) return `The photo must be under ${MAX_PHOTO_MB} MB.`
+  if (file.size > maxMb * 1024 * 1024) return `The photo must be under ${maxMb} MB.`
   return ''
 }
 

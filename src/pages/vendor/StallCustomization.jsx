@@ -1,39 +1,48 @@
 import { useEffect, useState } from 'react'
-import { checkPhoto } from '../../services/vendorService.js'
-import { CheckIcon, PaletteIcon, UploadIcon, UtensilsIcon } from '../../components/vendor/Icons.jsx'
+import { checkPhoto, MAX_BANNER_MB } from '../../services/vendorService.js'
+import { CheckIcon, PaletteIcon, UploadIcon } from '../../components/vendor/Icons.jsx'
+import ShopCard from '../../components/customer/ShopCard.jsx'
+import StallCover from '../../components/customer/StallCover.jsx'
 import { stallThemes } from '../../components/vendor/stallThemes.js'
 import { useVendor } from '../../hooks/useVendor.js'
 import VendorPage from '../../components/vendor/VendorPage.jsx'
 
-// Stall name, description, theme color and logo, with a live preview of how
-// the stall looks to customers. Saved to the stalls table.
+// Stall name, description, theme color, logo and banner, with a live preview
+// built from the same parts the customer pages use. Saved to the stalls table.
 export default function StallCustomization() {
   const vendor = useVendor()
   const [draft, setDraft] = useState(vendor.stall)
   const [logo, setLogo] = useState(null) // { file, url } once a new logo is picked
+  const [banner, setBanner] = useState(null) // same, for the banner
   const [tool, setTool] = useState('theme') // 'theme' | 'color'
   const [status, setStatus] = useState('idle') // 'idle' | 'saving' | 'saved'
   const [error, setError] = useState('')
 
-  // Free the local preview URL.
+  // Free the local preview URLs.
   useEffect(() => () => logo && URL.revokeObjectURL(logo.url), [logo])
+  useEffect(() => () => banner && URL.revokeObjectURL(banner.url), [banner])
 
-  const preview = { ...draft, logoUrl: logo?.url ?? draft.logoUrl }
+  const preview = { ...draft, logoUrl: logo?.url ?? draft.logoUrl, bannerUrl: banner?.url ?? draft.bannerUrl }
 
   function update(changes) {
     setDraft((current) => ({ ...current, ...changes }))
     setStatus('idle')
   }
 
-  function pickLogo(event) {
+  const pickImage = (setImage, maxMb) => (event) => {
     const file = event.target.files[0]
     event.target.value = ''
     if (!file) return
-    const problem = checkPhoto(file)
+    const problem = checkPhoto(file, maxMb)
     if (problem) return setError(problem)
     setError('')
-    setLogo({ file, url: URL.createObjectURL(file) })
+    setImage({ file, url: URL.createObjectURL(file) })
     setStatus('idle')
+  }
+
+  function removeBanner() {
+    setBanner(null)
+    update({ bannerUrl: null })
   }
 
   async function handleSave() {
@@ -43,9 +52,11 @@ export default function StallCustomization() {
     setError('')
     try {
       const logoUrl = logo ? await vendor.uploadImage('logo', logo.file) : draft.logoUrl
-      await vendor.saveStall({ name, description: draft.description.trim(), color: draft.color, logoUrl })
-      setDraft((current) => ({ ...current, name, description: current.description.trim(), logoUrl }))
+      const bannerUrl = banner ? await vendor.uploadImage('banner', banner.file) : draft.bannerUrl
+      await vendor.saveStall({ name, description: draft.description.trim(), color: draft.color, logoUrl, bannerUrl })
+      setDraft((current) => ({ ...current, name, description: current.description.trim(), logoUrl, bannerUrl }))
       setLogo(null)
+      setBanner(null)
       setStatus('saved')
     } catch (err) {
       console.error(err)
@@ -55,7 +66,7 @@ export default function StallCustomization() {
   }
 
   const toolBase =
-    'flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] p-2 text-center text-xs font-medium transition sm:text-sm'
+    'flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] p-2 text-center text-xs font-medium transition sm:text-sm'
   const toolClasses = (active) =>
     `${toolBase} ${active ? 'border-lto-orange bg-lto-peach text-lto-black' : 'border-neutral-300 bg-white text-neutral-500 hover:border-lto-orange'}`
   const fieldClasses =
@@ -65,9 +76,11 @@ export default function StallCustomization() {
     <VendorPage title="Digital Stall Customization">
       <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-10">
         <section aria-label="Preview" className="lg:sticky lg:top-6">
-          <StallBanner stall={preview} />
+          <StallCover stall={preview} className="aspect-[2/1] rounded-2xl" />
           <p className="mt-6 mb-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase">How customers see it</p>
-          <StallCardPreview stall={preview} />
+          <div className="w-40">
+            <ShopCard shop={preview} onSelect={() => {}} />
+          </div>
         </section>
 
         <section className="mt-8 lg:mt-0">
@@ -88,7 +101,7 @@ export default function StallCustomization() {
             />
           </label>
 
-          <div className="mt-5 grid grid-cols-3 gap-3">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <button type="button" onClick={() => setTool('theme')} aria-pressed={tool === 'theme'} className={toolClasses(tool === 'theme')}>
               <PaletteIcon className="h-10 w-10 text-lto-orange sm:h-12 sm:w-12" />
               Choose Theme
@@ -100,9 +113,19 @@ export default function StallCustomization() {
             <label className={`${toolBase} cursor-pointer border-neutral-300 bg-neutral-300 text-lto-black hover:border-lto-orange`}>
               <UploadIcon className="h-10 w-10 sm:h-12 sm:w-12" />
               {preview.logoUrl ? 'Change Logo' : 'Upload Logo'}
-              <input type="file" accept="image/*" onChange={pickLogo} className="sr-only" />
+              <input type="file" accept="image/*" onChange={pickImage(setLogo)} className="sr-only" />
+            </label>
+            <label className={`${toolBase} cursor-pointer border-neutral-300 bg-neutral-300 text-lto-black hover:border-lto-orange`}>
+              <UploadIcon className="h-10 w-10 sm:h-12 sm:w-12" />
+              {preview.bannerUrl ? 'Change Banner' : 'Upload Banner'}
+              <input type="file" accept="image/*" onChange={pickImage(setBanner, MAX_BANNER_MB)} className="sr-only" />
             </label>
           </div>
+          {preview.bannerUrl && (
+            <button type="button" onClick={removeBanner} className="mt-2 text-sm font-semibold text-lto-orange hover:underline">
+              Remove banner
+            </button>
+          )}
 
           <div className="mt-4 rounded-xl border-[1.5px] border-neutral-200 bg-white p-4">
             {tool === 'theme' ? (
@@ -163,50 +186,5 @@ export default function StallCustomization() {
         </section>
       </div>
     </VendorPage>
-  )
-}
-
-function Logo({ stall, className }) {
-  return stall.logoUrl ? (
-    <img src={stall.logoUrl} alt="" className={`shrink-0 rounded-2xl h-20 w-20 bg-white object-cover ${className}`} />
-  ) : (
-    <span className={`flex shrink-0 items-center justify-center rounded-xl bg-white/20 text-white ${className}`}>
-      <UtensilsIcon className="h-1/2 w-1/2" />
-    </span>
-  )
-}
-
-function StallBanner({ stall }) {
-  return (
-    <div className="relative flex aspect-[2/1] items-center justify-center gap-4 overflow-hidden rounded-2xl px-6 shadow-md" style={{ backgroundColor: stall.color }}>
-      {stall.bannerUrl && (
-        <>
-          <img src={stall.bannerUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
-          <span className="absolute inset-0 bg-black/35" />
-        </>
-      )}
-      <Logo stall={stall} className="relative h-20 w-20 sm:h-28 sm:w-28" />
-      <span className="relative min-w-0 truncate font-display text-4xl tracking-wider text-lto-cream uppercase drop-shadow sm:text-6xl">
-        {stall.name || 'Stall Name'}
-      </span>
-    </div>
-  )
-}
-
-// Mirrors the stall card on the customer home page.
-function StallCardPreview({ stall }) {
-  return (
-    <div className="w-40 overflow-hidden rounded-2xl border-[1.5px] border-lto-navy bg-white shadow-sm">
-      <span className="flex aspect-[4/3] items-center justify-center" style={{ backgroundColor: stall.color }}>
-        <Logo stall={stall} className="h-14 w-14" />
-      </span>
-      <span className="block px-2 pt-1.5 pb-2">
-        <span className="flex items-baseline justify-between gap-1">
-          <span className="truncate text-sm font-bold text-lto-black">{stall.name || 'Stall Name'}</span>
-          <span className="shrink-0 text-[0.5rem] font-medium tracking-wide text-neutral-500 uppercase">{stall.isOpen ? 'Open' : 'Closed'}</span>
-        </span>
-        <span className="block truncate text-[0.6rem] text-neutral-600">{stall.description || 'Add a short description'}</span>
-      </span>
-    </div>
   )
 }
