@@ -4,6 +4,7 @@ import AuthLayout from '../components/AuthLayout.jsx'
 import Button from '../components/Button.jsx'
 import RememberMeCheckbox from '../components/RememberMeCheckbox.jsx'
 import TextField from '../components/TextField.jsx'
+import { useImageCrop } from '../hooks/useImageCrop.jsx'
 import { setRememberMe } from '../utils/supabaseClient.js'
 import { EmailExistsError, setPendingAvatar, signUpStudent } from '../services/authService.js'
 
@@ -34,6 +35,7 @@ export default function SignUp() {
   const [remember, setRemember] = useState(true)
   const [photoFile, setPhotoFile] = useState(null)
   const [photoPreview, setPhotoPreview] = useState(null)
+  const cropper = useImageCrop()
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -47,14 +49,14 @@ export default function SignUp() {
 
   function handlePhoto(event) {
     const file = event.target.files?.[0]
+    event.target.value = ''
     if (!file) return
-    if (file.size > MAX_PHOTO_MB * 1024 * 1024) {
-      setError(`Photo must be under ${MAX_PHOTO_MB} MB.`)
-      return
-    }
-    setError('')
-    setPhotoFile(file)
-    setPhotoPreview(URL.createObjectURL(file))
+    const problem = cropper.open(file, 'avatar', (cropped) => {
+      if (cropped.size > MAX_PHOTO_MB * 1024 * 1024) return setError(`Photo must be under ${MAX_PHOTO_MB} MB.`)
+      setPhotoFile(cropped)
+      setPhotoPreview(URL.createObjectURL(cropped))
+    })
+    setError(problem)
   }
 
   async function handleSubmit(event) {
@@ -129,6 +131,7 @@ export default function SignUp() {
           </span>
           <input type="file" accept="image/*" onChange={handlePhoto} className="sr-only" />
         </label>
+        {cropper.element}
 
         <p className="mt-6 mb-2 text-sm text-lto-orange">Information</p>
         <div className="flex flex-col gap-3">

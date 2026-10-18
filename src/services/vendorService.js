@@ -5,6 +5,7 @@ import { supabase } from '../utils/supabaseClient.js'
 
 const BUCKET = 'stall-assets'
 export const MAX_PHOTO_MB = 2
+export const MAX_BANNER_MB = 4
 
 export const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
@@ -65,6 +66,15 @@ function check({ data, error }) {
   return data
 }
 
+// An update the database refused (e.g. the login expired) changes no rows
+// without an error. Treat that as a failed save so the page doesn't show a
+// change that never happened.
+function checkSaved(result) {
+  const rows = check(result)
+  if (!rows || rows.length === 0) throw new Error('No rows were saved')
+  return rows
+}
+
 // Everything the vendor pages show, or `stall: null` if the vendor hasn't
 // set up a stall yet.
 export async function loadVendorData(userId) {
@@ -84,21 +94,22 @@ export async function loadVendorData(userId) {
 
 // --- Stall ---
 
-export async function updateStall(stallId, { name, description, color, logoUrl, isOpen }) {
+export async function updateStall(stallId, { name, description, color, logoUrl, bannerUrl, isOpen }) {
   const fields = {}
   if (name !== undefined) fields.name = name
   if (description !== undefined) fields.description = description || null
   if (color !== undefined) fields.layout_theme = color
   if (logoUrl !== undefined) fields.logo_url = logoUrl
+  if (bannerUrl !== undefined) fields.banner_url = bannerUrl
   if (isOpen !== undefined) fields.is_open = isOpen
   const row = check(await supabase.from('stalls').update(fields).eq('id', stallId).select('*').single())
   return toStall(row)
 }
 
 // Returns a message for a photo that can't be uploaded, or '' if it's fine.
-export function checkPhoto(file) {
+export function checkPhoto(file, maxMb = MAX_PHOTO_MB) {
   if (!file.type.startsWith('image/')) return 'Choose an image file (PNG, JPG or WebP).'
-  if (file.size > MAX_PHOTO_MB * 1024 * 1024) return `The photo must be under ${MAX_PHOTO_MB} MB.`
+  if (file.size > maxMb * 1024 * 1024) return `The photo must be under ${maxMb} MB.`
   return ''
 }
 
@@ -125,40 +136,59 @@ async function listMenuItems(stallId) {
   return rows.map(toItem)
 }
 
-// Creates or updates an item, then replaces its allergen tags when
-// `allergenIds` is given. Returns the saved item.
+// Creates or updates an item, then sets its allergen tags when
+// `allergenIds` is given. Only the fields present in `item` are written, so
+// stock or availability changed elsewhere isn't overwritten. Returns the
+// saved item as it is in the database.
 export async function saveMenuItem(stallId, item) {
   const row = toItemRow(item)
-  const saved = item.id
-    ? check(await supabase.from('menu_items').update(row).eq('id', item.id).select('id').single())
-    : check(await supabase.from('menu_items').insert({ stall_id: stallId, ...row }).select('id').single())
-
-  if (item.allergenIds) {
-    check(await supabase.from('menu_item_allergens').delete().eq('menu_item_id', saved.id))
-    if (item.allergenIds.length > 0) {
-      check(
-        await supabase
-          .from('menu_item_allergens')
-          .insert(item.allergenIds.map((allergen_id) => ({ menu_item_id: saved.id, allergen_id })))
-      )
-    }
+  let id = item.id
+  if (!id) {
+    id = check(await supabase.from('menu_items').insert({ stall_id: stallId, ...row }).select('id').single()).id
+  } else if (Object.keys(row).length > 0) {
+    checkSaved(await supabase.from('menu_items').update(row).eq('id', id).select('id'))
   }
 
-  return toItem(check(await supabase.from('menu_items').select(ITEM_FIELDS).eq('id', saved.id).single()))
+  if (item.allergenIds) await setItemAllergens(id, item.allergenIds)
+
+  return toItem(check(await supabase.from('menu_items').select(ITEM_FIELDS).eq('id', id).single()))
+}
+
+// Adds the missing tags first and only then removes the unwanted ones, so a
+// failed save never leaves a dish with fewer allergens than it really has.
+async function setItemAllergens(itemId, allergenIds) {
+  const current = check(
+    await supabase.from('menu_item_allergens').select('allergen_id').eq('menu_item_id', itemId)
+  ).map((row) => row.allergen_id)
+  const toAdd = allergenIds.filter((id) => !current.includes(id))
+  const toRemove = current.filter((id) => !allergenIds.includes(id))
+
+  if (toAdd.length > 0) {
+    check(
+      await supabase
+        .from('menu_item_allergens')
+        .insert(toAdd.map((allergen_id) => ({ menu_item_id: itemId, allergen_id })))
+    )
+  }
+  if (toRemove.length > 0) {
+    check(
+      await supabase.from('menu_item_allergens').delete().eq('menu_item_id', itemId).in('allergen_id', toRemove)
+    )
+  }
 }
 
 // Applies { [itemId]: { stock, isAvailable, ... } } in one round of requests.
 export async function updateMenuItems(changesById) {
   await Promise.all(
     Object.entries(changesById).map(async ([id, changes]) =>
-      check(await supabase.from('menu_items').update(toItemRow(changes)).eq('id', id))
+      checkSaved(await supabase.from('menu_items').update(toItemRow(changes)).eq('id', id).select('id'))
     )
   )
 }
 
 // Hides the item from customers without deleting it, so past orders keep it.
 export async function archiveMenuItem(id) {
-  check(await supabase.from('menu_items').update({ archived_at: new Date().toISOString() }).eq('id', id))
+  checkSaved(await supabase.from('menu_items').update({ archived_at: new Date().toISOString() }).eq('id', id).select('id'))
 }
 
 // --- Business hours and closures ---

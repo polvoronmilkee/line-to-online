@@ -31,7 +31,7 @@ export default function LowStock() {
       {urgentCount > 0 ? (
         <p
           role="alert"
-          className="mt-5 flex items-center gap-3 rounded-full bg-lto-orange px-5 py-2.5 font-bold tracking-wide text-white uppercase shadow-md lg:mt-8 lg:inline-flex lg:pr-10"
+          className="mt-5 flex items-center gap-3 rounded-full bg-lto-red-warning px-5 py-2.5 font-bold tracking-wide text-white uppercase shadow-md lg:mt-8 lg:inline-flex lg:pr-10"
         >
           <AlertIcon className="h-7 w-7 shrink-0" />
           Urgent stock alert: {urgentCount} {urgentCount === 1 ? 'item' : 'items'} running low

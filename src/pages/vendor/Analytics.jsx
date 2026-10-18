@@ -84,7 +84,7 @@ export default function Analytics() {
                         <span className="text-sm text-neutral-500">
                           {item.stock} left · alert at {item.lowStockThreshold}
                         </span>
-                        <span className={`block text-[0.65rem] font-bold uppercase ${status === 'low' ? 'text-red-700' : 'text-red-600'}`}>
+                        <span className={`block text-[0.65rem] font-bold uppercase ${status === 'low' ? 'text-lto-red-warning' : 'text-red-600'}`}>
                           {statusLabels[status]}
                         </span>
                       </span>
@@ -167,7 +167,7 @@ function StatusSplit({ counts }) {
   const total = counts.available + counts.low + counts.unavailable
   const segments = [
     { label: statusLabels.available, value: counts.available, color: 'bg-lto-navy' },
-    { label: statusLabels.low, value: counts.low, color: 'bg-lto-orange' },
+    { label: statusLabels.low, value: counts.low, color: 'bg-lto-red-warning' },
     { label: statusLabels.unavailable, value: counts.unavailable, color: 'bg-neutral-400' },
   ]
 

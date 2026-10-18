@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router'
 import CustomerPage, { PageMessage } from '../components/customer/CustomerPage.jsx'
 import FoodCard from '../components/customer/FoodCard.jsx'
 import { StarIcon } from '../components/customer/Icons.jsx'
+import StallCover from '../components/customer/StallCover.jsx'
 import { getStall, listStallMenu, watchStallMenu } from '../services/customerService.js'
 
 // Shop details page: cover banner, shop info and the menu grid. The menu
@@ -66,7 +67,10 @@ export default function StallDetails() {
 
       {status === 'ready' && (
         <>
-          <ShopCover shop={shop} />
+          <StallCover
+            stall={shop}
+            className="mt-3 aspect-[16/8] w-full rounded-2xl sm:aspect-[16/6] lg:mt-5 lg:aspect-[16/4] lg:rounded-3xl"
+          />
           <ShopInfo shop={shop} isFavorite={isFavorite} onToggleFavorite={() => setIsFavorite((value) => !value)} />
 
           <section className="mt-6 lg:mt-10">
@@ -117,38 +121,16 @@ function CategoryChip({ selected, onClick, children }) {
   )
 }
 
-// Stall banner: the vendor's banner photo, or the stall name on a dark panel.
-function ShopCover({ shop }) {
-  return (
-    <div className="relative mt-3 flex aspect-[16/8] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-neutral-800 to-neutral-950 shadow-md sm:aspect-[16/6] lg:mt-5 lg:aspect-[16/4] lg:rounded-3xl">
-      {shop.bannerUrl ? (
-        <img src={shop.bannerUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      ) : (
-        <>
-          <span className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-lto-orange/40 to-transparent" />
-          <span className="relative self-center pl-[6%] font-display text-4xl leading-[0.85] tracking-wider text-white sm:text-5xl lg:text-6xl">
-            {shop.name.split(' ').map((word, index) => (
-              <span key={index} className="block">
-                {word}
-              </span>
-            ))}
-          </span>
-        </>
-      )}
-    </div>
-  )
-}
-
 // Shop name, rating, favorite, open status and prep time under the cover.
 function ShopInfo({ shop, isFavorite, onToggleFavorite }) {
   return (
     <section className="mt-3 lg:mt-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h1 className="text-3xl leading-tight text-lto-black sm:text-4xl lg:text-5xl">{shop.name}</h1>
-        <span className="flex items-center gap-1 text-sm font-semibold text-lto-navy lg:text-base">
+        {/* <span className="flex items-center gap-1 text-sm font-semibold text-lto-navy lg:text-base">
           <StarIcon filled className="h-5 w-5" />
           {shop.rating === null ? 'New' : shop.rating.toFixed(1)}
-        </span>
+        </span> */}
         <button
           type="button"
           onClick={onToggleFavorite}
@@ -156,7 +138,7 @@ function ShopInfo({ shop, isFavorite, onToggleFavorite }) {
           aria-pressed={isFavorite}
           className="ml-auto flex h-9 w-9 items-center justify-center rounded-full hover:bg-lto-peach"
         >
-          <StarIcon filled={isFavorite} className={`h-7 w-7 ${isFavorite ? 'text-yellow-400' : 'text-lto-orange'}`} />
+          <StarIcon filled={isFavorite} className={`h-7 w-7 s=xl:h-20 ${isFavorite ? 'text-yellow-400' : 'text-lto-orange'}`} />
         </button>
       </div>
 

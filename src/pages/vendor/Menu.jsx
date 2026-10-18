@@ -108,7 +108,7 @@ function MenuRow({ item, selected }) {
         <span className="block text-xs text-neutral-500">
           {categoryName(categories, item.categoryId)} • {formatPeso(item.price)} • {item.stock} in stock
         </span>
-        <span className={`text-[0.65rem] font-bold uppercase ${status === 'unavailable' ? 'text-red-600' : 'text-lto-orange'}`}>
+        <span className={`text-[0.65rem] font-bold uppercase ${status === 'unavailable' ? 'text-red-600' : status === 'low' ? 'text-lto-red-warning' : 'text-lto-orange'}`}>
           {statusLabels[status]}
         </span>
       </span>

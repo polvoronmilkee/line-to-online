@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { Palette, Upload, ImagePlus } from "lucide-react";
 import { supabase } from "../../utils/supabaseClient";
 import { stallThemes as THEMES } from "../../components/vendor/stallThemes.js";
+import { useImageCrop } from "../../hooks/useImageCrop.jsx";
 
 const BUCKET = "stall-assets";
 const LIMITS = { logo: 2, banner: 4 }; // MB
@@ -31,6 +32,7 @@ export default function StallSetupPage() {
   const [themesOpen, setThemesOpen] = useState(false);
   const [logo, setLogo] = useState({ file: null, url: null });
   const [banner, setBanner] = useState({ file: null, url: null });
+  const cropper = useImageCrop();
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -63,10 +65,11 @@ export default function StallSetupPage() {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
-    if (!file.type.startsWith("image/")) return setError("Choose an image file (PNG, JPG or WebP).");
-    if (file.size > LIMITS[kind] * 1024 * 1024) return setError(`The ${kind} must be under ${LIMITS[kind]} MB.`);
-    setError("");
-    setter({ file, url: URL.createObjectURL(file) });
+    const problem = cropper.open(file, kind, (cropped) => {
+      if (cropped.size > LIMITS[kind] * 1024 * 1024) return setError(`The ${kind} must be under ${LIMITS[kind]} MB.`);
+      setter({ file: cropped, url: URL.createObjectURL(cropped) });
+    });
+    setError(problem);
   };
 
   const upload = async (file, kind) => {
@@ -202,6 +205,7 @@ export default function StallSetupPage() {
           </div>
         </div>
       </form>
+      {cropper.element}
     </div>
   );
 }
