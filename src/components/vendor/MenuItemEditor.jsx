@@ -53,18 +53,24 @@ export default function MenuItemEditor({ item }) {
     setError('')
     try {
       const imageUrl = photo ? await uploadImage('menu', photo.file) : draft.imageUrl
-      await saveItem({
-        id: item?.id,
+      const values = {
         name,
-        description: draft.description.trim() || null,
+        description: draft.description.trim(),
         categoryId: draft.categoryId || null,
         price: Number(draft.price) || 0,
-        prepMinutes: Math.max(0, Number.parseInt(draft.prepMinutes, 10) || 0),
+        // The database allows 1 to 240 minutes.
+        prepMinutes: Math.min(240, Math.max(1, Number.parseInt(draft.prepMinutes, 10) || 1)),
         stock: Math.max(0, Number.parseInt(draft.stock, 10) || 0),
         lowStockThreshold: Math.max(0, Number.parseInt(draft.lowStockThreshold, 10) || 0),
         isAvailable: draft.isAvailable,
         imageUrl,
-      })
+      }
+      // For an existing item, send only what the vendor changed here, so stock
+      // or availability changed elsewhere (another page, a customer's order)
+      // since the form opened isn't overwritten with the old value.
+      const changes = isNew ? values : Object.fromEntries(Object.entries(values).filter(([field, value]) => value !== item[field]))
+      if (changes.description === '') changes.description = null
+      await saveItem({ id: item?.id, ...changes })
       navigate('/vendor/menu')
     } catch (err) {
       console.error(err)
