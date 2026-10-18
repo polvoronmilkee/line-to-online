@@ -30,11 +30,11 @@ export default function BottomNav({ active = 'home', onNavigate }) {
   )
 }
 
-// Number of items in the cart, on the cart tab.
-export function CountBadge({ count, className = 'top-0 right-2' }) {
+// A small count on an icon: items in the cart, unread notifications.
+export function CountBadge({ count, label = 'in cart', className = 'top-0 right-2' }) {
   return (
     <span
-      aria-label={`${count} in cart`}
+      aria-label={`${count} ${label}`}
       className={`absolute flex h-5 min-w-5 items-center justify-center rounded-full bg-lto-navy px-1 text-[0.65rem] font-bold text-white ${className}`}
     >
       {count > 99 ? '99+' : count}

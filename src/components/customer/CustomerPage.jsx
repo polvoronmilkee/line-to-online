@@ -22,7 +22,7 @@ export default function CustomerPage({ active = 'home', header, children }) {
         building="Building"
         active={active}
         onPickLocation={() => {}} // TODO: department & building picker
-        onOpenNotifications={() => {}} // TODO: notifications page
+        onOpenNotifications={() => navigate('/notifications')}
         onNavigate={goToTab}
         onLogout={handleLogout}
       >

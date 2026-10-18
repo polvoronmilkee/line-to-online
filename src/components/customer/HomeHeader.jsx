@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { CountBadge } from './BottomNav.jsx'
 import { useCart } from './cartContext.js'
+import { useNotifications } from '../notificationsContext.js'
 import { BellIcon, MenuIcon, PinIcon } from './Icons.jsx'
 import { navItems } from './navItems.jsx'
 
@@ -18,6 +19,7 @@ export default function HomeHeader({
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const cartCount = useCart().count
+  const { unread } = useNotifications()
 
   return (
     <div className="flex items-center justify-between gap-3">
@@ -61,10 +63,11 @@ export default function HomeHeader({
         <button
           type="button"
           onClick={onOpenNotifications}
-          aria-label="Notifications"
-          className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"
+          aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}
+          className="relative flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"
         >
           <BellIcon className="h-7 w-7" />
+          {unread > 0 && <CountBadge count={unread} label="unread" className="top-0.5 right-0.5" />}
         </button>
         <button
           type="button"

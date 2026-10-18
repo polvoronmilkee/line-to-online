@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import logo from '../../assets/logos/lto-logo.png'
+import { CountBadge } from '../customer/BottomNav.jsx'
+import { BellIcon } from '../customer/Icons.jsx'
+import { useNotifications } from '../notificationsContext.js'
 import { MenuIcon } from './Icons.jsx'
 import { activeNavId, navItems } from './navItems.jsx'
 import { useVendor } from '../../hooks/useVendor.js'
@@ -31,6 +34,7 @@ function AppBar() {
   const { stall, logout } = useVendor()
   const active = activeNavId(useLocation().pathname)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { unread } = useNotifications()
 
   return (
     <div className="flex items-center justify-between gap-3">
@@ -61,7 +65,15 @@ function AppBar() {
         </ul>
       </nav>
 
-      <div className="relative shrink-0 text-white">
+      <div className="relative flex shrink-0 items-center gap-1 text-white">
+        <Link
+          to="/vendor/notifications"
+          aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}
+          className="relative flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"
+        >
+          <BellIcon className="h-7 w-7" />
+          {unread > 0 && <CountBadge count={unread} label="unread" className="top-0.5 right-0.5" />}
+        </Link>
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
