@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import FoodImage from '../components/customer/FoodImage.jsx'
 import { ChevronIcon } from '../components/customer/Icons.jsx'
 import QuantityStepper from '../components/customer/QuantityStepper.jsx'
 import RadioOption from '../components/customer/RadioOption.jsx'
+import { DEFAULT_STALL_COLOR, StallLogo } from '../components/customer/StallCover.jsx'
 import StockLabel from '../components/customer/StockLabel.jsx'
-import { canOrder, getMenuItem, stockStatus, watchStallMenu } from '../services/customerService.js'
+import { canOrder, getMenuItem, getStall, stockStatus, watchStallMenu } from '../services/customerService.js'
 
 const UTENSIL_OPTIONS = ['No utensils', 'With utensils']
 
@@ -16,6 +17,7 @@ export default function FoodDetails() {
   const navigate = useNavigate()
   const { id, foodId } = useParams()
   const [item, setItem] = useState(null)
+  const [stall, setStall] = useState(null)
   const [status, setStatus] = useState('loading') // loading | ready | missing | error
 
   const [quantity, setQuantity] = useState(1)
@@ -36,6 +38,13 @@ export default function FoodDetails() {
   useEffect(() => {
     load()
   }, [load])
+
+  // The stall card is extra, so the dish still shows if this fails.
+  useEffect(() => {
+    getStall(id)
+      .then(setStall)
+      .catch(() => setStall(null))
+  }, [id])
 
   // Keep stock and price current while the page is open.
   useEffect(() => watchStallMenu(id, () => load()), [id, load])
@@ -97,6 +106,8 @@ export default function FoodDetails() {
             <p className="mt-3 text-xs leading-relaxed text-neutral-600 sm:text-sm">{item.description}</p>
           )}
 
+          {stall && <StallLink stall={stall} />}
+
           <SectionHeader title="Ingredients" />
           <p className={`text-sm ${item.ingredients ? 'text-neutral-700' : 'italic text-neutral-400'}`}>
             {item.ingredients || 'Ingredients not provided'}
@@ -135,6 +146,28 @@ export default function FoodDetails() {
         onAdd={addToCart}
       />
     </div>
+  )
+}
+
+// The stall selling this dish, in its theme color. Opens the stall page.
+function StallLink({ stall }) {
+  const color = stall.color || DEFAULT_STALL_COLOR
+  return (
+    <Link
+      to={`/stall/${stall.id}`}
+      className="mt-4 flex items-center gap-3 rounded-2xl border-[1.5px] p-2.5 pr-3 transition hover:shadow-md"
+      style={{ borderColor: color, backgroundColor: `color-mix(in srgb, ${color} 15%, white)` }}
+    >
+      <StallLogo stall={stall} className="h-12 w-12 border-2" />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-bold text-lto-black sm:text-base">{stall.name}</span>
+        <span className="block text-xs text-neutral-600">
+          <span className={`font-semibold ${stall.isOpen ? 'text-green-700' : 'text-lto-orange'}`}>{stall.isOpen ? 'Open now' : 'Closed'}</span>
+          {' • View stall'}
+        </span>
+      </span>
+      <ChevronIcon direction="right" className="h-5 w-5 shrink-0 text-neutral-500" />
+    </Link>
   )
 }
 
