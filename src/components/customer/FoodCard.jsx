@@ -17,8 +17,8 @@ export default function FoodCard({ item, onSelect, showStall = false }) {
         blocked ? 'opacity-60 grayscale' : ''
       }`}
     >
-      <span className="relative block">
-        <FoodImage src={item.imageUrl} className="w-full aspect-[4/3]" />
+      <span className="relative block w-full overflow-hidden pt-[75%]">
+        <FoodImage src={item.imageUrl} className="absolute inset-0" />
         {blocked && (
           <span className="absolute inset-0 flex items-center justify-center">
             <span className="rounded-full bg-lto-black/80 px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">

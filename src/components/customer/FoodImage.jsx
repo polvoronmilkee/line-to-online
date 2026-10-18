@@ -6,9 +6,12 @@ import { UtensilsIcon } from './Icons.jsx'
 export default function FoodImage({ src, className = '', iconClassName = 'h-8 w-8 lg:h-10 lg:w-10' }) {
   return (
     <span
-      className={`flex items-center justify-center overflow-hidden bg-lto-peach text-lto-orange/50 ${className}`}
+      className={`block overflow-hidden bg-lto-peach text-lto-orange/50 ${className}`}
     >
-      {src ? <img src={src} alt="" className="h-full w-full object-cover" /> : <UtensilsIcon className={iconClassName} />}
+      {src
+        ? <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        : <span className="absolute inset-0 flex items-center justify-center"><UtensilsIcon className={iconClassName} /></span>
+      }
     </span>
   )
 }

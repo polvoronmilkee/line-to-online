@@ -71,7 +71,7 @@ export default function FoodDetails() {
         <div className="relative h-64 w-full sm:h-80">
           <FoodImage
             src={item.imageUrl}
-            className={`h-full w-full rounded-none ${orderable ? '' : 'grayscale'}`}
+            className={`relative h-full w-full rounded-none ${orderable ? '' : 'grayscale'}`}
             iconClassName="h-14 w-14 sm:h-16 sm:w-16"
           />
           <div className="absolute top-0 left-0 pt-[max(1rem,env(safe-area-inset-top))]">
