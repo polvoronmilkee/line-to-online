@@ -1,9 +1,12 @@
 import { useEffect, useId, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { checkPhoto } from '../../services/vendorService.js'
-import { ChevronIcon, TrashIcon, UploadIcon } from './Icons.jsx'
+import { useImageCrop } from '../../hooks/useImageCrop.jsx'
+import { ChevronIcon, InfoIcon, TrashIcon, UploadIcon } from './Icons.jsx'
 import ItemThumb from './ItemThumb.jsx'
 import { useVendor } from '../../hooks/useVendor.js'
+
+const MAX_DESCRIPTION = 250
 
 const inputClasses =
   'w-full rounded-xl border-[1.5px] border-lto-orange/60 bg-lto-peach px-4 py-2.5 text-lto-black focus:border-lto-orange focus:ring-2 focus:ring-lto-orange/20 focus:outline-none'
@@ -26,6 +29,7 @@ export default function MenuItemEditor({ item }) {
   const { categories, saveItem, removeItem, uploadImage } = useVendor()
   const [draft, setDraft] = useState(() => item ?? blankItem(categories))
   const [photo, setPhoto] = useState(null) // { file, url } once a new photo is picked
+  const cropper = useImageCrop()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(null) // 'saving' | 'removing' | null
   const isNew = !item
@@ -39,16 +43,20 @@ export default function MenuItemEditor({ item }) {
     const file = event.target.files[0]
     event.target.value = ''
     if (!file) return
-    const problem = checkPhoto(file)
-    if (problem) return setError(problem)
-    setError('')
-    setPhoto({ file, url: URL.createObjectURL(file) })
+    const problem = cropper.open(file, 'dish', (cropped) => {
+      const tooBig = checkPhoto(cropped)
+      if (tooBig) return setError(tooBig)
+      setPhoto({ file: cropped, url: URL.createObjectURL(cropped) })
+    })
+    setError(problem)
   }
 
   async function handleSubmit(event) {
     event.preventDefault()
     const name = draft.name.trim()
     if (!name) return setError('Enter the item name.')
+    // maxLength stops typing past the limit, but an older description may already be longer.
+    if (draft.description.trim().length > MAX_DESCRIPTION) return setError(`Shorten the description to ${MAX_DESCRIPTION} characters.`)
     setBusy('saving')
     setError('')
     try {
@@ -111,19 +119,27 @@ export default function MenuItemEditor({ item }) {
           {(id) => <input id={id} required maxLength={60} value={draft.name} onChange={set('name')} className={inputClasses} />}
         </Field>
 
-        <Field label="Description">
+        <Field
+          label="Description"
+          hint={`Shown on your dish card and details page, up to ${MAX_DESCRIPTION} characters. Customers see the first two lines on the card, so put the most important details first.`}
+        >
           {(id) => (
-            <textarea
-              id={id}
-              rows={4}
-              value={draft.description}
-              onChange={set('description')}
-              className={`${inputClasses} resize-y border-neutral-400 bg-white text-sm`}
-            />
+            <>
+              <textarea
+                id={id}
+                rows={4}
+                maxLength={MAX_DESCRIPTION}
+                aria-describedby={`${id}-count`}
+                value={draft.description}
+                onChange={set('description')}
+                className={`${inputClasses} resize-y border-neutral-400 bg-white text-sm`}
+              />
+              <CharacterCount id={`${id}-count`} length={draft.description.length} max={MAX_DESCRIPTION} />
+            </>
           )}
         </Field>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Category">
             {(id) => (
               <select id={id} value={draft.categoryId ?? ''} onChange={set('categoryId')} className={`${inputClasses} border-neutral-300 bg-neutral-100`}>
@@ -155,9 +171,14 @@ export default function MenuItemEditor({ item }) {
           </Field>
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           <NumberField label="Stock" value={draft.stock} onChange={set('stock')} />
-          <NumberField label="Low stock at" value={draft.lowStockThreshold} onChange={set('lowStockThreshold')} />
+          <NumberField
+            label={<span className="text-[#ff6254]">Low stock at</span>}
+            hint="When stock drops to this number or below, the item is flagged as running low so you know it's time to restock."
+            value={draft.lowStockThreshold}
+            onChange={set('lowStockThreshold')}
+          />
           <NumberField label="Prep (mins)" value={draft.prepMinutes} onChange={set('prepMinutes')} />
         </div>
 
@@ -237,25 +258,71 @@ export default function MenuItemEditor({ item }) {
           {busy === 'removing' ? 'Removing…' : 'Remove from menu'}
         </button>
       )}
+      {cropper.element}
     </form>
   )
 }
 
-function Field({ label, children }) {
+function Field({ label, hint, children }) {
   const id = useId()
   return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-lg font-bold text-neutral-600">
-        {label}
-      </label>
+    <div className="relative flex flex-col">
+      <div className="mb-1.5 flex-1">
+        <label htmlFor={id} className="text-base font-bold text-neutral-600 sm:text-lg">
+          {label}
+        </label>
+        {hint && <Hint text={hint} />}
+      </div>
       {children(id)}
     </div>
   )
 }
 
-function NumberField({ label, value, onChange }) {
+// "120/250" under a text box. Turns orange near the limit and red at or past it.
+function CharacterCount({ id, length, max }) {
+  const color = length >= max ? 'font-semibold text-lto-red-warning' : length >= max * 0.9 ? 'text-lto-orange' : 'text-neutral-500'
   return (
-    <Field label={label}>
+    <p id={id} aria-live="polite" className="mt-1 flex justify-between gap-2 text-xs">
+      <span className="text-lto-red-warning">{length > max && `${length - max} over the limit`}</span>
+      <span className={color}>
+        {length}/{max}
+      </span>
+    </p>
+  )
+}
+
+// Opens on hover, or on tap for touch screens where hover doesn't exist.
+function Hint({ text }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <span className="group">
+      <button
+        type="button"
+        aria-label="What does this mean?"
+        aria-describedby={id}
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={(event) => event.key === 'Escape' && setOpen(false)}
+        className="ml-1 inline-flex align-middle text-neutral-400 hover:text-lto-orange focus-visible:text-lto-orange"
+      >
+        <InfoIcon className="h-4 w-4" />
+      </button>
+      <span
+        id={id}
+        role="tooltip"
+        className={`absolute top-full right-0 z-10 mt-1 w-56 rounded-lg bg-lto-black px-3 py-2 text-xs text-white shadow-lg sm:right-auto sm:left-0 ${open ? 'block' : 'hidden group-hover:block'}`}
+      >
+        {text}
+      </span>
+    </span>
+  )
+}
+
+function NumberField({ label, hint, value, onChange }) {
+  return (
+    <Field label={label} hint={hint}>
       {(id) => (
         <input
           id={id}

@@ -9,7 +9,7 @@ export default function StockLabel({ item, className = '' }) {
     'sold-out': 'Sold out',
     unavailable: 'Not available right now',
   }[status]
-  const color = status === 'in-stock' ? 'text-neutral-500' : status === 'low' ? 'font-semibold text-lto-orange' : 'font-semibold text-red-700'
+  const color = status === 'in-stock' ? 'text-neutral-500' : status === 'low' ? 'font-semibold text-lto-red-warning' : 'font-semibold text-red-700'
 
   return <span className={`${color} ${className}`}>{text}</span>
 }

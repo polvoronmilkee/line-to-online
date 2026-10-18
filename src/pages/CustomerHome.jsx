@@ -95,7 +95,7 @@ export default function CustomerHome() {
             {stalls.length === 0 ? (
               <PageMessage>No stalls are open on Line to Online yet. Check back soon!</PageMessage>
             ) : (
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5 lg:gap-5 xl:grid-cols-6">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
                 {ranked.slice(0, SHOWN_ON_HOME).map((shop) => (
                   <ShopCard
                     key={shop.id}

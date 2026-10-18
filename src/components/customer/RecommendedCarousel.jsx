@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ChevronIcon } from './Icons.jsx'
+import StallCover from './StallCover.jsx'
 
 // Swipeable banners for recommended stalls. On phones neighbouring slides
 // peek in from the sides; on desktop two show at once, with arrow buttons.
@@ -38,23 +39,9 @@ export default function RecommendedCarousel({ shops, onSelect }) {
               key={shop.id}
               type="button"
               onClick={() => onSelect(shop)}
-              className="relative flex aspect-[2/1] w-full shrink-0 snap-center items-center overflow-hidden rounded-xl bg-gradient-to-br from-neutral-800 to-neutral-950 text-left shadow-md lg:w-[calc(50%-0.5rem)] lg:snap-start"
+              className="w-full shrink-0 snap-center text-left lg:w-[calc(50%-0.5rem)] lg:snap-start"
             >
-              {shop.bannerUrl ? (
-                <>
-                  <img src={shop.bannerUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                  <span className="absolute inset-0 bg-black/40" />
-                </>
-              ) : (
-                <span className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-lto-orange/40 to-transparent" />
-              )}
-              <span className="relative pl-[8%] font-display text-5xl leading-[0.85] tracking-wider text-white sm:text-6xl">
-                {shop.name.split(' ').map((word, index) => (
-                  <span key={index} className="block">
-                    {word}
-                  </span>
-                ))}
-              </span>
+              <StallCover stall={shop} className="aspect-[2/1] rounded-xl" />
             </button>
           ))}
         </div>

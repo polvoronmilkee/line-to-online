@@ -5,7 +5,7 @@ import { useVendor } from '../../hooks/useVendor.js'
 
 const statusText = {
   available: 'text-lto-orange',
-  low: 'text-red-700',
+  low: 'text-lto-red-warning',
   unavailable: 'text-red-600',
 }
 
@@ -19,7 +19,7 @@ export default function StockCard({ item, stock, onStockChange, onAction, saving
   return (
     <article
       className={`flex gap-3 rounded-xl border-[1.5px] p-3 shadow-sm sm:gap-4 sm:p-4 ${
-        highlight ? 'border-lto-orange/60 bg-lto-peach' : status === 'unavailable' ? 'border-neutral-300 bg-lto-peach/60' : 'border-neutral-300 bg-white'
+        highlight ? 'border-lto-red-warning/60 bg-lto-peach' : status === 'unavailable' ? 'border-neutral-300 bg-lto-peach/60' : 'border-neutral-300 bg-white'
       }`}
     >
       <Link to={`/vendor/menu/${item.id}`} className="self-start">
