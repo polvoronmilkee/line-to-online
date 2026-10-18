@@ -123,7 +123,7 @@ export default function MenuItemEditor({ item }) {
           )}
         </Field>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Category">
             {(id) => (
               <select id={id} value={draft.categoryId ?? ''} onChange={set('categoryId')} className={`${inputClasses} border-neutral-300 bg-neutral-100`}>
@@ -155,7 +155,7 @@ export default function MenuItemEditor({ item }) {
           </Field>
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           <NumberField label="Stock" value={draft.stock} onChange={set('stock')} />
           <NumberField label="Low stock at" value={draft.lowStockThreshold} onChange={set('lowStockThreshold')} />
           <NumberField label="Prep (mins)" value={draft.prepMinutes} onChange={set('prepMinutes')} />
@@ -244,8 +244,8 @@ export default function MenuItemEditor({ item }) {
 function Field({ label, children }) {
   const id = useId()
   return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-lg font-bold text-neutral-600">
+    <div className="flex flex-col">
+      <label htmlFor={id} className="mb-1.5 block flex-1 text-base font-bold text-neutral-600 sm:text-lg">
         {label}
       </label>
       {children(id)}
