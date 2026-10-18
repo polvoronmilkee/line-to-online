@@ -2,13 +2,14 @@ import { UtensilsIcon } from './Icons.jsx'
 
 // Dish photo, or a utensils placeholder when the vendor hasn't added one.
 // Sizing and shape (card rectangle vs plate circle) come from className;
-// iconClassName scales the utensils glyph per usage.
+// iconClassName scales the utensils glyph per usage. The photo fills the box
+// absolutely, so a tall or wide photo never changes the box size.
 export default function FoodImage({ src, className = '', iconClassName = 'h-8 w-8 lg:h-10 lg:w-10' }) {
   return (
     <span
-      className={`flex items-center justify-center overflow-hidden bg-lto-peach text-lto-orange/50 ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden bg-lto-peach text-lto-orange/50 ${className}`}
     >
-      {src ? <img src={src} alt="" className="h-full w-full object-cover" /> : <UtensilsIcon className={iconClassName} />}
+      {src ? <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" /> : <UtensilsIcon className={iconClassName} />}
     </span>
   )
 }
