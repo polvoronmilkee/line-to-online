@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { checkPhoto } from '../../services/vendorService.js'
+import { useImageCrop } from '../../hooks/useImageCrop.jsx'
 import { ChevronIcon, InfoIcon, TrashIcon, UploadIcon } from './Icons.jsx'
 import ItemThumb from './ItemThumb.jsx'
 import { useVendor } from '../../hooks/useVendor.js'
@@ -26,6 +27,7 @@ export default function MenuItemEditor({ item }) {
   const { categories, saveItem, removeItem, uploadImage } = useVendor()
   const [draft, setDraft] = useState(() => item ?? blankItem(categories))
   const [photo, setPhoto] = useState(null) // { file, url } once a new photo is picked
+  const cropper = useImageCrop()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(null) // 'saving' | 'removing' | null
   const isNew = !item
@@ -39,10 +41,12 @@ export default function MenuItemEditor({ item }) {
     const file = event.target.files[0]
     event.target.value = ''
     if (!file) return
-    const problem = checkPhoto(file)
-    if (problem) return setError(problem)
-    setError('')
-    setPhoto({ file, url: URL.createObjectURL(file) })
+    const problem = cropper.open(file, 'dish', (cropped) => {
+      const tooBig = checkPhoto(cropped)
+      if (tooBig) return setError(tooBig)
+      setPhoto({ file: cropped, url: URL.createObjectURL(cropped) })
+    })
+    setError(problem)
   }
 
   async function handleSubmit(event) {
@@ -242,6 +246,7 @@ export default function MenuItemEditor({ item }) {
           {busy === 'removing' ? 'Removing…' : 'Remove from menu'}
         </button>
       )}
+      {cropper.element}
     </form>
   )
 }

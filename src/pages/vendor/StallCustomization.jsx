@@ -3,6 +3,7 @@ import { checkPhoto, MAX_BANNER_MB } from '../../services/vendorService.js'
 import { CheckIcon, PaletteIcon, UploadIcon } from '../../components/vendor/Icons.jsx'
 import ShopCard from '../../components/customer/ShopCard.jsx'
 import StallCover from '../../components/customer/StallCover.jsx'
+import { useImageCrop } from '../../hooks/useImageCrop.jsx'
 import { stallThemes } from '../../components/vendor/stallThemes.js'
 import { useVendor } from '../../hooks/useVendor.js'
 import VendorPage from '../../components/vendor/VendorPage.jsx'
@@ -14,6 +15,7 @@ export default function StallCustomization() {
   const [draft, setDraft] = useState(vendor.stall)
   const [logo, setLogo] = useState(null) // { file, url } once a new logo is picked
   const [banner, setBanner] = useState(null) // same, for the banner
+  const cropper = useImageCrop()
   const [tool, setTool] = useState('theme') // 'theme' | 'color'
   const [status, setStatus] = useState('idle') // 'idle' | 'saving' | 'saved'
   const [error, setError] = useState('')
@@ -29,15 +31,17 @@ export default function StallCustomization() {
     setStatus('idle')
   }
 
-  const pickImage = (setImage, maxMb) => (event) => {
+  const pickImage = (setImage, preset, maxMb) => (event) => {
     const file = event.target.files[0]
     event.target.value = ''
     if (!file) return
-    const problem = checkPhoto(file, maxMb)
-    if (problem) return setError(problem)
-    setError('')
-    setImage({ file, url: URL.createObjectURL(file) })
-    setStatus('idle')
+    const problem = cropper.open(file, preset, (cropped) => {
+      const tooBig = checkPhoto(cropped, maxMb)
+      if (tooBig) return setError(tooBig)
+      setImage({ file: cropped, url: URL.createObjectURL(cropped) })
+      setStatus('idle')
+    })
+    setError(problem)
   }
 
   function removeBanner() {
@@ -113,12 +117,12 @@ export default function StallCustomization() {
             <label className={`${toolBase} cursor-pointer border-neutral-300 bg-neutral-300 text-lto-black hover:border-lto-orange`}>
               <UploadIcon className="h-10 w-10 sm:h-12 sm:w-12" />
               {preview.logoUrl ? 'Change Logo' : 'Upload Logo'}
-              <input type="file" accept="image/*" onChange={pickImage(setLogo)} className="sr-only" />
+              <input type="file" accept="image/*" onChange={pickImage(setLogo, 'logo')} className="sr-only" />
             </label>
             <label className={`${toolBase} cursor-pointer border-neutral-300 bg-neutral-300 text-lto-black hover:border-lto-orange`}>
               <UploadIcon className="h-10 w-10 sm:h-12 sm:w-12" />
               {preview.bannerUrl ? 'Change Banner' : 'Upload Banner'}
-              <input type="file" accept="image/*" onChange={pickImage(setBanner, MAX_BANNER_MB)} className="sr-only" />
+              <input type="file" accept="image/*" onChange={pickImage(setBanner, 'banner', MAX_BANNER_MB)} className="sr-only" />
             </label>
           </div>
           {preview.bannerUrl && (
@@ -185,6 +189,7 @@ export default function StallCustomization() {
           </button>
         </section>
       </div>
+      {cropper.element}
     </VendorPage>
   )
 }
