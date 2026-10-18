@@ -6,6 +6,8 @@ import { ChevronIcon, InfoIcon, TrashIcon, UploadIcon } from './Icons.jsx'
 import ItemThumb from './ItemThumb.jsx'
 import { useVendor } from '../../hooks/useVendor.js'
 
+const MAX_DESCRIPTION = 250
+
 const inputClasses =
   'w-full rounded-xl border-[1.5px] border-lto-orange/60 bg-lto-peach px-4 py-2.5 text-lto-black focus:border-lto-orange focus:ring-2 focus:ring-lto-orange/20 focus:outline-none'
 
@@ -53,6 +55,8 @@ export default function MenuItemEditor({ item }) {
     event.preventDefault()
     const name = draft.name.trim()
     if (!name) return setError('Enter the item name.')
+    // maxLength stops typing past the limit, but an older description may already be longer.
+    if (draft.description.trim().length > MAX_DESCRIPTION) return setError(`Shorten the description to ${MAX_DESCRIPTION} characters.`)
     setBusy('saving')
     setError('')
     try {
@@ -115,15 +119,23 @@ export default function MenuItemEditor({ item }) {
           {(id) => <input id={id} required maxLength={60} value={draft.name} onChange={set('name')} className={inputClasses} />}
         </Field>
 
-        <Field label="Description">
+        <Field
+          label="Description"
+          hint={`Shown on your dish card and details page, up to ${MAX_DESCRIPTION} characters. Customers see the first two lines on the card, so put the most important details first.`}
+        >
           {(id) => (
-            <textarea
-              id={id}
-              rows={4}
-              value={draft.description}
-              onChange={set('description')}
-              className={`${inputClasses} resize-y border-neutral-400 bg-white text-sm`}
-            />
+            <>
+              <textarea
+                id={id}
+                rows={4}
+                maxLength={MAX_DESCRIPTION}
+                aria-describedby={`${id}-count`}
+                value={draft.description}
+                onChange={set('description')}
+                className={`${inputClasses} resize-y border-neutral-400 bg-white text-sm`}
+              />
+              <CharacterCount id={`${id}-count`} length={draft.description.length} max={MAX_DESCRIPTION} />
+            </>
           )}
         </Field>
 
@@ -263,6 +275,19 @@ function Field({ label, hint, children }) {
       </div>
       {children(id)}
     </div>
+  )
+}
+
+// "120/250" under a text box. Turns orange near the limit and red at or past it.
+function CharacterCount({ id, length, max }) {
+  const color = length >= max ? 'font-semibold text-lto-red-warning' : length >= max * 0.9 ? 'text-lto-orange' : 'text-neutral-500'
+  return (
+    <p id={id} aria-live="polite" className="mt-1 flex justify-between gap-2 text-xs">
+      <span className="text-lto-red-warning">{length > max && `${length - max} over the limit`}</span>
+      <span className={color}>
+        {length}/{max}
+      </span>
+    </p>
   )
 }
 
