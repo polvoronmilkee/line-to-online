@@ -59,6 +59,7 @@ const toStall = (row) => ({
   logoUrl: row.logo_url,
   bannerUrl: row.banner_url,
   isOpen: row.is_open,
+  paymentQrUrl: row.payment_qr_url ?? null,
 })
 
 function check({ data, error }) {
@@ -94,7 +95,7 @@ export async function loadVendorData(userId) {
 
 // --- Stall ---
 
-export async function updateStall(stallId, { name, description, color, logoUrl, bannerUrl, isOpen }) {
+export async function updateStall(stallId, { name, description, color, logoUrl, bannerUrl, isOpen, paymentQrUrl }) {
   const fields = {}
   if (name !== undefined) fields.name = name
   if (description !== undefined) fields.description = description || null
@@ -102,6 +103,7 @@ export async function updateStall(stallId, { name, description, color, logoUrl, 
   if (logoUrl !== undefined) fields.logo_url = logoUrl
   if (bannerUrl !== undefined) fields.banner_url = bannerUrl
   if (isOpen !== undefined) fields.is_open = isOpen
+  if (paymentQrUrl !== undefined) fields.payment_qr_url = paymentQrUrl
   const row = check(await supabase.from('stalls').update(fields).eq('id', stallId).select('*').single())
   return toStall(row)
 }

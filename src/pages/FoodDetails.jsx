@@ -5,6 +5,7 @@ import { ChevronIcon } from '../components/customer/Icons.jsx'
 import QuantityStepper from '../components/customer/QuantityStepper.jsx'
 import RadioOption from '../components/customer/RadioOption.jsx'
 import { DEFAULT_STALL_COLOR, StallLogo } from '../components/customer/StallCover.jsx'
+import { useCart } from '../components/customer/cartContext.js'
 import StockLabel from '../components/customer/StockLabel.jsx'
 import { canOrder, getMenuItem, getStall, stockStatus, watchStallMenu } from '../services/customerService.js'
 
@@ -23,6 +24,8 @@ export default function FoodDetails() {
   const [quantity, setQuantity] = useState(1)
   const [utensils, setUtensils] = useState(null)
   const [note, setNote] = useState('')
+  const [cartMessage, setCartMessage] = useState(null) // { error } or { added }
+  const cart = useCart()
 
   const load = useCallback(async () => {
     try {
@@ -53,7 +56,27 @@ export default function FoodDetails() {
   const maxQuantity = item ? Math.max(1, item.stock) : 1
   const shownQuantity = Math.min(quantity, maxQuantity)
 
-  const addToCart = () => {} // TODO: send the configured order to the cart
+  function addToCart() {
+    if (!utensils) {
+      setCartMessage({ error: 'Choose whether you need utensils.' })
+      return
+    }
+    cart.add({
+      menuItemId: item.id,
+      stallId: item.stallId,
+      stallName: stall?.name ?? '',
+      name: item.name,
+      price: item.price,
+      imageUrl: item.imageUrl,
+      prepMinutes: item.prepMinutes,
+      quantity: shownQuantity,
+      cutlery: utensils === 'With utensils',
+      note,
+    })
+    setCartMessage({ added: shownQuantity })
+    setQuantity(1)
+    setNote('')
+  }
 
   if (status !== 'ready') {
     return (
@@ -120,7 +143,15 @@ export default function FoodDetails() {
             <>
               <SectionHeader title="Utensils" hint="Required" />
               {UTENSIL_OPTIONS.map((option) => (
-                <RadioOption key={option} label={option} selected={utensils === option} onSelect={() => setUtensils(option)} />
+                <RadioOption
+                  key={option}
+                  label={option}
+                  selected={utensils === option}
+                  onSelect={() => {
+                    setUtensils(option)
+                    setCartMessage(null)
+                  }}
+                />
               ))}
 
               <SectionHeader title="Note to vendor" hint="Optional" />
@@ -144,6 +175,7 @@ export default function FoodDetails() {
         onDecrease={() => setQuantity(Math.max(1, shownQuantity - 1))}
         onIncrease={() => setQuantity(Math.min(maxQuantity, shownQuantity + 1))}
         onAdd={addToCart}
+        message={cartMessage}
       />
     </div>
   )
@@ -201,9 +233,24 @@ function SectionHeader({ title, hint }) {
 
 // Sticky bar with the stepper, stock and the cart button. Disabled when the
 // dish is sold out or unavailable.
-function AddToCartBar({ item, orderable, quantity, onDecrease, onIncrease, onAdd }) {
+function AddToCartBar({ item, orderable, quantity, onDecrease, onIncrease, onAdd, message }) {
   return (
     <div className="fixed inset-x-0 bottom-0 border-t border-neutral-200 bg-lto-peach/95 backdrop-blur">
+      {message && (
+        <div
+          role={message.error ? 'alert' : 'status'}
+          className={`mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-4 pt-2.5 text-sm ${
+            message.error ? 'text-red-700' : 'text-green-800'
+          }`}
+        >
+          <span>{message.error ?? `Added ${message.added} to your cart.`}</span>
+          {message.added && (
+            <Link to="/cart" className="font-semibold text-lto-orange underline">
+              View cart
+            </Link>
+          )}
+        </div>
+      )}
       <div className="mx-auto flex w-full max-w-2xl items-center gap-4 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div>
           {orderable && <QuantityStepper quantity={quantity} max={item.stock} onDecrease={onDecrease} onIncrease={onIncrease} />}

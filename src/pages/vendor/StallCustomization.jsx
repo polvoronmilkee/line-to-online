@@ -15,6 +15,7 @@ export default function StallCustomization() {
   const [draft, setDraft] = useState(vendor.stall)
   const [logo, setLogo] = useState(null) // { file, url } once a new logo is picked
   const [banner, setBanner] = useState(null) // same, for the banner
+  const [qr, setQr] = useState(null) // same, for the payment QR code (not cropped, so it stays scannable)
   const cropper = useImageCrop()
   const [tool, setTool] = useState('theme') // 'theme' | 'color'
   const [status, setStatus] = useState('idle') // 'idle' | 'saving' | 'saved'
@@ -23,6 +24,7 @@ export default function StallCustomization() {
   // Free the local preview URLs.
   useEffect(() => () => logo && URL.revokeObjectURL(logo.url), [logo])
   useEffect(() => () => banner && URL.revokeObjectURL(banner.url), [banner])
+  useEffect(() => () => qr && URL.revokeObjectURL(qr.url), [qr])
 
   const preview = { ...draft, logoUrl: logo?.url ?? draft.logoUrl, bannerUrl: banner?.url ?? draft.bannerUrl }
 
@@ -44,6 +46,17 @@ export default function StallCustomization() {
     setError(problem)
   }
 
+  function pickQr(event) {
+    const file = event.target.files[0]
+    event.target.value = ''
+    if (!file) return
+    const problem = checkPhoto(file)
+    setError(problem)
+    if (problem) return
+    setQr({ file, url: URL.createObjectURL(file) })
+    setStatus('idle')
+  }
+
   function removeBanner() {
     setBanner(null)
     update({ bannerUrl: null })
@@ -57,10 +70,12 @@ export default function StallCustomization() {
     try {
       const logoUrl = logo ? await vendor.uploadImage('logo', logo.file) : draft.logoUrl
       const bannerUrl = banner ? await vendor.uploadImage('banner', banner.file) : draft.bannerUrl
-      await vendor.saveStall({ name, description: draft.description.trim(), color: draft.color, logoUrl, bannerUrl })
-      setDraft((current) => ({ ...current, name, description: current.description.trim(), logoUrl, bannerUrl }))
+      const paymentQrUrl = qr ? await vendor.uploadImage('payment-qr', qr.file) : draft.paymentQrUrl
+      await vendor.saveStall({ name, description: draft.description.trim(), color: draft.color, logoUrl, bannerUrl, paymentQrUrl })
+      setDraft((current) => ({ ...current, name, description: current.description.trim(), logoUrl, bannerUrl, paymentQrUrl }))
       setLogo(null)
       setBanner(null)
+      setQr(null)
       setStatus('saved')
     } catch (err) {
       console.error(err)
@@ -171,6 +186,40 @@ export default function StallCustomization() {
                 </span>
               </label>
             )}
+          </div>
+
+          <div className="mt-4 rounded-xl border-[1.5px] border-neutral-200 bg-white p-4">
+            <p className="text-sm font-semibold text-neutral-600">Payment QR code</p>
+            <p className="mt-0.5 text-xs text-neutral-500">
+              Your GCash or bank QR. Customers who choose “Online via QR code” scan it and send you a screenshot.
+            </p>
+            <div className="mt-3 flex items-center gap-4">
+              {(qr?.url ?? draft.paymentQrUrl) ? (
+                <img src={qr?.url ?? draft.paymentQrUrl} alt="Your payment QR code" className="h-28 w-28 rounded-lg border border-neutral-200 object-contain" />
+              ) : (
+                <span className="flex h-28 w-28 items-center justify-center rounded-lg border-[1.5px] border-dashed border-neutral-300 text-center text-xs text-neutral-400">
+                  No QR yet: cash only
+                </span>
+              )}
+              <div className="flex flex-col items-start gap-2">
+                <label className="cursor-pointer rounded-lg bg-neutral-200 px-3 py-2 text-sm font-semibold text-lto-black hover:bg-neutral-300">
+                  {(qr?.url ?? draft.paymentQrUrl) ? 'Change QR' : 'Upload QR'}
+                  <input type="file" accept="image/png,image/jpeg,image/webp" onChange={pickQr} className="sr-only" />
+                </label>
+                {(qr?.url ?? draft.paymentQrUrl) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQr(null)
+                      update({ paymentQrUrl: null })
+                    }}
+                    className="text-sm font-semibold text-lto-orange hover:underline"
+                  >
+                    Remove QR
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
 
           {error && (
