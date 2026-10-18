@@ -24,7 +24,8 @@ export default function HomeHeader({
       >
         <PinIcon className="h-8 w-8 shrink-0 lg:h-9 lg:w-9" />
         <span className="min-w-0">
-          <span className="block truncate text-lg leading-tight font-bold tracking-wide lg:text-xl">{department}</span>
+          {/* <span className="block truncate text-lg leading-tight font-bold tracking-wide lg:text-xl">{department}</span> */}
+          <span className="block truncate text-lg leading-tight font-bold tracking-wide lg:text-xl">UY</span>
           <span className="block truncate text-xs leading-tight text-white/90 lg:text-sm">{building}</span>
         </span>
       </button>
