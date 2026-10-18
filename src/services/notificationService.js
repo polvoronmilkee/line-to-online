@@ -4,7 +4,7 @@ import { supabase } from '../utils/supabaseClient.js'
 // payment checked, low stock, ...). The app lists them, marks them read and
 // listens for new ones live.
 
-const FIELDS = 'id, type, title, body, is_read, sent_at, order_id, stall_id, menu_item_id'
+const FIELDS = 'id, type, title, body, is_read, sent_at, order_id, stall_id, menu_item_id, stall:stalls(name)'
 
 const toNotification = (row) => ({
   id: row.id,
@@ -15,6 +15,8 @@ const toNotification = (row) => ({
   sentAt: new Date(row.sent_at),
   orderId: row.order_id,
   stallId: row.stall_id,
+  // Live updates don't include the stall's name; the list reloads to get it.
+  stallName: row.stall?.name ?? null,
   menuItemId: row.menu_item_id,
 })
 
@@ -69,13 +71,20 @@ export function notificationLink(notification, isVendor) {
   return '/home'
 }
 
-export function timeAgo(date, now = new Date()) {
-  const minutes = Math.round((now - date) / 60000)
-  if (minutes < 1) return 'just now'
-  if (minutes < 60) return `${minutes} min ago`
-  const hours = Math.round(minutes / 60)
-  if (hours < 24) return `${hours} hr ago`
-  return date.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' })
+// "Today", "Yesterday" or a date, for grouping the list.
+export function dayLabel(date, now = new Date()) {
+  const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+  const days = Math.round((startOfDay(now) - startOfDay(date)) / 86_400_000)
+  if (days === 0) return 'Today'
+  if (days === 1) return 'Yesterday'
+  return date.toLocaleDateString('en-PH', { weekday: 'long', month: 'short', day: 'numeric' })
+}
+
+// "Shop name • 2:15 PM • Oct 18, 2026", as in the client's screen.
+export function notificationMeta(notification) {
+  const time = notification.sentAt.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })
+  const date = notification.sentAt.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })
+  return [notification.stallName, time, date].filter(Boolean).join(' • ')
 }
 
 // --- Device alerts ---

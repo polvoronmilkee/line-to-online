@@ -51,8 +51,9 @@ export default function NotificationsProvider({ children }) {
       setPopups((current) => [...current, notification])
       setTimeout(() => setPopups((current) => current.filter((p) => p.id !== notification.id)), POPUP_SECONDS * 1000)
       if (document.visibilityState === 'hidden') showDeviceAlert(notification, notificationLink(notification, isVendor))
+      reload() // fills in the stall's name
     })
-  }, [userId, isVendor])
+  }, [userId, isVendor, reload])
 
   const value = useMemo(() => {
     const setRead = (ids) =>

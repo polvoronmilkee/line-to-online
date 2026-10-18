@@ -1,47 +1,44 @@
 import { useState } from 'react'
-import { askForDeviceAlerts, deviceAlertsAllowed, deviceAlertsSupported, timeAgo } from '../services/notificationService.js'
+import { askForDeviceAlerts, dayLabel, deviceAlertsAllowed, deviceAlertsSupported, notificationMeta } from '../services/notificationService.js'
 import { useNotifications } from './notificationsContext.js'
 
-// The notifications list, for both the customer and vendor pages. Newest
-// first; unread ones are highlighted. Tapping one opens what it's about.
+// The notifications list, as in the client's screen: grouped by day, one
+// bullet per notification with "Shop name • time • date" under it. Used on
+// both the customer and vendor pages. Tapping one opens what it's about.
 export default function NotificationList() {
-  const { notifications, status, unread, reload, markAllRead, open, remove } = useNotifications()
+  const { notifications, status, unread, reload, markAllRead, open } = useNotifications()
   const [alerts, setAlerts] = useState(() => (deviceAlertsAllowed() ? 'granted' : 'default'))
 
-  async function turnOnAlerts() {
-    setAlerts(await askForDeviceAlerts())
+  const groups = []
+  for (const n of notifications) {
+    const label = dayLabel(n.sentAt)
+    if (groups.at(-1)?.label !== label) groups.push({ label, items: [] })
+    groups.at(-1).items.push(n)
   }
 
   return (
     <div className="mx-auto max-w-2xl">
-      {deviceAlertsSupported() && alerts !== 'granted' && (
-        <div className="mb-4 rounded-2xl bg-lto-peach p-4 text-sm">
-          <p className="font-semibold text-lto-black">Get alerts outside the app</p>
-          <p className="mt-0.5 text-neutral-600">
-            {alerts === 'denied'
-              ? 'Alerts are blocked. Allow notifications for this site in your browser settings.'
-              : 'Get a phone or browser alert when your order is ready, even while you’re in another app.'}
-          </p>
-          {alerts !== 'denied' && (
-            <button type="button" onClick={turnOnAlerts} className="mt-2 rounded-lg bg-lto-orange px-4 py-2 font-semibold text-white">
-              Turn on alerts
-            </button>
-          )}
-        </div>
-      )}
-
-      <div className="mb-2 flex items-center justify-between">
-        <p className="text-sm text-neutral-600">{unread > 0 ? `${unread} unread` : 'All caught up'}</p>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+        {deviceAlertsSupported() && alerts !== 'granted' && (
+          <button
+            type="button"
+            onClick={async () => setAlerts(await askForDeviceAlerts())}
+            disabled={alerts === 'denied'}
+            className="font-semibold text-lto-orange underline underline-offset-4 disabled:text-neutral-400 disabled:no-underline"
+          >
+            {alerts === 'denied' ? 'Alerts are blocked in your browser settings' : 'Turn on alerts'}
+          </button>
+        )}
         {unread > 0 && (
-          <button type="button" onClick={markAllRead} className="text-sm font-semibold text-lto-orange hover:underline">
+          <button type="button" onClick={markAllRead} className="ml-auto font-semibold text-lto-navy underline underline-offset-4">
             Mark all as read
           </button>
         )}
       </div>
 
-      {status === 'loading' && <p className="py-10 text-center text-sm text-neutral-500">Loading…</p>}
+      {status === 'loading' && <p className="py-10 text-center text-neutral-500">Loading…</p>}
       {status === 'error' && (
-        <p className="py-10 text-center text-sm text-neutral-600">
+        <p className="py-10 text-center text-neutral-600">
           We couldn’t load your notifications.{' '}
           <button type="button" onClick={reload} className="font-semibold text-lto-orange underline">
             Try again
@@ -49,34 +46,31 @@ export default function NotificationList() {
         </p>
       )}
       {status === 'ready' && notifications.length === 0 && (
-        <p className="py-10 text-center text-sm text-neutral-500">No notifications yet. Updates about your orders will show up here.</p>
+        <p className="py-10 text-center text-neutral-500">No notifications yet. Updates about your orders will show up here.</p>
       )}
 
-      <ul className="space-y-2">
-        {notifications.map((n) => (
-          <li key={n.id} className={`flex items-start gap-2 rounded-2xl p-3 shadow-sm ${n.isRead ? 'bg-white' : 'bg-lto-peach'}`}>
-            <button type="button" onClick={() => open(n)} className="flex min-w-0 flex-1 gap-3 text-left">
-              <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${n.isRead ? 'bg-transparent' : 'bg-lto-orange'}`} aria-hidden="true" />
-              <span className="min-w-0">
-                <span className={`block text-sm text-lto-black ${n.isRead ? '' : 'font-bold'}`}>{n.title}</span>
-                {n.body && <span className="block text-xs text-neutral-600">{n.body}</span>}
-                <span className="mt-0.5 block text-[0.7rem] text-neutral-500">
-                  {timeAgo(n.sentAt)}
-                  {!n.isRead && <span className="sr-only"> (unread)</span>}
-                </span>
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => remove(n.id)}
-              aria-label="Delete notification"
-              className="h-8 w-8 shrink-0 rounded-full text-lg leading-none text-neutral-400 hover:bg-white hover:text-red-700"
-            >
-              ×
-            </button>
-          </li>
-        ))}
-      </ul>
+      {groups.map((group) => (
+        <section key={group.label} className="mt-8">
+          <h2 className="font-sans text-2xl font-semibold tracking-normal text-lto-orange/45">{group.label}</h2>
+          <ul className="mt-3 space-y-5">
+            {group.items.map((n) => (
+              <li key={n.id}>
+                <button type="button" onClick={() => open(n)} className="flex w-full gap-4 text-left">
+                  <span className={`mt-3 h-2.5 w-2.5 shrink-0 rounded-full ${n.isRead ? 'bg-lto-black' : 'bg-lto-orange'}`} aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className={`block text-xl leading-snug text-lto-black ${n.isRead ? '' : 'font-semibold'}`}>
+                      {n.title}
+                      {!n.isRead && <span className="sr-only"> (unread)</span>}
+                    </span>
+                    {n.body && <span className="block text-sm text-neutral-600">{n.body}</span>}
+                    <span className="block font-serif text-base text-neutral-500">{notificationMeta(n)}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   )
 }
