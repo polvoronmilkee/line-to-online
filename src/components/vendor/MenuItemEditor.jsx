@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { checkPhoto } from '../../services/vendorService.js'
-import { ChevronIcon, TrashIcon, UploadIcon } from './Icons.jsx'
+import { ChevronIcon, InfoIcon, TrashIcon, UploadIcon } from './Icons.jsx'
 import ItemThumb from './ItemThumb.jsx'
 import { useVendor } from '../../hooks/useVendor.js'
 
@@ -157,7 +157,12 @@ export default function MenuItemEditor({ item }) {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           <NumberField label="Stock" value={draft.stock} onChange={set('stock')} />
-          <NumberField label="Low stock at" value={draft.lowStockThreshold} onChange={set('lowStockThreshold')} />
+          <NumberField
+            label={<span className="text-[#ff6254]">Low stock at</span>}
+            hint="When stock drops to this number or below, the item is flagged as running low so you know it's time to restock."
+            value={draft.lowStockThreshold}
+            onChange={set('lowStockThreshold')}
+          />
           <NumberField label="Prep (mins)" value={draft.prepMinutes} onChange={set('prepMinutes')} />
         </div>
 
@@ -241,21 +246,53 @@ export default function MenuItemEditor({ item }) {
   )
 }
 
-function Field({ label, children }) {
+function Field({ label, hint, children }) {
   const id = useId()
   return (
-    <div className="flex flex-col">
-      <label htmlFor={id} className="mb-1.5 block flex-1 text-base font-bold text-neutral-600 sm:text-lg">
-        {label}
-      </label>
+    <div className="relative flex flex-col">
+      <div className="mb-1.5 flex-1">
+        <label htmlFor={id} className="text-base font-bold text-neutral-600 sm:text-lg">
+          {label}
+        </label>
+        {hint && <Hint text={hint} />}
+      </div>
       {children(id)}
     </div>
   )
 }
 
-function NumberField({ label, value, onChange }) {
+// Opens on hover, or on tap for touch screens where hover doesn't exist.
+function Hint({ text }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
   return (
-    <Field label={label}>
+    <span className="group">
+      <button
+        type="button"
+        aria-label="What does this mean?"
+        aria-describedby={id}
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={(event) => event.key === 'Escape' && setOpen(false)}
+        className="ml-1 inline-flex align-middle text-neutral-400 hover:text-lto-orange focus-visible:text-lto-orange"
+      >
+        <InfoIcon className="h-4 w-4" />
+      </button>
+      <span
+        id={id}
+        role="tooltip"
+        className={`absolute top-full right-0 z-10 mt-1 w-56 rounded-lg bg-lto-black px-3 py-2 text-xs text-white shadow-lg sm:right-auto sm:left-0 ${open ? 'block' : 'hidden group-hover:block'}`}
+      >
+        {text}
+      </span>
+    </span>
+  )
+}
+
+function NumberField({ label, hint, value, onChange }) {
+  return (
+    <Field label={label} hint={hint}>
       {(id) => (
         <input
           id={id}

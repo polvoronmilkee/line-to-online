@@ -37,11 +37,11 @@ export default function Overview() {
             key={label}
             to={to}
             className={`rounded-2xl border-[1.5px] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
-              alert ? 'border-lto-orange' : 'border-neutral-200'
+              alert ? 'border-lto-red-warning' : 'border-neutral-200'
             }`}
           >
             <span className="block text-xs font-semibold tracking-wide text-neutral-500 uppercase">{label}</span>
-            <span className={`mt-1 flex items-center gap-2 text-2xl font-bold lg:text-3xl ${alert ? 'text-lto-orange' : 'text-lto-black'}`}>
+            <span className={`mt-1 flex items-center gap-2 text-2xl font-bold lg:text-3xl ${alert ? 'text-lto-red-warning' : 'text-lto-black'}`}>
               {alert && <AlertIcon className="h-6 w-6" />}
               {value}
             </span>
