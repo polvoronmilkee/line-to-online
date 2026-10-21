@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import CustomerPage, { PageMessage, SectionTitle } from '../components/customer/CustomerPage.jsx'
 import FoodCard from '../components/customer/FoodCard.jsx'
-import { StarIcon } from '../components/customer/Icons.jsx'
 import ShopCard from '../components/customer/ShopCard.jsx'
 import { useSession } from '../hooks/useSession.js'
 import {
@@ -74,7 +73,7 @@ export default function Favorites() {
       )}
       {status === 'ready' && isEmpty && (
         <PageMessage>
-          Nothing saved yet. Tap the star on a stall to keep it here.{' '}
+          Nothing saved yet. Tap the star on a stall or a dish to keep it here.{' '}
           <Link to="/home" className="font-semibold text-lto-orange underline">
             Find something to eat
           </Link>
@@ -83,7 +82,7 @@ export default function Favorites() {
 
       {stalls.length > 0 && (
         <section className="mt-5">
-          <SectionTitle>favorite stalls</SectionTitle>
+          <SectionTitle>favorite stalls ({stalls.length})</SectionTitle>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
             {stalls.map((favorite) => (
               <ShopCard
@@ -100,24 +99,17 @@ export default function Favorites() {
 
       {items.length > 0 && (
         <section className="mt-6 lg:mt-10">
-          <SectionTitle>favorite dishes</SectionTitle>
+          <SectionTitle>favorite dishes ({items.length})</SectionTitle>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-5">
             {items.map((favorite) => (
-              <div key={favorite.menuItemId} className="relative">
-                <FoodCard
-                  item={favorite.item}
-                  showStall
-                  onSelect={() => navigate(`/stall/${favorite.item.stallId}/food/${favorite.menuItemId}`)}
-                />
-                <button
-                  type="button"
-                  onClick={() => removeItem(favorite.menuItemId)}
-                  aria-label="Remove from favorites"
-                  className="absolute top-1.5 right-1.5 flex h-8 w-8 items-center justify-center rounded-full"
-                >
-                  <StarIcon filled className="h-6 w-6 text-yellow-400 drop-shadow" />
-                </button>
-              </div>
+              <FoodCard
+                key={favorite.menuItemId}
+                item={favorite.item}
+                showStall
+                isFavorite
+                onToggleFavorite={() => removeItem(favorite.menuItemId)}
+                onSelect={() => navigate(`/stall/${favorite.item.stallId}/food/${favorite.menuItemId}`)}
+              />
             ))}
           </div>
         </section>

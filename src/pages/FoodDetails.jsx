@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import FoodImage from '../components/customer/FoodImage.jsx'
-import { ChevronIcon } from '../components/customer/Icons.jsx'
+import { ChevronIcon, StarIcon } from '../components/customer/Icons.jsx'
 import QuantityStepper from '../components/customer/QuantityStepper.jsx'
 import RadioOption from '../components/customer/RadioOption.jsx'
 import { DEFAULT_STALL_COLOR, StallLogo } from '../components/customer/StallCover.jsx'
 import { useCart } from '../components/customer/cartContext.js'
 import StockLabel from '../components/customer/StockLabel.jsx'
+import { useFavoriteMenuItems } from '../hooks/useFavoriteMenuItems.js'
+import { useSession } from '../hooks/useSession.js'
 import { canOrder, getMenuItem, getStall, stockStatus, watchStallMenu } from '../services/customerService.js'
 
 const UTENSIL_OPTIONS = ['No utensils', 'With utensils']
@@ -17,6 +19,8 @@ const UTENSIL_OPTIONS = ['No utensils', 'With utensils']
 export default function FoodDetails() {
   const navigate = useNavigate()
   const { id, foodId } = useParams()
+  const { user } = useSession()
+  const { favorites, toggleFavorite } = useFavoriteMenuItems(user.id)
   const [item, setItem] = useState(null)
   const [stall, setStall] = useState(null)
   const [status, setStatus] = useState('loading') // loading | ready | missing | error
@@ -114,6 +118,15 @@ export default function FoodDetails() {
             className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-orange shadow-md hover:bg-white"
           >
             <ChevronIcon direction="left" className="h-7 w-7" />
+          </button>
+          <button
+            type="button"
+            onClick={() => toggleFavorite(item.id)}
+            aria-label={favorites.has(item.id) ? 'Remove from favorites' : 'Add to favorites'}
+            aria-pressed={favorites.has(item.id)}
+            className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-orange shadow-md hover:bg-white"
+          >
+            <StarIcon filled={favorites.has(item.id)} className={`h-7 w-7 ${favorites.has(item.id) ? 'text-yellow-400' : 'text-lto-orange'}`} />
           </button>
         </div>
 
