@@ -4,7 +4,10 @@ import { supabase } from '../utils/supabaseClient.js'
 // is that pair, so both tables are safe to write twice without duplicates.
 // RLS only lets a user touch their own rows.
 
-const STALL_FIELDS = 'user_id, stall_id, created_at, stall:stalls(id, name, description, logo_url, banner_url, layout_theme, is_open_now, avg_prep_minutes, top_category, rating_avg, rating_count)'
+// Display fields come from the stall_cards view (open-now, prep time,
+// category and rating are computed there); favorite_stalls only links ids.
+const STALL_FIELDS =
+  'id, name, description, logo_url, banner_url, layout_theme, is_open_now, avg_prep_minutes, top_category, rating_avg, rating_count'
 
 const ITEM_FIELDS = 'user_id, menu_item_id, created_at, menu_item:menu_items(id, stall_id, name, description, price, image_url, prep_time_minutes, stock_qty, low_stock_threshold, is_available, allergen_free, stall:stalls(name))'
 
@@ -16,10 +19,22 @@ function check({ data, error }) {
 // --- Stalls ---
 
 export async function listFavoriteStalls(userId) {
-  const rows = check(
-    await supabase.from('favorite_stalls').select(STALL_FIELDS).eq('user_id', userId).order('created_at', { ascending: false }).limit(100),
+  const favorites = check(
+    await supabase
+      .from('favorite_stalls')
+      .select('user_id, stall_id, created_at')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+      .limit(100),
   )
-  return rows.map(toFavoriteStall)
+  const ids = favorites.map((favorite) => favorite.stall_id)
+  if (ids.length === 0) return []
+
+  const stalls = check(await supabase.from('stall_cards').select(STALL_FIELDS).in('id', ids))
+  const byId = new Map(stalls.map((stall) => [stall.id, stall]))
+
+  // A stall deleted after it was favorited is skipped.
+  return favorites.filter((favorite) => byId.has(favorite.stall_id)).map((favorite) => toFavoriteStall(favorite, byId.get(favorite.stall_id)))
 }
 
 export async function isStallFavorited(userId, stallId) {
@@ -76,13 +91,12 @@ export async function toggleFavoriteMenuItem(userId, menuItemId) {
 
 // --- Mappers (row -> view model) ---
 
-function toFavoriteStall(row) {
-  const stall = row.stall
+function toFavoriteStall(row, stall) {
   return {
     userId: row.user_id,
     stallId: row.stall_id,
     favoritedAt: new Date(row.created_at),
-    stall: stall && {
+    stall: {
       id: stall.id,
       name: stall.name,
       description: stall.description,

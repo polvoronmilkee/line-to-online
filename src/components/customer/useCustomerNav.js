@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router'
 
-// Where each navigation tab goes. Favorites and profile come later.
-const TAB_PATHS = { home: '/home', search: '/search', cart: '/cart' }
+// Where each navigation tab goes. Profile comes later.
+const TAB_PATHS = { home: '/home', search: '/search', cart: '/cart', favorites: '/favorites' }
 
 export function useCustomerNav() {
   const navigate = useNavigate()
