@@ -3,12 +3,16 @@ import { useNavigate, useSearchParams } from 'react-router'
 import CustomerPage, { PageMessage } from '../components/customer/CustomerPage.jsx'
 import FoodCard from '../components/customer/FoodCard.jsx'
 import { SearchIcon } from '../components/customer/Icons.jsx'
+import { useFavoriteMenuItems } from '../hooks/useFavoriteMenuItems.js'
+import { useSession } from '../hooks/useSession.js'
 import { searchMenu } from '../services/customerService.js'
 
 // Search dishes by name across all stalls. The text is kept in the URL
 // (?q=adobo) so Back returns to the same results.
 export default function Search() {
   const navigate = useNavigate()
+  const { user } = useSession()
+  const { favorites, toggleFavorite } = useFavoriteMenuItems(user.id)
   const [params, setParams] = useSearchParams()
   const query = params.get('q') ?? ''
   const [text, setText] = useState(query)
@@ -65,6 +69,8 @@ export default function Search() {
                 key={item.id}
                 item={item}
                 showStall
+                isFavorite={favorites.has(item.id)}
+                onToggleFavorite={(food) => toggleFavorite(food.id)}
                 onSelect={() => navigate(`/stall/${item.stallId}/food/${item.id}`)}
               />
             ))}

@@ -61,6 +61,14 @@ export async function toggleFavoriteStall(userId, stallId) {
 
 // --- Menu items ---
 
+// Just the ids, for star buttons that only need to know what is saved.
+export async function listFavoriteMenuItemIds(userId) {
+  const rows = check(
+    await supabase.from('favorite_menu_items').select('menu_item_id').eq('user_id', userId).limit(100),
+  )
+  return rows.map((row) => row.menu_item_id)
+}
+
 export async function listFavoriteMenuItems(userId) {
   const rows = check(
     await supabase.from('favorite_menu_items').select(ITEM_FIELDS).eq('user_id', userId).order('created_at', { ascending: false }).limit(100),
