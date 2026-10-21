@@ -4,13 +4,16 @@ import CustomerPage, { PageMessage } from '../components/customer/CustomerPage.j
 import FoodCard from '../components/customer/FoodCard.jsx'
 import { StarIcon } from '../components/customer/Icons.jsx'
 import StallCover from '../components/customer/StallCover.jsx'
+import { useSession } from '../hooks/useSession.js'
 import { getStall, listStallMenu, watchStallMenu } from '../services/customerService.js'
+import { isStallFavorited, toggleFavoriteStall } from '../services/favoriteService.js'
 
 // Shop details page: cover banner, shop info and the menu grid. The menu
 // updates live when the vendor or another order changes stock or prices.
 export default function StallDetails() {
   const navigate = useNavigate()
   const { id } = useParams()
+  const { user } = useSession()
   const [shop, setShop] = useState(null)
   const [menu, setMenu] = useState([])
   const [status, setStatus] = useState('loading') // loading | ready | missing | error
@@ -19,15 +22,16 @@ export default function StallDetails() {
 
   const load = useCallback(async () => {
     try {
-      const [stall, items] = await Promise.all([getStall(id), listStallMenu(id)])
+      const [stall, items, favorited] = await Promise.all([getStall(id), listStallMenu(id), isStallFavorited(user.id, id)])
       if (!stall) return setStatus('missing')
       setShop(stall)
       setMenu(items)
+      setIsFavorite(favorited)
       setStatus('ready')
     } catch {
       setStatus('error')
     }
-  }, [id])
+  }, [id, user.id])
 
   useEffect(() => {
     load()
@@ -43,6 +47,17 @@ export default function StallDetails() {
       }),
     [id],
   )
+
+  // The star flips at once; it flips back if saving fails.
+  async function toggleFavorite() {
+    const next = !isFavorite
+    setIsFavorite(next)
+    try {
+      await toggleFavoriteStall(user.id, id)
+    } catch {
+      setIsFavorite(!next)
+    }
+  }
 
   // Category chips: only the categories this stall actually has.
   const categories = [...new Map(menu.filter((i) => i.category).map((i) => [i.categoryId, i.category]))].sort((a, b) =>
@@ -71,7 +86,7 @@ export default function StallDetails() {
             stall={shop}
             className="mt-3 aspect-[16/8] w-full rounded-2xl sm:aspect-[16/6] lg:mt-5 lg:aspect-[16/4] lg:rounded-3xl"
           />
-          <ShopInfo shop={shop} isFavorite={isFavorite} onToggleFavorite={() => setIsFavorite((value) => !value)} />
+          <ShopInfo shop={shop} isFavorite={isFavorite} onToggleFavorite={toggleFavorite} />
 
           <section className="mt-6 lg:mt-10">
             <h2 className="text-2xl text-lto-black lg:text-3xl">Menu</h2>

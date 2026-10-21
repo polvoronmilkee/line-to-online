@@ -6,6 +6,7 @@ import VendorLayout from './components/vendor/VendorLayout.jsx'
 import Cart from './pages/Cart.jsx'
 import CategoryDishes from './pages/CategoryDishes.jsx'
 import Checkout from './pages/Checkout.jsx'
+import Favorites from './pages/Favorites.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
 import FoodDetails from './pages/FoodDetails.jsx'
 import GetStarted from './pages/GetStarted.jsx'
@@ -53,6 +54,7 @@ export default function App() {
               <Route path="/cart" element={<RequireAuth><Cart /></RequireAuth>} />
               <Route path="/checkout/:stallId" element={<RequireAuth><Checkout /></RequireAuth>} />
               <Route path="/orders" element={<RequireAuth><MyOrders /></RequireAuth>} />
+              <Route path="/favorites" element={<RequireAuth><Favorites /></RequireAuth>} />
               <Route path="/notifications" element={<RequireAuth><Notifications /></RequireAuth>} />
               <Route path="/orders/:orderId" element={<RequireAuth><OrderTracking /></RequireAuth>} />
               <Route path="/search" element={<RequireAuth><Search /></RequireAuth>} />
