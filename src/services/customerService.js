@@ -3,7 +3,7 @@ import { supabase } from '../utils/supabaseClient.js'
 // Stall cards come from the stall_cards view: stall info plus open-right-now,
 // average prep time, main category and rating in one query.
 const STALL_FIELDS =
-  'id, name, description, logo_url, banner_url, layout_theme, is_open_now, avg_prep_minutes, top_category, rating_avg, rating_count'
+  'id, name, description, logo_url, banner_url, layout_theme, is_open, avg_prep_minutes, top_category, rating_avg, rating_count'
 
 const ITEM_FIELDS =
   'id, stall_id, name, description, ingredients, price, image_url, prep_time_minutes, stock_qty, low_stock_threshold, is_available, allergen_free, category_id, category:categories(name), allergens:menu_item_allergens(allergen:allergens(name))'
@@ -15,7 +15,7 @@ const toStall = (row) => ({
   logoUrl: row.logo_url,
   bannerUrl: row.banner_url,
   color: row.layout_theme,
-  isOpen: row.is_open_now,
+  isOpen: row.is_open,
   prepMinutes: row.avg_prep_minutes,
   category: row.top_category,
   rating: row.rating_avg === null ? null : Number(row.rating_avg),
