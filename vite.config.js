@@ -39,6 +39,8 @@ export default defineConfig({
         // are not cached, so menu availability and order status stay live.
         globPatterns: ['**/*.{js,css,html,ico,png,svg,otf,woff2}'],
         globIgnores: ['lto-logo.png'],
+        // Shows pushed alerts while the app is closed.
+        importScripts: ['push-sw.js'],
       },
     }),
   ],

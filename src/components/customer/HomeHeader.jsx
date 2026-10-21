@@ -1,4 +1,8 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
+import { CountBadge } from './BottomNav.jsx'
+import { useCart } from './cartContext.js'
+import { useNotifications } from '../notificationsContext.js'
 import { BellIcon, MenuIcon, PinIcon } from './Icons.jsx'
 import { navItems } from './navItems.jsx'
 
@@ -14,6 +18,8 @@ export default function HomeHeader({
   onLogout,
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const cartCount = useCart().count
+  const { unread } = useNotifications()
 
   return (
     <div className="flex items-center justify-between gap-3">
@@ -42,7 +48,10 @@ export default function HomeHeader({
                   active === id ? 'bg-white/20' : ''
                 }`}
               >
-                <Icon className="h-5 w-5" />
+                <span className="relative">
+                  <Icon className="h-5 w-5" />
+                  {id === 'cart' && cartCount > 0 && <CountBadge count={cartCount} className="-top-2.5 -right-3" />}
+                </span>
                 {label}
               </button>
             </li>
@@ -54,10 +63,11 @@ export default function HomeHeader({
         <button
           type="button"
           onClick={onOpenNotifications}
-          aria-label="Notifications"
-          className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"
+          aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}
+          className="relative flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"
         >
           <BellIcon className="h-7 w-7" />
+          {unread > 0 && <CountBadge count={unread} label="unread" className="top-0.5 right-0.5" />}
         </button>
         <button
           type="button"
@@ -78,6 +88,9 @@ export default function HomeHeader({
               className="fixed inset-0 z-20 cursor-default"
             />
             <div className="absolute top-12 right-0 z-30 w-40 overflow-hidden rounded-xl bg-white py-1 text-sm text-lto-black shadow-lg">
+              <Link to="/orders" className="block w-full px-4 py-2.5 text-left hover:bg-lto-peach">
+                My orders
+              </Link>
               <button
                 type="button"
                 onClick={onLogout}

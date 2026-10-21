@@ -1,4 +1,5 @@
 import { supabase } from '../utils/supabaseClient.js'
+import { stopPushAlerts } from './notificationService.js'
 
 // Must match "Email OTP Length" in Supabase (Authentication → Providers → Email).
 export const OTP_LENGTH = 8
@@ -69,6 +70,7 @@ export async function signIn({ email, password }) {
 // Supabase removes the session from this device even when the sign-out
 // request fails (e.g. offline), so the user is logged out either way.
 export async function signOut() {
+  await stopPushAlerts()
   await supabase.auth.signOut()
 }
 
