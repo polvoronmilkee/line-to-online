@@ -7,12 +7,13 @@ import { formatTime, getStallSchedule, orderErrorMessage, peso, placeOrder } fro
 const STEP_MINUTES = 15
 
 // Pickup times left today: every 15 minutes from when the food can be ready
-// until closing, skipping scheduled closures. Empty if the stall is closed.
+// until closing, skipping scheduled closures. When none are left, `reason`
+// says why.
 function pickupTimes({ stall, hours, closures }, prepMinutes, now = new Date()) {
-  if (!stall?.is_open) return []
+  if (!stall?.is_open) return { times: [], reason: 'The stall is closed right now' }
   const today = now.toLocaleDateString('en-US', { weekday: 'long' })
   const row = hours.find((h) => h.day_of_week === today)
-  if (!row) return []
+  if (!row) return { times: [], reason: 'The stall is closed today' }
 
   const at = (time) => {
     const [h, m] = time.split(':').map(Number)
@@ -24,12 +25,21 @@ function pickupTimes({ stall, hours, closures }, prepMinutes, now = new Date()) 
   const closes = at(row.close_time)
   const earliest = new Date(Math.max(opens, now.getTime() + prepMinutes * 60_000))
   const first = new Date(Math.ceil(earliest / (STEP_MINUTES * 60_000)) * STEP_MINUTES * 60_000)
+  const isClosedAt = (t) => closures.some((c) => t >= c.startsAt && t < c.endsAt)
 
   const times = []
   for (let t = first; t < closes; t = new Date(t.getTime() + STEP_MINUTES * 60_000)) {
-    if (!closures.some((c) => t >= c.startsAt && t < c.endsAt)) times.push(t)
+    if (!isClosedAt(t)) times.push(t)
   }
-  return times
+  // Close to closing time, the next 15-minute step can fall after it; the
+  // last minute before closing still works if the food is ready by then.
+  const lastCall = new Date(closes.getTime() - 60_000)
+  if (times.length === 0 && earliest <= lastCall && !isClosedAt(lastCall)) times.push(lastCall)
+
+  if (times.length > 0) return { times, reason: '' }
+  if (closures.some((c) => now >= c.startsAt && now < c.endsAt)) return { times, reason: 'The stall is closed for now' }
+  if (now < closes) return { times, reason: `Too late to order today; it closes at ${formatTime(closes)}` }
+  return { times, reason: 'The stall is closed for today' }
 }
 
 // "Choose Payment Method", as in the client's screen: the items, the total,
@@ -69,7 +79,7 @@ export default function Checkout() {
     )
   }
 
-  const times = schedule ? pickupTimes(schedule, prepMinutes) : []
+  const { times, reason } = schedule ? pickupTimes(schedule, prepMinutes) : { times: [], reason: '' }
   // The earliest time unless the customer picks another.
   const chosenTime = pickupAt || times[0]?.toISOString() || ''
   const hasQr = Boolean(schedule?.stall?.payment_qr_url)
@@ -159,7 +169,7 @@ export default function Checkout() {
               </select>
             ) : (
               <span className="text-right font-normal text-red-700">
-                {loadError ? 'Couldn’t load the stall’s hours' : closed ? 'Not taking orders right now' : 'Loading…'}
+                {loadError ? 'Couldn’t load the stall’s hours' : closed ? reason : 'Loading…'}
               </span>
             )}
           </label>
