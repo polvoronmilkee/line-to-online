@@ -7,6 +7,7 @@ import {
   markRead,
   notificationLink,
   showDeviceAlert,
+  startPushAlerts,
   watchNotifications,
 } from '../services/notificationService.js'
 import { NotificationsContext } from './notificationsContext.js'
@@ -40,6 +41,11 @@ export default function NotificationsProvider({ children }) {
   useEffect(() => {
     reload()
   }, [reload])
+
+  // Points this device's push alerts at whoever is signed in.
+  useEffect(() => {
+    if (userId) startPushAlerts()
+  }, [userId])
 
   useEffect(() => {
     if (!userId) return

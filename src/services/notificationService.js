@@ -88,22 +88,73 @@ export function notificationMeta(notification) {
 }
 
 // --- Device alerts ---
-// While the app is in the background, also show the phone's or browser's
-// own notification. Needs the user's permission, asked from the
-// notifications page. This works while the app is open in a tab or
-// installed to the home screen; it doesn't reach a fully closed app.
+// The phone's or browser's own notifications. Needs the user's permission,
+// asked from the notifications page. Once allowed, this device subscribes to
+// push alerts: the database sends each new notification to it through the
+// send-push function, so alerts arrive even when the app is closed.
+
+// The public half of the push (VAPID) key pair. The private half is a secret
+// of the send-push function.
+const PUSH_PUBLIC_KEY = 'BMVcC8MNoKlQeTiZAG0m6Ypah_oz4q1tJHIFWeb3UXp6jh9vP4zAhwnCVa3Y65IpahPhDDxC5lb3IJxnUPMfs7M'
 
 export const deviceAlertsSupported = () => typeof window !== 'undefined' && 'Notification' in window
 
 export const deviceAlertsAllowed = () => deviceAlertsSupported() && Notification.permission === 'granted'
 
+const pushSupported = () => deviceAlertsSupported() && 'serviceWorker' in navigator && 'PushManager' in window
+
+// True once this device's push subscription is saved for the signed-in user.
+let pushReady = false
+
 export async function askForDeviceAlerts() {
   if (!deviceAlertsSupported()) return 'unsupported'
-  return Notification.requestPermission()
+  const permission = await Notification.requestPermission()
+  if (permission === 'granted') startPushAlerts()
+  return permission
 }
 
+// Subscribes this device to push alerts and saves it for the signed-in user.
+// Called on sign-in too, so a shared device alerts whoever is signed in.
+export async function startPushAlerts() {
+  pushReady = false
+  if (!pushSupported() || !deviceAlertsAllowed()) return
+  try {
+    // The service worker may still be registering; it isn't there at all in
+    // `npm run dev`.
+    const registration = await Promise.race([
+      navigator.serviceWorker.ready,
+      new Promise((resolve) => setTimeout(resolve, 10_000)),
+    ])
+    if (!registration) return
+    const subscription =
+      (await registration.pushManager.getSubscription()) ??
+      (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: PUSH_PUBLIC_KEY }))
+    const { endpoint, keys } = subscription.toJSON()
+    check(await supabase.rpc('save_push_subscription', { p_endpoint: endpoint, p_p256dh: keys.p256dh, p_auth: keys.auth }))
+    pushReady = true
+  } catch {
+    // No push here; device alerts still show while the app is open.
+  }
+}
+
+// Stops push alerts for the signed-in user on this device. Called before
+// signing out.
+export async function stopPushAlerts() {
+  pushReady = false
+  if (!pushSupported()) return
+  try {
+    const registration = await navigator.serviceWorker.getRegistration()
+    const subscription = await registration?.pushManager.getSubscription()
+    if (subscription) await supabase.rpc('remove_push_subscription', { p_endpoint: subscription.endpoint })
+  } catch {
+    // Signing out still goes ahead.
+  }
+}
+
+// For when push isn't available: shows the alert from the open app while it's
+// in the background. With push, the service worker shows it instead.
 export async function showDeviceAlert(notification, link) {
-  if (!deviceAlertsAllowed()) return
+  if (pushReady || !deviceAlertsAllowed()) return
   const options = { body: notification.body ?? undefined, icon: '/pwa-192x192.png', tag: notification.id, data: { link } }
   try {
     // Phones only allow notifications through the service worker.
