@@ -3,7 +3,7 @@ import { supabase } from '../utils/supabaseClient.js'
 // Stall cards come from the stall_cards view: stall info plus open-right-now,
 // average prep time, main category and rating in one query.
 const STALL_FIELDS =
-  'id, name, description, logo_url, banner_url, layout_theme, is_open, avg_prep_minutes, top_category, rating_avg, rating_count'
+  'id, name, description, logo_url, banner_url, layout_theme, is_open_now, avg_prep_minutes, top_category, rating_avg, rating_count'
 
 const ITEM_FIELDS =
   'id, stall_id, name, description, ingredients, price, image_url, prep_time_minutes, stock_qty, low_stock_threshold, is_available, allergen_free, category_id, category:categories(name), allergens:menu_item_allergens(allergen:allergens(name))'
@@ -15,7 +15,7 @@ const toStall = (row) => ({
   logoUrl: row.logo_url,
   bannerUrl: row.banner_url,
   color: row.layout_theme,
-  isOpen: row.is_open,
+  isOpen: row.is_open_now,
   prepMinutes: row.avg_prep_minutes,
   category: row.top_category,
   rating: row.rating_avg === null ? null : Number(row.rating_avg),
@@ -110,4 +110,39 @@ export function watchStallMenu(stallId, onChange) {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'menu_items', filter: `stall_id=eq.${stallId}` }, onChange)
     .subscribe()
   return () => supabase.removeChannel(channel)
+}
+
+export async function listAllergens() {
+  const { data, error } = await supabase.from('allergens').select('id, name').order('name')
+  if (error) throw error
+  return data
+}
+
+// The customer's allergens as { id, name } rows.
+export async function getMyAllergens(userId) {
+  const { data, error } = await supabase
+    .from('user_allergies')
+    .select('allergen:allergens(id, name)')
+    .eq('user_id', userId)
+  if (error) throw error
+  return data.map((row) => row.allergen).sort((a, b) => a.name.localeCompare(b.name))
+}
+
+// Makes the saved list match allergenIds. New ones are added before old ones
+// are removed, so a failed save never leaves the customer with an empty list.
+export async function saveMyAllergens(userId, allergenIds) {
+  if (allergenIds.length > 0) {
+    const { error } = await supabase
+      .from('user_allergies')
+      .upsert(
+        allergenIds.map((allergen_id) => ({ user_id: userId, allergen_id })),
+        { onConflict: 'user_id,allergen_id', ignoreDuplicates: true },
+      )
+    if (error) throw error
+  }
+
+  let removal = supabase.from('user_allergies').delete().eq('user_id', userId)
+  if (allergenIds.length > 0) removal = removal.not('allergen_id', 'in', `(${allergenIds.join(',')})`)
+  const { error } = await removal
+  if (error) throw error
 }
