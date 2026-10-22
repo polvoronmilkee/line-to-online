@@ -4,6 +4,7 @@ import PlainPage from '../components/customer/PlainPage.jsx'
 import { useCart } from '../components/customer/cartContext.js'
 import { TrashIcon } from '../components/vendor/Icons.jsx'
 import { peso } from '../services/orderService.js'
+import CustomerPage from '../components/customer/CustomerPage.jsx'
 
 // "Your Cart", as in the client's cart screen. Items from more than one
 // stall are paid for one stall at a time, since each stall prepares and
@@ -16,6 +17,7 @@ export default function Cart() {
   const total = lines.reduce((sum, line) => sum + line.price * line.quantity, 0)
 
   return (
+    <CustomerPage active="cart">
     <PlainPage
       title="Your Cart"
       backTo="/home"
@@ -86,8 +88,8 @@ export default function Cart() {
       </div>
 
       {lines.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 border-t border-neutral-200 bg-lto-cream">
-          <div className="mx-auto w-full max-w-2xl px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <div className="fixed inset-x-0 bottom-[calc(5rem_+_max(1rem,env(safe-area-inset-bottom)))] border-t border-neutral-200 bg-lto-cream lg:bottom-0">
+          <div className="mx-auto w-full max-w-2xl px-5 pt-5 pb-5 lg:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
             <div className="flex items-baseline justify-between">
               <span className="font-display text-4xl tracking-wider text-lto-orange">TOTAL</span>
               <span className="text-2xl font-semibold text-neutral-600">{peso(total)}</span>
@@ -106,6 +108,7 @@ export default function Cart() {
         </div>
       )}
     </PlainPage>
+    </CustomerPage>
   )
 }
 

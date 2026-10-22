@@ -37,10 +37,14 @@ import Overview from './pages/vendor/Overview.jsx'
 import VendorNotifications from './pages/vendor/VendorNotifications.jsx'
 import VendorTheme from './pages/vendor/VendorTheme.jsx'
 import StallCustomization from './pages/vendor/StallCustomization.jsx'
+import AllergenProvider from './components/customer/AllergenProvider.jsx'
+import CustomerProfile from './pages/CustomerProfile.jsx'
+
 
 export default function App() {
   return (
     <AuthProvider>
+      <AllergenProvider>
       <CartProvider>
         <BrowserRouter>
           <ThemeSync />
@@ -54,6 +58,7 @@ export default function App() {
               {/* Not GuestOnly: verifying the reset code signs the user in mid-flow. */}
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/home" element={<RequireAuth><Home /></RequireAuth>} />
+              <Route path="/profile" element={<RequireAuth><CustomerProfile /></RequireAuth>} />
               <Route path="/stalls" element={<RequireAuth><StallList /></RequireAuth>} />
               <Route path="/cart" element={<RequireAuth><Cart /></RequireAuth>} />
               <Route path="/checkout/:stallId" element={<RequireAuth><Checkout /></RequireAuth>} />
@@ -92,6 +97,7 @@ export default function App() {
           </NotificationsProvider>
         </BrowserRouter>
       </CartProvider>
+      </AllergenProvider>
     </AuthProvider>
   )
 }

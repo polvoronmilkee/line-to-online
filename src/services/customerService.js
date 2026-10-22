@@ -111,3 +111,38 @@ export function watchStallMenu(stallId, onChange) {
     .subscribe()
   return () => supabase.removeChannel(channel)
 }
+
+export async function listAllergens() {
+  const { data, error } = await supabase.from('allergens').select('id, name').order('name')
+  if (error) throw error
+  return data
+}
+
+// The customer's allergens as { id, name } rows.
+export async function getMyAllergens(userId) {
+  const { data, error } = await supabase
+    .from('user_allergies')
+    .select('allergen:allergens(id, name)')
+    .eq('user_id', userId)
+  if (error) throw error
+  return data.map((row) => row.allergen).sort((a, b) => a.name.localeCompare(b.name))
+}
+
+// Makes the saved list match allergenIds. New ones are added before old ones
+// are removed, so a failed save never leaves the customer with an empty list.
+export async function saveMyAllergens(userId, allergenIds) {
+  if (allergenIds.length > 0) {
+    const { error } = await supabase
+      .from('user_allergies')
+      .upsert(
+        allergenIds.map((allergen_id) => ({ user_id: userId, allergen_id })),
+        { onConflict: 'user_id,allergen_id', ignoreDuplicates: true },
+      )
+    if (error) throw error
+  }
+
+  let removal = supabase.from('user_allergies').delete().eq('user_id', userId)
+  if (allergenIds.length > 0) removal = removal.not('allergen_id', 'in', `(${allergenIds.join(',')})`)
+  const { error } = await removal
+  if (error) throw error
+}
