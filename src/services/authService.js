@@ -74,6 +74,18 @@ export async function signOut() {
   await supabase.auth.signOut()
 }
 
+export async function getTheme(userId) {
+  const { data, error } = await supabase.from('profiles').select('theme').eq('id', userId).single()
+  if (error) throw error
+  return data.theme
+}
+
+export async function saveTheme(userId, theme) {
+  const { data, error } = await supabase.from('profiles').update({ theme }).eq('id', userId).select('id')
+  if (error) throw error
+  if (data.length === 0) throw new Error('Your theme wasn’t saved.')
+}
+
 export async function getProfile(userId) {
   const { data, error } = await supabase
     .from('profiles')

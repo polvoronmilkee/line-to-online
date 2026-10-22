@@ -103,7 +103,7 @@ export default function NotificationsProvider({ children }) {
               key={popup.id}
               type="button"
               onClick={() => value.open(popup)}
-              className="pointer-events-auto w-full max-w-md rounded-2xl border-l-4 border-lto-orange bg-white px-4 py-3 text-left shadow-xl"
+              className="pointer-events-auto w-full max-w-md rounded-2xl border-l-4 border-lto-primary-line bg-lto-surface px-4 py-3 text-left shadow-xl"
             >
               <span className="block text-sm font-bold text-lto-black">{popup.title}</span>
               {popup.body && <span className="block text-xs text-neutral-600">{popup.body}</span>}

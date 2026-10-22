@@ -28,14 +28,14 @@ export default function MyOrders() {
 
   return (
     <CustomerPage active="cart">
-      <h1 className="mt-6 text-3xl text-lto-orange lg:mt-10 lg:text-4xl">My orders</h1>
+      <h1 className="mt-6 text-3xl text-lto-primary-ink lg:mt-10 lg:text-4xl">My orders</h1>
 
       {status === 'loading' && <PageMessage>Loading your orders…</PageMessage>}
       {status === 'error' && <PageMessage onRetry={() => load()}>We couldn’t load your orders. Check your connection.</PageMessage>}
       {status === 'ready' && orders.length === 0 && (
         <PageMessage>
           You haven’t ordered yet.{' '}
-          <Link to="/home" className="font-semibold text-lto-orange underline">
+          <Link to="/home" className="font-semibold text-lto-primary-ink underline">
             Find something to eat
           </Link>
         </PageMessage>
@@ -56,9 +56,9 @@ function OrderList({ title, orders }) {
           <li key={order.id}>
             <Link
               to={`/orders/${order.id}`}
-              className="flex items-center gap-4 rounded-2xl border-[1.5px] border-lto-navy/30 bg-white p-4 shadow-sm transition hover:shadow-md"
+              className="flex items-center gap-4 rounded-2xl border-[1.5px] border-lto-navy/30 bg-lto-surface p-4 shadow-sm transition hover:shadow-md"
             >
-              <span className="font-display text-3xl leading-none tracking-wider text-lto-orange">{formatOrderNo(order.orderNo)}</span>
+              <span className="font-display text-3xl leading-none tracking-wider text-lto-primary-ink">{formatOrderNo(order.orderNo)}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold text-lto-black">{order.stall?.name}</span>
                 <span className="block text-xs text-neutral-500">
@@ -71,7 +71,7 @@ function OrderList({ title, orders }) {
                     ? 'bg-green-100 text-green-800'
                     : order.status === 'rejected' || order.status === 'cancelled'
                       ? 'bg-red-50 text-red-700'
-                      : 'bg-lto-peach text-lto-orange'
+                      : 'bg-lto-primary-soft text-lto-primary-ink'
                 }`}
               >
                 {statusLabels[order.status]}

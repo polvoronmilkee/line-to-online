@@ -42,7 +42,7 @@ export default function Inventory() {
       {menuItems.length === 0 ? (
         <p className="mt-10 text-center text-sm text-neutral-500">
           No menu items yet.{' '}
-          <Link to="/vendor/menu/new" className="font-semibold text-lto-orange underline">
+          <Link to="/vendor/menu/new" className="font-semibold text-lto-primary-ink underline">
             Add your first item
           </Link>
         </p>
@@ -55,7 +55,7 @@ export default function Inventory() {
           type="button"
           onClick={() => commit(dirtyIds)}
           disabled={dirtyIds.length === 0 || saving}
-          className="w-full rounded-2xl bg-lto-orange px-6 py-4 font-display text-2xl tracking-wider text-white uppercase shadow-lg hover:brightness-95 disabled:bg-neutral-400 lg:w-auto lg:px-12"
+          className="w-full rounded-2xl bg-lto-primary px-6 py-4 font-display text-2xl tracking-wider text-lto-on-primary uppercase shadow-lg hover:brightness-95 disabled:bg-neutral-400 lg:w-auto lg:px-12"
         >
           {saving ? 'Saving…' : 'Update Inventory'}
           {!saving && dirtyIds.length > 0 && ` (${dirtyIds.length})`}

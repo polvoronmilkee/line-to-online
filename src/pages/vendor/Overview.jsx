@@ -36,7 +36,7 @@ export default function Overview() {
           <Link
             key={label}
             to={to}
-            className={`rounded-2xl border-[1.5px] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
+            className={`rounded-2xl border-[1.5px] bg-lto-surface p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
               alert ? 'border-lto-red-warning' : 'border-neutral-200'
             }`}
           >
@@ -56,9 +56,9 @@ export default function Overview() {
             <li key={to}>
               <Link
                 to={to}
-                className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="flex items-center gap-4 rounded-2xl bg-lto-surface p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-lto-peach text-lto-orange">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-lto-primary-soft text-lto-primary-ink">
                   <Icon className="h-6 w-6" />
                 </span>
                 <span className="min-w-0">
@@ -94,7 +94,7 @@ function OpenSwitch() {
   }
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-2xl border-[1.5px] border-neutral-200 bg-white p-4 shadow-sm">
+    <div className="flex items-center justify-between gap-3 rounded-2xl border-[1.5px] border-neutral-200 bg-lto-surface p-4 shadow-sm">
       <span>
         <span className="block text-xs font-semibold tracking-wide text-neutral-500 uppercase">Stall status</span>
         <span className={`mt-1 block text-2xl font-bold lg:text-3xl ${stall.isOpen ? 'text-green-700' : 'text-neutral-500'}`}>
@@ -110,7 +110,7 @@ function OpenSwitch() {
         onClick={toggle}
         disabled={saving}
         className={`flex h-8 w-14 shrink-0 items-center rounded-full p-0.5 transition-colors disabled:opacity-60 ${
-          stall.isOpen ? 'justify-end bg-green-700' : 'justify-start bg-neutral-400'
+          stall.isOpen ? 'justify-end bg-[#15803d]' : 'justify-start bg-neutral-400'
         }`}
       >
         <span className="h-7 w-7 rounded-full bg-white" />

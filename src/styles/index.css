@@ -16,8 +16,170 @@
   --color-lto-navy: #444776;   /* accents / dark UI elements */
   --color-lto-cream: #FBF8EF;  /* Main page background */
   --color-lto-black: #000000;  /* High-contrast text / borders */
+  --color-lto-surface: #FFFFFF; /* Cards, sheets, inputs */
+  --color-lto-ink: #444776;     /* Navy text and lines; white in dark mode */
   --color-lto-red-warning: #ed1f1f;
   --color-lto-green-open: #008e42;
+}
+
+/* Logo theme palettes (user-selectable). "static" keeps every variable in the
+   built CSS even before a theme is wired up, so they can be applied at runtime. */
+@theme static {
+  /* lto-logo-avocado */
+  --color-lto-avocado-primary: #CBE9B2;   /* Primary action color (buttons, highlights) */
+  --color-lto-avocado-secondary: #859F78; /* Secondary background / accents */
+
+  /* lto-logo-strawberry */
+  --color-lto-strawberry-primary: #FF8484;   /* Primary action color (buttons, highlights) */
+  --color-lto-strawberry-secondary: #B16363; /* Secondary background / accents */
+
+  /* lto-logo-blueberry */
+  --color-lto-blueberry-primary: #AACBF1;   /* Primary action color (buttons, highlights) */
+  --color-lto-blueberry-secondary: #80A7DC; /* Secondary background / accents */
+
+  /* lto-logo-mango */
+  --color-lto-mango-primary: #FFFAAE;   /* Primary action color (buttons, highlights) */
+  --color-lto-mango-secondary: #FFF332; /* Secondary background / accents; use lto-ink for text on it */
+
+  /* Semantic theme tokens. Default = the original orange identity. */
+  --color-lto-primary: #DE6E27;        /* Headers, navs, primary buttons */
+  --color-lto-on-primary: #FFFFFF;     /* Text/icons on --color-lto-primary */
+  --color-lto-primary-ink: #DE6E27;    /* Accent text, icons, links */
+  --color-lto-primary-line: #DE6E27;   /* Borders, rings, outlines */
+  --color-lto-primary-soft: #FFF0E2;   /* Soft panels, hovers, selected states */
+  --color-lto-primary-strong: #C2571A; /* Darker accents (kept from the old vendor UI) */
+}
+
+/* Dark mode, as in the client's dark screens. Turned on by the "dark" class on
+   <html> (see ThemeSync). The app's colors and the gray scale are swapped for
+   dark ones, so pages don't need separate dark styles. Solid green/red
+   buttons use fixed colors (e.g. bg-[#15803d]) so they stay the same. The
+   selected palette keeps its primary color; only its soft surfaces change. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  color-scheme: dark;
+  --color-lto-cream: #1E1F22;
+  --color-lto-surface: #2A2B2F;
+  --color-lto-peach: #3A2B21;
+  --color-lto-primary-soft: #3A2B21;
+  --color-lto-black: #F4F4F5;
+  --color-lto-ink: #F4F4F5;
+
+  /* Logo theme palettes — dark secondary backgrounds (primaries stay the same) */
+  --color-lto-avocado-secondary: #23301F;    /* lto-logo-avocado */
+  --color-lto-strawberry-secondary: #34201F; /* lto-logo-strawberry */
+  --color-lto-blueberry-secondary: #1E2A3A;  /* lto-logo-blueberry */
+  --color-lto-mango-secondary: #3A3614;      /* lto-logo-mango */
+
+  --color-neutral-50: #1B1B1E;
+  --color-neutral-100: #26262A;
+  --color-neutral-200: #333338;
+  --color-neutral-300: #45454C;
+  --color-neutral-400: #74747C;
+  --color-neutral-500: #A1A1A9;
+  --color-neutral-600: #B8B8BF;
+  --color-neutral-700: #D4D4D8;
+  --color-neutral-800: #E4E4E7;
+  --color-neutral-900: #F4F4F5;
+
+  --color-red-50: #3B1D1D;
+  --color-red-200: #7F1D1D;
+  --color-red-300: #991B1B;
+  --color-red-600: #F87171;
+  --color-red-700: #F87171;
+  --color-green-100: #14351F;
+  --color-green-700: #4ADE80;
+  --color-orange-100: #3A2B21;
+  --color-green-800: #86EFAC;
+}
+
+/* Colour palettes selected after login. Public/auth pages pin themselves to
+   the orange palette, so they keep the original look. */
+[data-palette="orange"] {
+  --color-lto-primary: #DE6E27;
+  --color-lto-on-primary: #FFFFFF;
+  --color-lto-primary-ink: #DE6E27;
+  --color-lto-primary-line: #DE6E27;
+  --color-lto-primary-soft: #FFF0E2;
+  --color-lto-primary-strong: #C2571A;
+}
+
+.dark[data-palette="orange"],
+.dark [data-palette="orange"] {
+  --color-lto-primary-soft: #3A2B21;
+}
+
+/* lto-logo-avocado */
+[data-palette="avocado"] {
+  --color-lto-primary: #CBE9B2;
+  --color-lto-on-primary: #2F3B2A;
+  --color-lto-primary-ink: #5C7550;
+  --color-lto-primary-line: #859F78;
+  --color-lto-primary-soft: #EEF7E6;
+  --color-lto-primary-strong: #5C7550;
+}
+
+.dark[data-palette="avocado"],
+.dark [data-palette="avocado"] {
+  --color-lto-primary-ink: #B9DBA0;
+  --color-lto-primary-line: #859F78;
+  --color-lto-primary-soft: #23301F;
+  --color-lto-primary-strong: #B9DBA0;
+}
+
+/* lto-logo-mango */
+[data-palette="mango"] {
+  --color-lto-primary: #FFFAAE;
+  --color-lto-on-primary: #3A3200;
+  --color-lto-primary-ink: #7B6600;
+  --color-lto-primary-line: #A38C00;
+  --color-lto-primary-soft: #FFFDE0;
+  --color-lto-primary-strong: #7B6600;
+}
+
+.dark[data-palette="mango"],
+.dark [data-palette="mango"] {
+  --color-lto-primary-ink: #FFE95C;
+  --color-lto-primary-line: #FFF332;
+  --color-lto-primary-soft: #3A3614;
+  --color-lto-primary-strong: #FFE95C;
+}
+
+/* lto-logo-strawberry */
+[data-palette="strawberry"] {
+  --color-lto-primary: #FF8484;
+  --color-lto-on-primary: #3B1D1D;
+  --color-lto-primary-ink: #9B4444;
+  --color-lto-primary-line: #B16363;
+  --color-lto-primary-soft: #FFE9E9;
+  --color-lto-primary-strong: #9B4444;
+}
+
+.dark[data-palette="strawberry"],
+.dark [data-palette="strawberry"] {
+  --color-lto-primary-ink: #FFB3B3;
+  --color-lto-primary-line: #FF8484;
+  --color-lto-primary-soft: #3A1F1F;
+  --color-lto-primary-strong: #FFB3B3;
+}
+
+/* lto-logo-blueberry */
+[data-palette="blueberry"] {
+  --color-lto-primary: #AACBF1;
+  --color-lto-on-primary: #1E2A3A;
+  --color-lto-primary-ink: #3F6799;
+  --color-lto-primary-line: #80A7DC;
+  --color-lto-primary-soft: #EDF5FE;
+  --color-lto-primary-strong: #3F6799;
+}
+
+.dark[data-palette="blueberry"],
+.dark [data-palette="blueberry"] {
+  --color-lto-primary-ink: #B9D4F5;
+  --color-lto-primary-line: #80A7DC;
+  --color-lto-primary-soft: #1E2A3A;
+  --color-lto-primary-strong: #B9D4F5;
 }
 
 @layer base {

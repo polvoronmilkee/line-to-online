@@ -87,9 +87,9 @@ export default function StallCustomization() {
   const toolBase =
     'flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] p-2 text-center text-xs font-medium transition sm:text-sm'
   const toolClasses = (active) =>
-    `${toolBase} ${active ? 'border-lto-orange bg-lto-peach text-lto-black' : 'border-neutral-300 bg-white text-neutral-500 hover:border-lto-orange'}`
+    `${toolBase} ${active ? 'border-lto-primary-line bg-lto-primary-soft text-lto-black' : 'border-neutral-300 bg-lto-surface text-neutral-500 hover:border-lto-primary-line'}`
   const fieldClasses =
-    'w-full rounded-xl border-[1.5px] border-lto-orange/60 bg-lto-peach px-4 py-2.5 text-lto-black focus:border-lto-orange focus:outline-none'
+    'w-full rounded-xl border-[1.5px] border-lto-primary-line/60 bg-lto-primary-soft px-4 py-2.5 text-lto-black focus:border-lto-primary-line focus:outline-none'
 
   return (
     <VendorPage title="Digital Stall Customization">
@@ -122,31 +122,31 @@ export default function StallCustomization() {
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <button type="button" onClick={() => setTool('theme')} aria-pressed={tool === 'theme'} className={toolClasses(tool === 'theme')}>
-              <PaletteIcon className="h-10 w-10 text-lto-orange sm:h-12 sm:w-12" />
+              <PaletteIcon className="h-10 w-10 text-lto-primary-ink sm:h-12 sm:w-12" />
               Choose Theme
             </button>
             <button type="button" onClick={() => setTool('color')} aria-pressed={tool === 'color'} className={toolClasses(tool === 'color')}>
               <span className="h-10 w-10 rounded-full blur-[2px] sm:h-12 sm:w-12" style={{ backgroundColor: draft.color }} />
               Edit Color
             </button>
-            <label className={`${toolBase} cursor-pointer border-neutral-300 bg-neutral-300 text-lto-black hover:border-lto-orange`}>
+            <label className={`${toolBase} cursor-pointer border-neutral-300 bg-neutral-300 text-lto-black hover:border-lto-primary-line`}>
               <UploadIcon className="h-10 w-10 sm:h-12 sm:w-12" />
               {preview.logoUrl ? 'Change Logo' : 'Upload Logo'}
               <input type="file" accept="image/*" onChange={pickImage(setLogo, 'logo')} className="sr-only" />
             </label>
-            <label className={`${toolBase} cursor-pointer border-neutral-300 bg-neutral-300 text-lto-black hover:border-lto-orange`}>
+            <label className={`${toolBase} cursor-pointer border-neutral-300 bg-neutral-300 text-lto-black hover:border-lto-primary-line`}>
               <UploadIcon className="h-10 w-10 sm:h-12 sm:w-12" />
               {preview.bannerUrl ? 'Change Banner' : 'Upload Banner'}
               <input type="file" accept="image/*" onChange={pickImage(setBanner, 'banner', MAX_BANNER_MB)} className="sr-only" />
             </label>
           </div>
           {preview.bannerUrl && (
-            <button type="button" onClick={removeBanner} className="mt-2 text-sm font-semibold text-lto-orange hover:underline">
+            <button type="button" onClick={removeBanner} className="mt-2 text-sm font-semibold text-lto-primary-ink hover:underline">
               Remove banner
             </button>
           )}
 
-          <div className="mt-4 rounded-xl border-[1.5px] border-neutral-200 bg-white p-4">
+          <div className="mt-4 rounded-xl border-[1.5px] border-neutral-200 bg-lto-surface p-4">
             {tool === 'theme' ? (
               <fieldset>
                 <legend className="mb-3 text-sm font-semibold text-neutral-600">Theme</legend>
@@ -179,7 +179,7 @@ export default function StallCustomization() {
                   type="color"
                   value={draft.color}
                   onChange={(event) => update({ color: event.target.value })}
-                  className="h-12 w-16 cursor-pointer rounded-lg border border-neutral-300 bg-white"
+                  className="h-12 w-16 cursor-pointer rounded-lg border border-neutral-300 bg-lto-surface"
                 />
                 <span className="text-sm text-neutral-600">
                   Custom color <span className="font-mono font-semibold text-lto-black uppercase">{draft.color}</span>
@@ -188,7 +188,7 @@ export default function StallCustomization() {
             )}
           </div>
 
-          <div className="mt-4 rounded-xl border-[1.5px] border-neutral-200 bg-white p-4">
+          <div className="mt-4 rounded-xl border-[1.5px] border-neutral-200 bg-lto-surface p-4">
             <p className="text-sm font-semibold text-neutral-600">Payment QR code</p>
             <p className="mt-0.5 text-xs text-neutral-500">
               Your GCash or bank QR. Customers who choose “Online via QR code” scan it and send you a screenshot.
@@ -213,7 +213,7 @@ export default function StallCustomization() {
                       setQr(null)
                       update({ paymentQrUrl: null })
                     }}
-                    className="text-sm font-semibold text-lto-orange hover:underline"
+                    className="text-sm font-semibold text-lto-primary-ink hover:underline"
                   >
                     Remove QR
                   </button>
@@ -232,7 +232,7 @@ export default function StallCustomization() {
             type="button"
             onClick={handleSave}
             disabled={status === 'saving'}
-            className="mt-8 w-full rounded-full bg-lto-orange px-6 py-4 text-xl font-bold tracking-wide text-white uppercase shadow-lg hover:brightness-95 disabled:opacity-60"
+            className="mt-8 w-full rounded-full bg-lto-primary px-6 py-4 text-xl font-bold tracking-wide text-lto-on-primary uppercase shadow-lg hover:brightness-95 disabled:opacity-60"
           >
             {status === 'saving' ? 'Saving…' : status === 'saved' ? 'Saved!' : 'Save Changes'}
           </button>

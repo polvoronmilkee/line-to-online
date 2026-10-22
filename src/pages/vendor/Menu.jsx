@@ -8,7 +8,7 @@ import { useVendor } from '../../hooks/useVendor.js'
 import VendorPage from '../../components/vendor/VendorPage.jsx'
 
 const selectClasses =
-  'rounded-lg border-[1.5px] border-neutral-300 bg-white px-3 py-2 text-sm font-semibold text-lto-black focus:border-lto-orange focus:outline-none'
+  'rounded-lg border-[1.5px] border-neutral-300 bg-lto-surface px-3 py-2 text-sm font-semibold text-lto-black focus:border-lto-primary-line focus:outline-none'
 
 // The stall's menu. /vendor/menu lists the items; /vendor/menu/:itemId
 // (or "new") opens the editor, beside the list on desktop and in place of
@@ -32,7 +32,7 @@ export default function Menu() {
       actions={
         <Link
           to="/vendor/menu/new"
-          className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-lto-orange shadow-sm hover:bg-lto-peach"
+          className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-lto-primary-ink shadow-sm hover:bg-white/90"
         >
           <PlusIcon className="h-4 w-4" />
           New Item
@@ -98,8 +98,8 @@ function MenuRow({ item, selected }) {
     <Link
       to={`/vendor/menu/${item.id}`}
       aria-current={selected ? 'true' : undefined}
-      className={`flex items-center gap-3 rounded-xl border-[1.5px] bg-white p-3 shadow-sm transition hover:shadow-md ${
-        selected ? 'border-lto-orange' : 'border-neutral-200'
+      className={`flex items-center gap-3 rounded-xl border-[1.5px] bg-lto-surface p-3 shadow-sm transition hover:shadow-md ${
+        selected ? 'border-lto-primary-line' : 'border-neutral-200'
       }`}
     >
       <ItemThumb item={item} className="h-14 w-14" />
@@ -108,7 +108,7 @@ function MenuRow({ item, selected }) {
         <span className="block text-xs text-neutral-500">
           {categoryName(categories, item.categoryId)} • {formatPeso(item.price)} • {item.stock} in stock
         </span>
-        <span className={`text-[0.65rem] font-bold uppercase ${status === 'unavailable' ? 'text-red-600' : status === 'low' ? 'text-lto-red-warning' : 'text-lto-orange'}`}>
+        <span className={`text-[0.65rem] font-bold uppercase ${status === 'unavailable' ? 'text-red-600' : status === 'low' ? 'text-lto-red-warning' : 'text-lto-primary-ink'}`}>
           {statusLabels[status]}
         </span>
       </span>
@@ -122,7 +122,7 @@ function EmptyPanel({ children }) {
   return (
     <div className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-2xl border-[1.5px] border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-500">
       {children}
-      <button type="button" onClick={() => navigate('/vendor/menu')} className="text-lto-orange underline lg:hidden">
+      <button type="button" onClick={() => navigate('/vendor/menu')} className="text-lto-primary-ink underline lg:hidden">
         Back to menu
       </button>
     </div>

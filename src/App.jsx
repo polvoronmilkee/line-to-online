@@ -2,10 +2,12 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AuthProvider, GuestOnly, RequireAuth } from './components/AuthProvider.jsx'
 import CartProvider from './components/customer/CartProvider.jsx'
 import NotificationsProvider from './components/NotificationsProvider.jsx'
+import ThemeSync from './components/ThemeSync.jsx'
 import VendorLayout from './components/vendor/VendorLayout.jsx'
 import Cart from './pages/Cart.jsx'
 import CategoryDishes from './pages/CategoryDishes.jsx'
 import Checkout from './pages/Checkout.jsx'
+import Favorites from './pages/Favorites.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
 import FoodDetails from './pages/FoodDetails.jsx'
 import GetStarted from './pages/GetStarted.jsx'
@@ -19,6 +21,7 @@ import Search from './pages/Search.jsx'
 import SignUp from './pages/SignUp.jsx'
 import StallDetails from './pages/StallDetails.jsx'
 import StallList from './pages/StallList.jsx'
+import ThemeSettings from './pages/ThemeSettings.jsx'
 import VerifyEmail from './pages/VerifyEmail.jsx'
 import StallProfilePage from './pages/vendor/StallProfile.jsx'
 import StallSetupPage from './pages/vendor/StallSetup.jsx'
@@ -32,13 +35,19 @@ import Menu from './pages/vendor/Menu.jsx'
 import Orders from './pages/vendor/Orders.jsx'
 import Overview from './pages/vendor/Overview.jsx'
 import VendorNotifications from './pages/vendor/VendorNotifications.jsx'
+import VendorTheme from './pages/vendor/VendorTheme.jsx'
 import StallCustomization from './pages/vendor/StallCustomization.jsx'
+import AllergenProvider from './components/customer/AllergenProvider.jsx'
+import CustomerProfile from './pages/CustomerProfile.jsx'
+
 
 export default function App() {
   return (
     <AuthProvider>
+      <AllergenProvider>
       <CartProvider>
         <BrowserRouter>
+          <ThemeSync />
           <NotificationsProvider>
             <Routes>
               <Route path="/" element={<GuestOnly><GetStarted /></GuestOnly>} />
@@ -49,12 +58,15 @@ export default function App() {
               {/* Not GuestOnly: verifying the reset code signs the user in mid-flow. */}
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/home" element={<RequireAuth><Home /></RequireAuth>} />
+              <Route path="/profile" element={<RequireAuth><CustomerProfile /></RequireAuth>} />
               <Route path="/stalls" element={<RequireAuth><StallList /></RequireAuth>} />
               <Route path="/cart" element={<RequireAuth><Cart /></RequireAuth>} />
               <Route path="/checkout/:stallId" element={<RequireAuth><Checkout /></RequireAuth>} />
               <Route path="/orders" element={<RequireAuth><MyOrders /></RequireAuth>} />
+              <Route path="/favorites" element={<RequireAuth><Favorites /></RequireAuth>} />
               <Route path="/notifications" element={<RequireAuth><Notifications /></RequireAuth>} />
               <Route path="/orders/:orderId" element={<RequireAuth><OrderTracking /></RequireAuth>} />
+              <Route path="/theme" element={<RequireAuth><ThemeSettings /></RequireAuth>} />
               <Route path="/search" element={<RequireAuth><Search /></RequireAuth>} />
               <Route path="/category/:categoryId" element={<RequireAuth><CategoryDishes /></RequireAuth>} />
               <Route path="/stall/:id" element={<RequireAuth><StallDetails /></RequireAuth>} />
@@ -77,6 +89,7 @@ export default function App() {
                 <Route path="analytics" element={<Analytics />} />
                 <Route path="orders" element={<Orders />} />
                 <Route path="notifications" element={<VendorNotifications />} />
+                <Route path="theme" element={<VendorTheme />} />
                 <Route path="customers" element={<ComingSoon title="Customers" />} />
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />
@@ -84,6 +97,7 @@ export default function App() {
           </NotificationsProvider>
         </BrowserRouter>
       </CartProvider>
+      </AllergenProvider>
     </AuthProvider>
   )
 }

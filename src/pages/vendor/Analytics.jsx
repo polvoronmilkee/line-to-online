@@ -39,7 +39,7 @@ export default function Analytics() {
       <VendorPage title="Analytics">
         <p className="rounded-2xl border-[1.5px] border-dashed border-neutral-300 p-10 text-center text-sm text-neutral-500">
           Add items to your menu to see insights here.{' '}
-          <Link to="/vendor/menu/new" className="font-semibold text-lto-orange underline">
+          <Link to="/vendor/menu/new" className="font-semibold text-lto-primary-ink underline">
             Add an item
           </Link>
         </p>
@@ -77,7 +77,7 @@ export default function Analytics() {
                 const status = stockStatus(item)
                 return (
                   <li key={item.id}>
-                    <Link to={`/vendor/menu/${item.id}`} className="flex items-center gap-3 rounded-xl p-1 hover:bg-lto-peach">
+                    <Link to={`/vendor/menu/${item.id}`} className="flex items-center gap-3 rounded-xl p-1 hover:bg-lto-primary-soft">
                       <ItemThumb item={item} className="h-14 w-14" />
                       <span className="min-w-0">
                         <span className="block truncate font-bold text-lto-black">{item.name}</span>
@@ -96,8 +96,8 @@ export default function Analytics() {
           )}
         </Card>
 
-        <p className="flex items-center gap-3 rounded-2xl bg-white p-4 text-sm text-neutral-500 shadow-sm lg:col-span-3">
-          <ChartIcon className="h-6 w-6 shrink-0 text-lto-orange" />
+        <p className="flex items-center gap-3 rounded-2xl bg-lto-surface p-4 text-sm text-neutral-500 shadow-sm lg:col-span-3">
+          <ChartIcon className="h-6 w-6 shrink-0 text-lto-primary-ink" />
           Sales, wait times and best sellers will show here once customer orders are recorded.
         </p>
       </div>
@@ -107,7 +107,7 @@ export default function Analytics() {
 
 function Stat({ label, value }) {
   return (
-    <div className="rounded-2xl border-[1.5px] border-neutral-200 bg-white p-4 shadow-sm">
+    <div className="rounded-2xl border-[1.5px] border-neutral-200 bg-lto-surface p-4 shadow-sm">
       <span className="block text-xs font-semibold tracking-wide text-neutral-500 uppercase">{label}</span>
       <span className="mt-1 block text-2xl font-bold text-lto-black lg:text-3xl">{value}</span>
     </div>
@@ -115,7 +115,7 @@ function Stat({ label, value }) {
 }
 
 function Card({ className = '', children }) {
-  return <section className={`rounded-2xl border-[1.5px] border-neutral-400 bg-white p-4 shadow-sm sm:p-5 ${className}`}>{children}</section>
+  return <section className={`rounded-2xl border-[1.5px] border-neutral-400 bg-lto-surface p-4 shadow-sm sm:p-5 ${className}`}>{children}</section>
 }
 
 function CardTitle({ children }) {
@@ -144,11 +144,11 @@ function CategoryChart({ rows }) {
               className="relative h-5 rounded bg-neutral-100 focus:outline-none"
             >
               <span
-                className={`absolute inset-y-0 left-0 rounded ${hovered === null || hovered === row.name ? 'bg-lto-orange' : 'bg-lto-orange/40'}`}
+                className={`absolute inset-y-0 left-0 rounded ${hovered === null || hovered === row.name ? 'bg-lto-primary-line' : 'bg-lto-primary-line/40'}`}
                 style={{ width: `${(row.units / max) * 100}%` }}
               />
               {hovered === row.name && (
-                <span className="pointer-events-none absolute -top-8 left-0 z-10 rounded-lg bg-lto-black px-2 py-1 text-xs whitespace-nowrap text-white shadow">
+                <span className="pointer-events-none absolute -top-8 left-0 z-10 rounded-lg bg-lto-black px-2 py-1 text-xs whitespace-nowrap text-lto-cream shadow">
                   {row.items} {row.items === 1 ? 'item' : 'items'}
                 </span>
               )}

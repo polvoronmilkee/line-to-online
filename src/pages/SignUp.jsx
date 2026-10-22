@@ -117,23 +117,23 @@ export default function SignUp() {
               )}
             </span>
             <span
-              className="absolute right-0 bottom-0 flex h-5 w-5 items-center justify-center rounded-full bg-lto-black text-sm leading-none text-white"
+              className="absolute right-0 bottom-0 flex h-5 w-5 items-center justify-center rounded-full bg-black text-sm leading-none text-white"
               aria-hidden="true"
             >
               +
             </span>
           </span>
           <span>
-            <span className="block text-base font-bold text-lto-orange sm:text-lg">
+            <span className="block text-base font-bold text-lto-primary-ink sm:text-lg">
               {photoPreview ? 'Change profile photo' : 'Add a profile photo'}
             </span>
-            <span className="block text-xs text-lto-orange">*you can always change it later</span>
+            <span className="block text-xs text-lto-primary-ink">*you can always change it later</span>
           </span>
           <input type="file" accept="image/*" onChange={handlePhoto} className="sr-only" />
         </label>
         {cropper.element}
 
-        <p className="mt-6 mb-2 text-sm text-lto-orange">Information</p>
+        <p className="mt-6 mb-2 text-sm text-lto-primary-ink">Information</p>
         <div className="flex flex-col gap-3">
           <TextField
             name="fullName"
@@ -164,7 +164,7 @@ export default function SignUp() {
           />
         </div>
 
-        <p className="mt-6 mb-2 text-sm text-lto-orange">Set up your password</p>
+        <p className="mt-6 mb-2 text-sm text-lto-primary-ink">Set up your password</p>
         <TextField
           name="password"
           type="password"
@@ -188,7 +188,7 @@ export default function SignUp() {
         </Button>
       </form>
 
-      <p className="mt-auto pt-8 text-center text-xs text-lto-orange sm:text-sm lg:mt-8 lg:pt-0">
+      <p className="mt-auto pt-8 text-center text-xs text-lto-primary-ink sm:text-sm lg:mt-8 lg:pt-0">
         Already have an account?{' '}
         <Link to="/login" className="font-semibold text-lto-black hover:underline">
           Log in

@@ -27,7 +27,7 @@ export default function CropDialog({ job, onCancel, onDone }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 sm:items-center sm:p-4">
-      <div role="dialog" aria-modal="true" aria-label={preset.title} className="w-full max-w-lg overflow-hidden rounded-t-2xl bg-white sm:rounded-2xl">
+      <div role="dialog" aria-modal="true" aria-label={preset.title} className="w-full max-w-lg overflow-hidden rounded-t-2xl bg-lto-surface sm:rounded-2xl">
         <p className="px-5 pt-4 pb-3 text-lg font-bold text-lto-black">{preset.title}</p>
         <div className="relative h-72 bg-neutral-900 sm:h-96">
           <Cropper
@@ -53,7 +53,7 @@ export default function CropDialog({ job, onCancel, onDone }) {
               step={0.01}
               value={zoom}
               onChange={(event) => setZoom(Number(event.target.value))}
-              className="flex-1 accent-lto-orange"
+              className="flex-1 accent-lto-primary-ink"
             />
           </label>
           <p className="mt-1 text-xs text-neutral-500">Drag to move the photo. Pinch or use the slider to zoom.</p>
@@ -74,7 +74,7 @@ export default function CropDialog({ job, onCancel, onDone }) {
               type="button"
               onClick={handleDone}
               disabled={!area || status === 'working'}
-              className="flex-1 rounded-xl bg-lto-orange px-4 py-2.5 text-sm font-semibold text-white hover:brightness-95 disabled:opacity-60"
+              className="flex-1 rounded-xl bg-lto-primary px-4 py-2.5 text-sm font-semibold text-lto-on-primary hover:brightness-95 disabled:opacity-60"
             >
               {status === 'working' ? 'Cropping…' : 'Use Photo'}
             </button>

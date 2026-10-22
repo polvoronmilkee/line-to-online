@@ -2,12 +2,16 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import CustomerPage, { PageMessage, SectionTitle } from '../components/customer/CustomerPage.jsx'
 import FoodCard from '../components/customer/FoodCard.jsx'
+import { useFavoriteMenuItems } from '../hooks/useFavoriteMenuItems.js'
+import { useSession } from '../hooks/useSession.js'
 import { listCategories, listMenuByCategory } from '../services/customerService.js'
 
 // A category tapped on the home page: its dishes from every stall.
 export default function CategoryDishes() {
   const navigate = useNavigate()
   const { categoryId } = useParams()
+  const { user } = useSession()
+  const { favorites, toggleFavorite } = useFavoriteMenuItems(user.id)
   const [category, setCategory] = useState(null)
   const [items, setItems] = useState([])
   const [status, setStatus] = useState('loading')
@@ -53,6 +57,8 @@ export default function CategoryDishes() {
                 key={item.id}
                 item={item}
                 showStall
+                isFavorite={favorites.has(item.id)}
+                onToggleFavorite={(food) => toggleFavorite(food.id)}
                 onSelect={() => navigate(`/stall/${item.stallId}/food/${item.id}`)}
               />
             ))}

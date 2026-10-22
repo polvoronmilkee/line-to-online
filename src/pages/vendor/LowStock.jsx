@@ -37,7 +37,7 @@ export default function LowStock() {
           Urgent stock alert: {urgentCount} {urgentCount === 1 ? 'item' : 'items'} running low
         </p>
       ) : (
-        <p className="mt-5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-600 shadow-sm lg:mt-8 lg:inline-block">
+        <p className="mt-5 rounded-full bg-lto-surface px-5 py-2.5 text-sm font-semibold text-neutral-600 shadow-sm lg:mt-8 lg:inline-block">
           {menuItems.length === 0 ? 'No menu items yet.' : 'No items are running low.'}
         </p>
       )}
@@ -72,7 +72,7 @@ export default function LowStock() {
       <div className="mt-6 lg:mt-10 lg:flex lg:justify-end">
         <Link
           to="/vendor/inventory"
-          className="block rounded-2xl bg-lto-orange px-6 py-4 text-center font-bold tracking-wide text-white uppercase shadow-lg hover:brightness-95 lg:px-12"
+          className="block rounded-2xl bg-lto-primary px-6 py-4 text-center font-bold tracking-wide text-lto-on-primary uppercase shadow-lg hover:brightness-95 lg:px-12"
         >
           Manage Inventory
         </Link>

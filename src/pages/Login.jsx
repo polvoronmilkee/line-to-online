@@ -141,7 +141,7 @@ export default function Login() {
         {isVendor ? 'Continue as CPU Customer' : 'Continue as Vendor'}
       </Button>
 
-      <p className="mt-auto pt-10 text-center text-xs text-lto-orange sm:text-sm lg:mt-10 lg:pt-0">
+      <p className="mt-auto pt-10 text-center text-xs text-lto-primary-ink sm:text-sm lg:mt-10 lg:pt-0">
         New to Line to Online?{' '}
         <Link to="/signup" className="font-semibold text-lto-black hover:underline">
           Sign up

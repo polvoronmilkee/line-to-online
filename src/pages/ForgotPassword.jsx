@@ -135,7 +135,7 @@ export default function ForgotPassword() {
         </p>
       )}
       {notice && (
-        <p role="status" className="mt-4 text-sm text-lto-orange">
+        <p role="status" className="mt-4 text-sm text-lto-primary-ink">
           {notice}
         </p>
       )}
@@ -237,7 +237,7 @@ export default function ForgotPassword() {
           </Button>
         </form>
 
-        <p className="mt-auto pt-8 text-center text-xs text-lto-orange sm:text-sm lg:mt-8 lg:pt-0">
+        <p className="mt-auto pt-8 text-center text-xs text-lto-primary-ink sm:text-sm lg:mt-8 lg:pt-0">
           Didn&apos;t get the code?{' '}
           {cooldown > 0 ? (
             <span>Resend in {cooldown}s</span>
@@ -294,7 +294,7 @@ export default function ForgotPassword() {
         </Button>
       </form>
 
-      <p className="mt-auto pt-8 text-center text-xs text-lto-orange sm:text-sm lg:mt-8 lg:pt-0">
+      <p className="mt-auto pt-8 text-center text-xs text-lto-primary-ink sm:text-sm lg:mt-8 lg:pt-0">
         Remembered it?{' '}
         <Link to="/login" className="font-semibold text-lto-black hover:underline">
           Log in

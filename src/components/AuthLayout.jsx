@@ -8,8 +8,8 @@ export default function AuthLayout({ title, subtitle, children }) {
   const navigate = useNavigate()
 
   return (
-    <div className="min-h-dvh bg-lto-cream lg:grid lg:grid-cols-2">
-      <aside className="relative hidden overflow-hidden bg-lto-peach lg:flex lg:flex-col lg:items-center lg:justify-center">
+    <div data-palette="orange" className="min-h-dvh bg-lto-cream lg:grid lg:grid-cols-2">
+      <aside className="relative hidden overflow-hidden bg-lto-primary-soft lg:flex lg:flex-col lg:items-center lg:justify-center">
         <img
           src={bgDesktop}
           alt=""
@@ -17,12 +17,12 @@ export default function AuthLayout({ title, subtitle, children }) {
         />
         <div className="relative flex flex-col items-center text-center">
           <img src={logo} alt="" className="w-28 xl:w-32" />
-          <p className="mt-6 font-display text-6xl leading-[0.9] tracking-wider text-lto-orange xl:text-7xl">
+          <p className="mt-6 font-display text-6xl leading-[0.9] tracking-wider text-lto-primary-ink xl:text-7xl">
             Line to
             <br />
             Online
           </p>
-          <p className="mt-3 text-sm tracking-[0.2em] text-lto-orange">Cafeteria ordering system</p>
+          <p className="mt-3 text-sm tracking-[0.2em] text-lto-primary-ink">Cafeteria ordering system</p>
         </div>
       </aside>
 
@@ -32,7 +32,7 @@ export default function AuthLayout({ title, subtitle, children }) {
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-lto-orange hover:bg-lto-peach"
+            className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-lto-primary-ink hover:bg-lto-primary-soft"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 5l-7 7 7 7" />
@@ -40,8 +40,8 @@ export default function AuthLayout({ title, subtitle, children }) {
           </button>
 
           <header className="mt-8 lg:mt-6">
-            <h1 className="text-4xl leading-[0.95] text-lto-orange sm:text-5xl">{title}</h1>
-            <p className="mt-1 text-xs text-lto-orange sm:text-sm">{subtitle}</p>
+            <h1 className="text-4xl leading-[0.95] text-lto-primary-ink sm:text-5xl">{title}</h1>
+            <p className="mt-1 text-xs text-lto-primary-ink sm:text-sm">{subtitle}</p>
           </header>
 
           <div className="mt-8 flex flex-1 flex-col">{children}</div>

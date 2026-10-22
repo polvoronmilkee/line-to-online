@@ -24,13 +24,13 @@ export default function NotificationList() {
             type="button"
             onClick={async () => setAlerts(await askForDeviceAlerts())}
             disabled={alerts === 'denied'}
-            className="font-semibold text-lto-orange underline underline-offset-4 disabled:text-neutral-400 disabled:no-underline"
+            className="font-semibold text-lto-primary-ink underline underline-offset-4 disabled:text-neutral-400 disabled:no-underline"
           >
             {alerts === 'denied' ? 'Alerts are blocked in your browser settings' : 'Turn on alerts'}
           </button>
         )}
         {unread > 0 && (
-          <button type="button" onClick={markAllRead} className="ml-auto font-semibold text-lto-navy underline underline-offset-4">
+          <button type="button" onClick={markAllRead} className="ml-auto font-semibold text-lto-ink underline underline-offset-4">
             Mark all as read
           </button>
         )}
@@ -40,7 +40,7 @@ export default function NotificationList() {
       {status === 'error' && (
         <p className="py-10 text-center text-neutral-600">
           We couldn’t load your notifications.{' '}
-          <button type="button" onClick={reload} className="font-semibold text-lto-orange underline">
+          <button type="button" onClick={reload} className="font-semibold text-lto-primary-ink underline">
             Try again
           </button>
         </p>
@@ -51,12 +51,12 @@ export default function NotificationList() {
 
       {groups.map((group) => (
         <section key={group.label} className="mt-8">
-          <h2 className="font-sans text-2xl font-semibold tracking-normal text-lto-orange/45">{group.label}</h2>
+          <h2 className="font-sans text-2xl font-semibold tracking-normal text-lto-primary-ink/45">{group.label}</h2>
           <ul className="mt-3 space-y-5">
             {group.items.map((n) => (
               <li key={n.id}>
                 <button type="button" onClick={() => open(n)} className="flex w-full gap-4 text-left">
-                  <span className={`mt-3 h-2.5 w-2.5 shrink-0 rounded-full ${n.isRead ? 'bg-lto-black' : 'bg-lto-orange'}`} aria-hidden="true" />
+                  <span className={`mt-3 h-2.5 w-2.5 shrink-0 rounded-full ${n.isRead ? 'bg-lto-black' : 'bg-lto-primary-ink'}`} aria-hidden="true" />
                   <span className="min-w-0">
                     <span className={`block text-xl leading-snug text-lto-black ${n.isRead ? '' : 'font-semibold'}`}>
                       {n.title}

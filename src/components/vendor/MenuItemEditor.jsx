@@ -9,7 +9,7 @@ import { useVendor } from '../../hooks/useVendor.js'
 const MAX_DESCRIPTION = 250
 
 const inputClasses =
-  'w-full rounded-xl border-[1.5px] border-lto-orange/60 bg-lto-peach px-4 py-2.5 text-lto-black focus:border-lto-orange focus:ring-2 focus:ring-lto-orange/20 focus:outline-none'
+  'w-full rounded-xl border-[1.5px] border-lto-primary-line/60 bg-lto-primary-soft px-4 py-2.5 text-lto-black focus:border-lto-primary-line focus:ring-2 focus:ring-lto-primary-line/20 focus:outline-none'
 
 const blankItem = (categories) => ({
   name: '',
@@ -102,12 +102,12 @@ export default function MenuItemEditor({ item }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
-      <Link to="/vendor/menu" className="mb-3 flex items-center gap-1 text-sm font-semibold text-lto-orange lg:hidden">
+    <form onSubmit={handleSubmit} className="rounded-2xl bg-lto-surface p-4 shadow-sm sm:p-6">
+      <Link to="/vendor/menu" className="mb-3 flex items-center gap-1 text-sm font-semibold text-lto-primary-ink lg:hidden">
         <ChevronIcon direction="left" className="h-4 w-4" />
         Back to menu
       </Link>
-      <p className="-mx-4 -mt-1 mb-4 bg-lto-black px-4 py-2 text-sm font-bold tracking-wide text-white uppercase sm:-mx-6 sm:px-6">
+      <p className="-mx-4 -mt-1 mb-4 bg-lto-black px-4 py-2 text-sm font-bold tracking-wide text-lto-cream uppercase sm:-mx-6 sm:px-6">
         {isNew ? 'New Item' : 'Edit Item'}
       </p>
       <h2 className="font-sans text-2xl font-bold tracking-normal text-lto-black sm:text-3xl">
@@ -132,7 +132,7 @@ export default function MenuItemEditor({ item }) {
                 aria-describedby={`${id}-count`}
                 value={draft.description}
                 onChange={set('description')}
-                className={`${inputClasses} resize-y border-neutral-400 bg-white text-sm`}
+                className={`${inputClasses} resize-y border-neutral-400 bg-lto-surface text-sm`}
               />
               <CharacterCount id={`${id}-count`} length={draft.description.length} max={MAX_DESCRIPTION} />
             </>
@@ -164,7 +164,7 @@ export default function MenuItemEditor({ item }) {
                   required
                   value={draft.price}
                   onChange={set('price')}
-                  className={`${inputClasses} border-neutral-300 bg-white pl-8`}
+                  className={`${inputClasses} border-neutral-300 bg-lto-surface pl-8`}
                 />
               </div>
             )}
@@ -193,7 +193,7 @@ export default function MenuItemEditor({ item }) {
               role="switch"
               checked={draft.isAvailable}
               onChange={(event) => setDraft((current) => ({ ...current, isAvailable: event.target.checked }))}
-              className="h-6 w-6 accent-lto-orange"
+              className="h-6 w-6 accent-lto-primary-ink"
             />
           </label>
 
@@ -201,7 +201,7 @@ export default function MenuItemEditor({ item }) {
             <p className="mb-1.5 text-lg font-bold text-neutral-600">Item Image</p>
             <div className="flex items-center gap-3">
               <ItemThumb item={{ imageUrl: photo?.url ?? draft.imageUrl }} className="h-20 w-20" />
-              <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-[1.5px] border-neutral-300 bg-neutral-100 text-center text-xs text-neutral-500 hover:border-lto-orange hover:text-lto-orange">
+              <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-[1.5px] border-neutral-300 bg-neutral-100 text-center text-xs text-neutral-500 hover:border-lto-primary-line hover:text-lto-primary-ink">
                 <UploadIcon className="h-5 w-5" />
                 {draft.imageUrl || photo ? 'Change Image' : 'Add Image'}
                 <input type="file" accept="image/*" onChange={pickImage} className="sr-only" />
@@ -213,12 +213,12 @@ export default function MenuItemEditor({ item }) {
         {!isNew && (
           <Link
             to={`/vendor/menu/${item.id}/details`}
-            className="flex items-center justify-between rounded-xl border-[1.5px] border-neutral-200 px-4 py-3 text-sm font-semibold text-lto-black hover:border-lto-orange"
+            className="flex items-center justify-between rounded-xl border-[1.5px] border-neutral-200 px-4 py-3 text-sm font-semibold text-lto-black hover:border-lto-primary-line"
           >
             Ingredients &amp; allergens
             <span className="flex items-center gap-2 text-xs font-normal text-neutral-500">
               {item.allergenFree ? 'Allergen-free' : `${item.allergenIds.length} allergens`}
-              <ChevronIcon className="h-4 w-4 text-lto-orange" />
+              <ChevronIcon className="h-4 w-4 text-lto-primary-ink" />
             </span>
           </Link>
         )}
@@ -241,7 +241,7 @@ export default function MenuItemEditor({ item }) {
         <button
           type="submit"
           disabled={busy !== null}
-          className="flex-[1.5] rounded-xl bg-lto-orange px-4 py-3 text-lg font-bold text-white shadow-sm hover:brightness-95 disabled:opacity-60"
+          className="flex-[1.5] rounded-xl bg-lto-primary px-4 py-3 text-lg font-bold text-lto-on-primary shadow-sm hover:brightness-95 disabled:opacity-60"
         >
           {busy === 'saving' ? 'Saving…' : isNew ? 'Add Item' : 'Save Changes'}
         </button>
@@ -278,9 +278,9 @@ function Field({ label, hint, children }) {
   )
 }
 
-// "120/250" under a text box. Turns orange near the limit and red at or past it.
+// "120/250" under a text box. Uses the theme accent near the limit and red at or past it.
 function CharacterCount({ id, length, max }) {
-  const color = length >= max ? 'font-semibold text-lto-red-warning' : length >= max * 0.9 ? 'text-lto-orange' : 'text-neutral-500'
+  const color = length >= max ? 'font-semibold text-lto-red-warning' : length >= max * 0.9 ? 'text-lto-primary-ink' : 'text-neutral-500'
   return (
     <p id={id} aria-live="polite" className="mt-1 flex justify-between gap-2 text-xs">
       <span className="text-lto-red-warning">{length > max && `${length - max} over the limit`}</span>
@@ -305,14 +305,14 @@ function Hint({ text }) {
         onClick={() => setOpen((current) => !current)}
         onBlur={() => setOpen(false)}
         onKeyDown={(event) => event.key === 'Escape' && setOpen(false)}
-        className="ml-1 inline-flex align-middle text-neutral-400 hover:text-lto-orange focus-visible:text-lto-orange"
+        className="ml-1 inline-flex align-middle text-neutral-400 hover:text-lto-primary-ink focus-visible:text-lto-primary-ink"
       >
         <InfoIcon className="h-4 w-4" />
       </button>
       <span
         id={id}
         role="tooltip"
-        className={`absolute top-full right-0 z-10 mt-1 w-56 rounded-lg bg-lto-black px-3 py-2 text-xs text-white shadow-lg sm:right-auto sm:left-0 ${open ? 'block' : 'hidden group-hover:block'}`}
+        className={`absolute top-full right-0 z-10 mt-1 w-56 rounded-lg bg-lto-black px-3 py-2 text-xs text-lto-cream shadow-lg sm:right-auto sm:left-0 ${open ? 'block' : 'hidden group-hover:block'}`}
       >
         {text}
       </span>
@@ -333,7 +333,7 @@ function NumberField({ label, hint, value, onChange }) {
           required
           value={value}
           onChange={onChange}
-          className={`${inputClasses} border-neutral-300 bg-white`}
+          className={`${inputClasses} border-neutral-300 bg-lto-surface`}
         />
       )}
     </Field>

@@ -61,7 +61,7 @@ export default function Orders() {
       {status === 'error' && (
         <div className="py-10 text-center">
           <p className="text-neutral-700">We couldn’t load your orders.</p>
-          <button type="button" onClick={load} className="mt-3 rounded-xl bg-lto-orange px-5 py-2.5 text-sm font-bold text-white">
+          <button type="button" onClick={load} className="mt-3 rounded-xl bg-lto-primary px-5 py-2.5 text-sm font-bold text-lto-on-primary">
             Try again
           </button>
         </div>
@@ -76,7 +76,7 @@ export default function Orders() {
                 <section key={section.status}>
                   <h2 className="mb-3 flex items-center gap-2 font-sans text-lg font-bold tracking-normal text-lto-black">
                     {section.title}
-                    <span className="rounded-full bg-lto-orange px-2 py-0.5 text-xs text-white">{list.length}</span>
+                    <span className="rounded-full bg-lto-primary px-2 py-0.5 text-xs text-lto-on-primary">{list.length}</span>
                   </h2>
                   {list.length === 0 ? (
                     <p className="rounded-2xl border-[1.5px] border-dashed border-neutral-300 p-6 text-center text-sm text-neutral-500">
@@ -99,7 +99,7 @@ export default function Orders() {
               <h2 className="mb-3 font-sans text-lg font-bold tracking-normal text-lto-black">Finished in the last day</h2>
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {finished.map((order) => (
-                  <li key={order.id} className="flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm shadow-sm">
+                  <li key={order.id} className="flex items-center justify-between rounded-xl bg-lto-surface px-4 py-3 text-sm shadow-sm">
                     <span>
                       <span className="font-bold">{formatOrderNo(order.orderNo)}</span> {order.customerName}
                     </span>
@@ -147,10 +147,10 @@ function OrderCard({ order, onChange }) {
   const { payment } = order
 
   return (
-    <li className="rounded-2xl border-[1.5px] border-lto-orange/40 bg-white p-4 shadow-sm">
+    <li className="rounded-2xl border-[1.5px] border-lto-primary-line/40 bg-lto-surface p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-display text-3xl leading-none tracking-wider text-lto-orange">{formatOrderNo(order.orderNo)}</p>
+          <p className="font-display text-3xl leading-none tracking-wider text-lto-primary-ink">{formatOrderNo(order.orderNo)}</p>
           <p className="mt-1 font-semibold text-lto-black">{order.customerName}</p>
         </div>
         <div className="text-right text-xs text-neutral-600">
@@ -173,7 +173,7 @@ function OrderCard({ order, onChange }) {
       </ul>
 
       {payment && (
-        <div className="mt-3 rounded-xl bg-lto-peach/60 p-3 text-sm">
+        <div className="mt-3 rounded-xl bg-lto-primary-soft/60 p-3 text-sm">
           <div className="flex justify-between gap-2">
             <span className="font-semibold">{payment.method === 'qr' ? 'QR payment' : 'Cash on pickup'}</span>
             <span className="font-bold">{peso(payment.amount)}</span>
@@ -197,7 +197,7 @@ function OrderCard({ order, onChange }) {
                   <img src={proofUrl} alt="Payment screenshot" className="max-h-64 rounded-lg border border-neutral-200" />
                 </a>
               ) : (
-                <button type="button" onClick={showProof} className="text-xs font-semibold text-lto-orange underline">
+                <button type="button" onClick={showProof} className="text-xs font-semibold text-lto-primary-ink underline">
                   View screenshot
                 </button>
               )}
@@ -210,7 +210,7 @@ function OrderCard({ order, onChange }) {
                 type="button"
                 disabled={busy}
                 onClick={() => run(() => reviewPayment(order.id, true))}
-                className="flex-1 rounded-lg bg-green-700 py-2 text-xs font-semibold text-white disabled:opacity-60"
+                className="flex-1 rounded-lg bg-[#15803d] py-2 text-xs font-semibold text-white disabled:opacity-60"
               >
                 {payment.method === 'cash' ? 'Mark paid' : 'Confirm payment'}
               </button>
@@ -219,7 +219,7 @@ function OrderCard({ order, onChange }) {
                   type="button"
                   disabled={busy}
                   onClick={() => run(() => reviewPayment(order.id, false))}
-                  className="flex-1 rounded-lg border border-red-300 bg-white py-2 text-xs font-semibold text-red-700 disabled:opacity-60"
+                  className="flex-1 rounded-lg border border-red-300 bg-lto-surface py-2 text-xs font-semibold text-red-700 disabled:opacity-60"
                 >
                   Not received
                 </button>
@@ -243,7 +243,7 @@ function OrderCard({ order, onChange }) {
             disabled={busy}
             onClick={() => run(() => setOrderStatus(order.id, next))}
             className={`flex-1 rounded-xl py-2.5 text-sm font-bold disabled:opacity-60 ${
-              style === 'danger' ? 'border-[1.5px] border-red-300 text-red-700' : 'bg-lto-orange text-white'
+              style === 'danger' ? 'border-[1.5px] border-red-300 text-red-700' : 'bg-lto-primary text-lto-on-primary'
             }`}
           >
             {label}
