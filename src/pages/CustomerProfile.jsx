@@ -13,7 +13,7 @@ import { listAllergens } from '../services/customerService.js'
 // `to` is left out for sections that don't have a page yet.
 const MENU = [
   { label: 'Order History', to: '/orders' },
-  { label: 'Theme Customization' },
+  { label: 'Theme Customization', to: '/theme' },
   { label: 'Notifications', to: '/notifications' },
   { label: 'Loyalty Rewards' },
   { label: 'Help & Support' },
