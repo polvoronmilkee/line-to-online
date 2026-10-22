@@ -22,6 +22,26 @@
   --color-lto-green-open: #008e42;
 }
 
+/* Logo theme palettes (user-selectable). "static" keeps every variable in the
+   built CSS even before a theme is wired up, so they can be applied at runtime. */
+@theme static {
+  /* lto-logo-avocado */
+  --color-lto-avocado-primary: #CBE9B2;   /* Primary action color (buttons, highlights) */
+  --color-lto-avocado-secondary: #859F78; /* Secondary background / accents */
+
+  /* lto-logo-strawberry */
+  --color-lto-strawberry-primary: #FF8484;   /* Primary action color (buttons, highlights) */
+  --color-lto-strawberry-secondary: #B16363; /* Secondary background / accents */
+
+  /* lto-logo-blueberry */
+  --color-lto-blueberry-primary: #AACBF1;   /* Primary action color (buttons, highlights) */
+  --color-lto-blueberry-secondary: #80A7DC; /* Secondary background / accents */
+
+  /* lto-logo-mango */
+  --color-lto-mango-primary: #FFFAAE;   /* Primary action color (buttons, highlights) */
+  --color-lto-mango-secondary: #FFF332; /* Secondary background / accents; use lto-ink for text on it */
+}
+
 /* Dark mode, as in the client's dark screens. Turned on by the "dark" class on
    <html> (see ThemeSync). The app's colors and the gray scale are swapped for
    dark ones, so pages don't need separate dark styles. Solid green/red
@@ -36,6 +56,12 @@
   --color-lto-peach: #3A2B21;
   --color-lto-black: #F4F4F5;
   --color-lto-ink: #F4F4F5;
+
+  /* Logo theme palettes — dark secondary backgrounds (primaries stay the same) */
+  --color-lto-avocado-secondary: #23301F;    /* lto-logo-avocado */
+  --color-lto-strawberry-secondary: #34201F; /* lto-logo-strawberry */
+  --color-lto-blueberry-secondary: #1E2A3A;  /* lto-logo-blueberry */
+  --color-lto-mango-secondary: #3A3614;      /* lto-logo-mango */
 
   --color-neutral-50: #1B1B1E;
   --color-neutral-100: #26262A;
