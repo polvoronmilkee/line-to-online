@@ -16,7 +16,7 @@ const textOn = (hex) => {
 };
 
 const tileCls =
-  "flex min-h-[104px] flex-col items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white p-3 text-sm text-neutral-700 focus-within:ring-2 focus-within:ring-[#C2571A]";
+  "flex min-h-[104px] flex-col items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-lto-surface p-3 text-sm text-neutral-700 focus-within:ring-2 focus-within:ring-[#C2571A]";
 
 export default function StallSetupPage() {
   const navigate = useNavigate();
@@ -171,7 +171,7 @@ export default function StallSetupPage() {
           </div>
 
           {themesOpen && (
-            <div role="group" aria-label="Theme colors" className="grid grid-cols-3 gap-3 rounded-2xl border border-neutral-300 bg-white p-4 sm:grid-cols-6 md:grid-cols-3 lg:grid-cols-6">
+            <div role="group" aria-label="Theme colors" className="grid grid-cols-3 gap-3 rounded-2xl border border-neutral-300 bg-lto-surface p-4 sm:grid-cols-6 md:grid-cols-3 lg:grid-cols-6">
               {THEMES.map((t) => (
                 <button key={t.color} type="button" aria-pressed={color === t.color} onClick={() => setColor(t.color)} className="flex flex-col items-center gap-1 text-xs">
                   <span className={`h-11 w-11 rounded-full ${color === t.color ? "ring-2 ring-[#C2571A] ring-offset-2" : "border border-neutral-300"}`} style={{ backgroundColor: t.color }} />
@@ -184,11 +184,11 @@ export default function StallSetupPage() {
           {/* Details */}
           <label className="block text-sm font-medium">
             Stall name
-            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} required className="mt-1 h-12 w-full rounded-xl border border-neutral-300 bg-white px-3 text-base font-normal" />
+            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} required className="mt-1 h-12 w-full rounded-xl border border-neutral-300 bg-lto-surface px-3 text-base font-normal" />
           </label>
           <label className="block text-sm font-medium">
             Short description <span className="font-normal text-neutral-500">(optional)</span>
-            <input value={description} onChange={(e) => setDescription(e.target.value)} maxLength={60} placeholder="Burgers and grill" className="mt-1 h-12 w-full rounded-xl border border-neutral-300 bg-white px-3 text-base font-normal" />
+            <input value={description} onChange={(e) => setDescription(e.target.value)} maxLength={60} placeholder="Burgers and grill" className="mt-1 h-12 w-full rounded-xl border border-neutral-300 bg-lto-surface px-3 text-base font-normal" />
           </label>
 
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}

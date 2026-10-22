@@ -39,7 +39,7 @@ function AppBar() {
   return (
     <div className="flex items-center justify-between gap-3">
       <Link to="/vendor" className="flex min-w-0 items-center gap-3 rounded-xl text-white">
-        <img src={logo} alt="" className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-1 lg:h-11 lg:w-11" />
+        <img src={logo} alt="" className="h-10 w-10 shrink-0 rounded-xl bg-lto-surface object-contain p-1 lg:h-11 lg:w-11" />
         <span className="min-w-0">
           <span className="block truncate text-lg leading-tight font-bold tracking-wide lg:text-xl">Line To Online</span>
           <span className="block truncate text-xs leading-tight text-white/90 lg:text-sm">{stall.name}</span>
@@ -92,7 +92,7 @@ function AppBar() {
               onClick={() => setMenuOpen(false)}
               className="fixed inset-0 z-20 cursor-default"
             />
-            <div className="absolute top-12 right-0 z-30 w-52 overflow-hidden rounded-xl bg-white py-1 text-sm text-lto-black shadow-lg">
+            <div className="absolute top-12 right-0 z-30 w-52 overflow-hidden rounded-xl bg-lto-surface py-1 text-sm text-lto-black shadow-lg">
               {[
                 ['/vendor/stall', 'Stall Customization'],
                 ['/vendor/hours', 'Business Hours'],

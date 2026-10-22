@@ -27,7 +27,7 @@ export default function CropDialog({ job, onCancel, onDone }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 sm:items-center sm:p-4">
-      <div role="dialog" aria-modal="true" aria-label={preset.title} className="w-full max-w-lg overflow-hidden rounded-t-2xl bg-white sm:rounded-2xl">
+      <div role="dialog" aria-modal="true" aria-label={preset.title} className="w-full max-w-lg overflow-hidden rounded-t-2xl bg-lto-surface sm:rounded-2xl">
         <p className="px-5 pt-4 pb-3 text-lg font-bold text-lto-black">{preset.title}</p>
         <div className="relative h-72 bg-neutral-900 sm:h-96">
           <Cropper

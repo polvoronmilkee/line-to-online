@@ -136,7 +136,7 @@ function CategoryChip({ selected, onClick, children }) {
       onClick={onClick}
       aria-pressed={selected}
       className={`h-9 shrink-0 rounded-full border-[1.5px] px-4 text-sm font-medium transition ${
-        selected ? 'border-lto-orange bg-lto-orange text-white' : 'border-lto-orange/50 bg-white text-lto-orange'
+        selected ? 'border-lto-orange bg-lto-orange text-white' : 'border-lto-orange/50 bg-lto-surface text-lto-orange'
       }`}
     >
       {children}
@@ -150,7 +150,7 @@ function ShopInfo({ shop, isFavorite, onToggleFavorite }) {
     <section className="mt-3 lg:mt-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h1 className="text-3xl leading-tight text-lto-black sm:text-4xl lg:text-5xl">{shop.name}</h1>
-        {/* <span className="flex items-center gap-1 text-sm font-semibold text-lto-navy lg:text-base">
+        {/* <span className="flex items-center gap-1 text-sm font-semibold text-lto-ink lg:text-base">
           <StarIcon filled className="h-5 w-5" />
           {shop.rating === null ? 'New' : shop.rating.toFixed(1)}
         </span> */}

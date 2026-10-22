@@ -4,7 +4,7 @@ import { useVendor } from '../../hooks/useVendor.js'
 import VendorPage from '../../components/vendor/VendorPage.jsx'
 
 const inputClasses =
-  'rounded-lg border-[1.5px] border-neutral-300 bg-white px-3 py-2 text-sm text-lto-black focus:border-lto-orange focus:outline-none'
+  'rounded-lg border-[1.5px] border-neutral-300 bg-lto-surface px-3 py-2 text-sm text-lto-black focus:border-lto-orange focus:outline-none'
 
 // "17:00" -> "5 PM", "08:30" -> "8:30 AM"
 function formatTime(value) {
@@ -93,7 +93,7 @@ export default function BusinessHours() {
       <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-10">
         <section>
           <SectionTitle>Weekly Business Hours</SectionTitle>
-          <ul className="divide-y divide-neutral-100 rounded-2xl border-[1.5px] border-neutral-400 bg-white px-4 py-2 sm:px-6">
+          <ul className="divide-y divide-neutral-100 rounded-2xl border-[1.5px] border-neutral-400 bg-lto-surface px-4 py-2 sm:px-6">
             {hours.map((entry) => (
               <li key={entry.day} className="py-2.5">
                 <div className="flex items-center justify-between gap-3">
@@ -154,7 +154,7 @@ export default function BusinessHours() {
         <section className="mt-8 lg:mt-0">
           <SectionTitle>Schedule Temporary Closure</SectionTitle>
           {closureForm ? (
-            <form onSubmit={saveClosure} className="grid gap-3 rounded-2xl border-[1.5px] border-lto-orange bg-white p-4 sm:grid-cols-2">
+            <form onSubmit={saveClosure} className="grid gap-3 rounded-2xl border-[1.5px] border-lto-orange bg-lto-surface p-4 sm:grid-cols-2">
               <label className="sm:col-span-2">
                 <span className="mb-1 block text-sm font-semibold text-neutral-600">Reason</span>
                 <input
@@ -286,7 +286,7 @@ const statusStyles = {
 function ClosureCard({ closure, onEdit, onDelete }) {
   const status = closureStatus(closure)
   return (
-    <li className="rounded-2xl border-[1.5px] border-neutral-400 bg-white p-4 shadow-sm">
+    <li className="rounded-2xl border-[1.5px] border-neutral-400 bg-lto-surface p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-sans text-xl font-bold tracking-normal text-neutral-600">{closure.name}</h3>
         <span className={`shrink-0 rounded-full px-3 py-0.5 text-xs font-bold capitalize ${statusStyles[status]}`}>{status}</span>

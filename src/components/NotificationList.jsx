@@ -30,7 +30,7 @@ export default function NotificationList() {
           </button>
         )}
         {unread > 0 && (
-          <button type="button" onClick={markAllRead} className="ml-auto font-semibold text-lto-navy underline underline-offset-4">
+          <button type="button" onClick={markAllRead} className="ml-auto font-semibold text-lto-ink underline underline-offset-4">
             Mark all as read
           </button>
         )}

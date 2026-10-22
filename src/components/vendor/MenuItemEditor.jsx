@@ -102,7 +102,7 @@ export default function MenuItemEditor({ item }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
+    <form onSubmit={handleSubmit} className="rounded-2xl bg-lto-surface p-4 shadow-sm sm:p-6">
       <Link to="/vendor/menu" className="mb-3 flex items-center gap-1 text-sm font-semibold text-lto-orange lg:hidden">
         <ChevronIcon direction="left" className="h-4 w-4" />
         Back to menu
@@ -132,7 +132,7 @@ export default function MenuItemEditor({ item }) {
                 aria-describedby={`${id}-count`}
                 value={draft.description}
                 onChange={set('description')}
-                className={`${inputClasses} resize-y border-neutral-400 bg-white text-sm`}
+                className={`${inputClasses} resize-y border-neutral-400 bg-lto-surface text-sm`}
               />
               <CharacterCount id={`${id}-count`} length={draft.description.length} max={MAX_DESCRIPTION} />
             </>
@@ -164,7 +164,7 @@ export default function MenuItemEditor({ item }) {
                   required
                   value={draft.price}
                   onChange={set('price')}
-                  className={`${inputClasses} border-neutral-300 bg-white pl-8`}
+                  className={`${inputClasses} border-neutral-300 bg-lto-surface pl-8`}
                 />
               </div>
             )}
@@ -333,7 +333,7 @@ function NumberField({ label, hint, value, onChange }) {
           required
           value={value}
           onChange={onChange}
-          className={`${inputClasses} border-neutral-300 bg-white`}
+          className={`${inputClasses} border-neutral-300 bg-lto-surface`}
         />
       )}
     </Field>

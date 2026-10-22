@@ -71,7 +71,7 @@ function Closure({ closure }) {
 
 function StatusCard({ isOpen, onToggle }) {
   return (
-    <section className="flex items-center justify-between rounded-2xl border border-neutral-300 bg-white p-4 md:px-5">
+    <section className="flex items-center justify-between rounded-2xl border border-neutral-300 bg-lto-surface p-4 md:px-5">
       <div>
         <p className="text-xs text-neutral-500">Stall status</p>
         <p className={`text-lg font-semibold ${isOpen ? "text-green-700" : "text-neutral-500"}`}>
@@ -89,7 +89,7 @@ function StatusCard({ isOpen, onToggle }) {
           isOpen ? "justify-end bg-green-700" : "justify-start bg-neutral-400"
         }`}
       >
-        <span className="h-6.5 w-6.5 rounded-full bg-white" />
+        <span className="h-6.5 w-6.5 rounded-full bg-lto-surface" />
       </button>
     </section>
   );
@@ -97,7 +97,7 @@ function StatusCard({ isOpen, onToggle }) {
 
 // function ThemeCard({ color, onChange }) {
 //   return (
-//     <section className="flex items-center gap-3 rounded-2xl border border-neutral-300 bg-white p-4 md:px-5">
+//     <section className="flex items-center gap-3 rounded-2xl border border-neutral-300 bg-lto-surface p-4 md:px-5">
 //       <span className="h-9 w-9 rounded-full" style={{ backgroundColor: color || "#DE6E27" }} />
 //       <div className="flex-1">
 //         <p className="text-sm font-semibold">Theme color</p>
@@ -117,7 +117,7 @@ function StatusCard({ isOpen, onToggle }) {
 function HoursCard({ rows, closure, onOpen }) {
   const summary = summarize(rows);
   return (
-    <section className="rounded-2xl border border-neutral-300 bg-white md:row-span-2 md:row-start-1 md:col-start-2">
+    <section className="rounded-2xl border border-neutral-300 bg-lto-surface md:row-span-2 md:row-start-1 md:col-start-2">
       {/* Mobile: summary, whole card opens the hours modal */}
       <button
         type="button"
@@ -206,7 +206,7 @@ export default function StallProfile({
             type="button"
             onClick={onEditStall}
             aria-label="Edit stall details"
-            className="flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#C2571A] bg-white text-sm font-medium text-[#C2571A] md:w-auto md:px-5"
+            className="flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#C2571A] bg-lto-surface text-sm font-medium text-[#C2571A] md:w-auto md:px-5"
           >
             <PencilLine className="h-5 w-5" />
             <span className="hidden md:inline">Edit stall details</span>

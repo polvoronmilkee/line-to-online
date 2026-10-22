@@ -10,7 +10,7 @@ export default function ItemFilters({ query, onQueryChange, category, onCategory
 
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
-      <label className="flex items-center gap-3 rounded-2xl border-[1.5px] border-lto-black/70 bg-white px-4 py-3 focus-within:border-lto-orange lg:w-80">
+      <label className="flex items-center gap-3 rounded-2xl border-[1.5px] border-lto-black/70 bg-lto-surface px-4 py-3 focus-within:border-lto-orange lg:w-80">
         <SearchIcon className="h-5 w-5 shrink-0 text-lto-orange" />
         <span className="sr-only">Search items</span>
         <input
@@ -32,7 +32,7 @@ export default function ItemFilters({ query, onQueryChange, category, onCategory
               onClick={() => onCategoryChange(id)}
               aria-pressed={selected}
               className={`shrink-0 rounded-full border-[1.5px] border-lto-black/70 px-5 py-1.5 text-sm font-semibold transition ${
-                selected ? 'bg-neutral-500 text-white' : 'bg-white text-lto-black hover:bg-lto-peach'
+                selected ? 'bg-neutral-500 text-white' : 'bg-lto-surface text-lto-black hover:bg-lto-peach'
               }`}
             >
               {name}

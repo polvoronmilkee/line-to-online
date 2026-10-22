@@ -87,9 +87,12 @@ export default function HomeHeader({
               onClick={() => setMenuOpen(false)}
               className="fixed inset-0 z-20 cursor-default"
             />
-            <div className="absolute top-12 right-0 z-30 w-40 overflow-hidden rounded-xl bg-white py-1 text-sm text-lto-black shadow-lg">
+            <div className="absolute top-12 right-0 z-30 w-40 overflow-hidden rounded-xl bg-lto-surface py-1 text-sm text-lto-black shadow-lg">
               <Link to="/orders" className="block w-full px-4 py-2.5 text-left hover:bg-lto-peach">
                 My orders
+              </Link>
+              <Link to="/theme" className="block w-full px-4 py-2.5 text-left hover:bg-lto-peach">
+                Theme
               </Link>
               <button
                 type="button"

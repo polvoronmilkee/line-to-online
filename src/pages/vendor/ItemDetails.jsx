@@ -87,7 +87,7 @@ export default function ItemDetails() {
             <Link
               to={`/vendor/menu/${item.id}`}
               aria-label="Back"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-lto-cream/80 text-lto-orange hover:bg-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-lto-cream/80 text-lto-orange hover:bg-lto-surface"
             >
               <ChevronIcon direction="left" className="h-6 w-6" />
             </Link>
@@ -96,20 +96,20 @@ export default function ItemDetails() {
               onClick={() => setShowInfo((open) => !open)}
               aria-label="About allergens"
               aria-expanded={showInfo}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-lto-cream/80 text-lto-orange hover:bg-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-lto-cream/80 text-lto-orange hover:bg-lto-surface"
             >
               <InfoIcon className="h-7 w-7" />
             </button>
           </div>
           <ItemThumb item={item} className="aspect-[4/3] w-full rounded-3xl lg:aspect-square" />
           {showInfo && (
-            <p className="absolute top-14 right-2 z-10 max-w-64 rounded-xl bg-white p-3 text-xs text-neutral-600 shadow-lg">
+            <p className="absolute top-14 right-2 z-10 max-w-64 rounded-xl bg-lto-surface p-3 text-xs text-neutral-600 shadow-lg">
               Flag every allergen this dish contains. Customers see them when they order.
             </p>
           )}
         </div>
 
-        <div className="-mt-8 rounded-t-3xl bg-white px-5 pt-6 pb-6 shadow-sm lg:mt-0 lg:rounded-3xl lg:p-8">
+        <div className="-mt-8 rounded-t-3xl bg-lto-surface px-5 pt-6 pb-6 shadow-sm lg:mt-0 lg:rounded-3xl lg:p-8">
           <h1 className="font-sans text-3xl leading-tight font-bold tracking-normal text-lto-black sm:text-4xl">{item.name}</h1>
           <p className="mt-1 flex gap-6 text-sm text-neutral-500">
             <span>Stock: {item.stock}</span>
@@ -154,7 +154,7 @@ export default function ItemDetails() {
                     className={`rounded-lg border-[1.5px] px-4 py-1.5 text-sm font-semibold transition ${
                       isFlagged
                         ? 'border-lto-orange bg-lto-orange text-white'
-                        : 'border-neutral-300 bg-white text-neutral-500 hover:border-lto-orange'
+                        : 'border-neutral-300 bg-lto-surface text-neutral-500 hover:border-lto-orange'
                     }`}
                   >
                     {name}

@@ -31,7 +31,7 @@ const closureStatus = (c) => {
   return "Ongoing";
 };
 
-const inputCls = "h-11 rounded-lg border border-neutral-300 bg-white px-2 text-sm";
+const inputCls = "h-11 rounded-lg border border-neutral-300 bg-lto-surface px-2 text-sm";
 
 export default function BusinessHoursModal({ open, stallId, hours, closures, onClose, onSaved }) {
   const [week, setWeek] = useState([]);
@@ -138,7 +138,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
   const ClosureCard = ({ c }) => {
     const s = closureStatus(c);
     return (
-      <div className={`rounded-2xl border border-neutral-300 bg-white p-4 ${s === "Past" ? "opacity-70" : ""}`}>
+      <div className={`rounded-2xl border border-neutral-300 bg-lto-surface p-4 ${s === "Past" ? "opacity-70" : ""}`}>
         <div className="flex items-start justify-between gap-3">
           <p className="text-lg font-semibold">{c.title}</p>
           <span className="rounded-lg bg-neutral-200 px-2.5 py-1 text-xs font-semibold text-neutral-700">{s}</span>
@@ -169,7 +169,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
           <section>
             <h3 className="mb-2 text-xl font-bold font-sans text-lto-orange">Weekly Business Hours</h3>
-            <div className="divide-y divide-neutral-100 rounded-2xl border border-neutral-300 bg-white px-4">
+            <div className="divide-y divide-neutral-100 rounded-2xl border border-neutral-300 bg-lto-surface px-4">
               {week.map((w) => (
                 <div key={w.day_of_week} className="py-2">
                   <div className="flex items-center justify-between gap-3">
@@ -202,7 +202,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
           <section className="space-y-3">
             <h3 className="text-xl font-bold font-sans text-[#C2571A]">Schedule Temporary Closure</h3>
             {form ? (
-              <div className="space-y-3 rounded-2xl border border-neutral-300 bg-white p-4">
+              <div className="space-y-3 rounded-2xl border border-neutral-300 bg-lto-surface p-4">
                 <label className="block text-sm">
                   Closure name
                   <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className={`${inputCls} mt-1 w-full`} />
