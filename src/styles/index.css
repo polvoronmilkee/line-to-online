@@ -24,8 +24,9 @@
 
 /* Dark mode, as in the client's dark screens. Turned on by the "dark" class on
    <html> (see ThemeSync). The app's colors and the gray scale are swapped for
-   dark ones, so pages don't need separate dark styles. Orange stays the same;
-   white text on orange stays white. Vendor pages always stay light. */
+   dark ones, so pages don't need separate dark styles. Solid green/red
+   buttons use fixed colors (e.g. bg-[#15803d]) so they stay the same. Orange stays the same;
+   white text on orange stays white. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 .dark {
@@ -52,7 +53,9 @@
   --color-red-300: #991B1B;
   --color-red-600: #F87171;
   --color-red-700: #F87171;
+  --color-green-100: #14351F;
   --color-green-700: #4ADE80;
+  --color-orange-100: #3A2B21;
   --color-green-800: #86EFAC;
 }
 

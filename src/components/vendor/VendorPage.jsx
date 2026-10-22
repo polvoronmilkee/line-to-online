@@ -39,7 +39,7 @@ function AppBar() {
   return (
     <div className="flex items-center justify-between gap-3">
       <Link to="/vendor" className="flex min-w-0 items-center gap-3 rounded-xl text-white">
-        <img src={logo} alt="" className="h-10 w-10 shrink-0 rounded-xl bg-lto-surface object-contain p-1 lg:h-11 lg:w-11" />
+        <img src={logo} alt="" className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-1 lg:h-11 lg:w-11" />
         <span className="min-w-0">
           <span className="block truncate text-lg leading-tight font-bold tracking-wide lg:text-xl">Line To Online</span>
           <span className="block truncate text-xs leading-tight text-white/90 lg:text-sm">{stall.name}</span>
@@ -97,6 +97,7 @@ function AppBar() {
                 ['/vendor/stall', 'Stall Customization'],
                 ['/vendor/hours', 'Business Hours'],
                 ['/vendor/inventory', 'Inventory'],
+                ['/vendor/theme', 'Theme'],
               ].map(([to, label]) => (
                 <Link key={to} to={to} className="block px-4 py-2.5 hover:bg-lto-peach">
                   {label}

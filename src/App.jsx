@@ -35,6 +35,7 @@ import Menu from './pages/vendor/Menu.jsx'
 import Orders from './pages/vendor/Orders.jsx'
 import Overview from './pages/vendor/Overview.jsx'
 import VendorNotifications from './pages/vendor/VendorNotifications.jsx'
+import VendorTheme from './pages/vendor/VendorTheme.jsx'
 import StallCustomization from './pages/vendor/StallCustomization.jsx'
 
 export default function App() {
@@ -83,6 +84,7 @@ export default function App() {
                 <Route path="analytics" element={<Analytics />} />
                 <Route path="orders" element={<Orders />} />
                 <Route path="notifications" element={<VendorNotifications />} />
+                <Route path="theme" element={<VendorTheme />} />
                 <Route path="customers" element={<ComingSoon title="Customers" />} />
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />

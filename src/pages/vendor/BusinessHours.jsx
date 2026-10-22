@@ -195,7 +195,7 @@ export default function BusinessHours() {
                 >
                   Discard
                 </button>
-                <button type="submit" className="flex-1 rounded-xl bg-lto-black px-4 py-2 font-semibold text-white hover:bg-neutral-800">
+                <button type="submit" className="flex-1 rounded-xl bg-lto-black px-4 py-2 font-semibold text-lto-cream hover:bg-neutral-800">
                   {closures.some((entry) => entry.id === closureForm.id) ? 'Update Closure' : 'Add Closure'}
                 </button>
               </div>
@@ -204,7 +204,7 @@ export default function BusinessHours() {
             <button
               type="button"
               onClick={() => setClosureForm({ id: `new-${Date.now()}`, name: '', startDate: today(), endDate: today() })}
-              className="flex w-full items-center gap-3 rounded-xl bg-lto-black px-5 py-3 text-lg font-bold text-white hover:bg-neutral-800"
+              className="flex w-full items-center gap-3 rounded-xl bg-lto-black px-5 py-3 text-lg font-bold text-lto-cream hover:bg-neutral-800"
             >
               <PlusIcon className="h-5 w-5" />
               Add Closure

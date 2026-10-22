@@ -13,7 +13,7 @@ export default function RadioOption({ label, surcharge, selected, onSelect }) {
           selected ? 'bg-lto-orange' : 'bg-transparent'
         }`}
       >
-        {selected && <span className="h-2 w-2 rounded-full bg-lto-surface" />}
+        {selected && <span className="h-2 w-2 rounded-full bg-white" />}
       </span>
       <span className="flex-1 text-sm font-medium text-lto-black lg:text-base">{label}</span>
       {surcharge !== undefined && (

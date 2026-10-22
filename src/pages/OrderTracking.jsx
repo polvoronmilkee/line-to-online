@@ -247,7 +247,7 @@ function PaymentSection({ order, userId, onChange }) {
         <form onSubmit={handleSend} className="mt-4 space-y-3">
           {order.stall?.paymentQrUrl && (
             <div className="text-center">
-              <img src={order.stall.paymentQrUrl} alt={`${order.stall.name} payment QR code`} className="mx-auto max-h-72 rounded-xl border border-neutral-200 bg-lto-surface" />
+              <img src={order.stall.paymentQrUrl} alt={`${order.stall.name} payment QR code`} className="mx-auto max-h-72 rounded-xl border border-neutral-200 bg-white" />
               <DownloadQrButton url={order.stall.paymentQrUrl} stallName={order.stall.name} />
             </div>
           )}
@@ -355,7 +355,7 @@ function CancelOrder({ orderId, onDone }) {
             <button type="button" onClick={() => setConfirming(false)} className="h-11 flex-1 rounded-xl border border-neutral-300 text-sm">
               Keep it
             </button>
-            <button type="button" onClick={handleCancel} className="h-11 flex-1 rounded-xl bg-red-600 text-sm font-semibold text-white">
+            <button type="button" onClick={handleCancel} className="h-11 flex-1 rounded-xl bg-[#dc2626] text-sm font-semibold text-white">
               Cancel order
             </button>
           </div>

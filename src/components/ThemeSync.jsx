@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router'
 import { useSession } from '../hooks/useSession.js'
 import { getTheme } from '../services/authService.js'
 import { applyTheme, rememberTheme, savedTheme, THEME_CHANGE } from '../utils/theme.js'
 
 // Keeps the page in the signed-in user's theme: loads it from their profile,
-// follows the device when it's "system", and stays light on vendor pages.
+// and follows the device when it's "system".
 export default function ThemeSync() {
   const userId = useSession()?.user.id
-  const { pathname } = useLocation()
   const [theme, setTheme] = useState(savedTheme)
 
   useEffect(() => {
@@ -30,8 +28,8 @@ export default function ThemeSync() {
   }, [])
 
   useEffect(() => {
-    applyTheme(theme, pathname)
-  }, [theme, pathname])
+    applyTheme(theme)
+  }, [theme])
 
   return null
 }

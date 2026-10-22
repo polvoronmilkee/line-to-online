@@ -24,8 +24,7 @@ export function rememberTheme(theme) {
 
 const systemIsDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
 
-// Vendor pages always stay light.
-export function applyTheme(theme, pathname = window.location.pathname) {
-  const dark = !pathname.startsWith('/vendor') && (theme === 'dark' || (theme === 'system' && systemIsDark()))
+export function applyTheme(theme) {
+  const dark = theme === 'dark' || (theme === 'system' && systemIsDark())
   document.documentElement.classList.toggle('dark', dark)
 }

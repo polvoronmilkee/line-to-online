@@ -115,7 +115,7 @@ export default function FoodDetails() {
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Back"
-            className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-orange shadow-md hover:bg-lto-surface"
+            className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-orange shadow-md hover:bg-white"
           >
             <ChevronIcon direction="left" className="h-7 w-7" />
           </button>
@@ -124,7 +124,7 @@ export default function FoodDetails() {
             onClick={() => toggleFavorite(item.id)}
             aria-label={favorites.has(item.id) ? 'Remove from favorites' : 'Add to favorites'}
             aria-pressed={favorites.has(item.id)}
-            className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-orange shadow-md hover:bg-lto-surface"
+            className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-orange shadow-md hover:bg-white"
           >
             <StarIcon filled={favorites.has(item.id)} className={`h-7 w-7 ${favorites.has(item.id) ? 'text-yellow-400' : 'text-lto-orange'}`} />
           </button>

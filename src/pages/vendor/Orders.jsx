@@ -210,7 +210,7 @@ function OrderCard({ order, onChange }) {
                 type="button"
                 disabled={busy}
                 onClick={() => run(() => reviewPayment(order.id, true))}
-                className="flex-1 rounded-lg bg-green-700 py-2 text-xs font-semibold text-white disabled:opacity-60"
+                className="flex-1 rounded-lg bg-[#15803d] py-2 text-xs font-semibold text-white disabled:opacity-60"
               >
                 {payment.method === 'cash' ? 'Mark paid' : 'Confirm payment'}
               </button>

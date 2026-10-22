@@ -32,7 +32,7 @@ export default function Menu() {
       actions={
         <Link
           to="/vendor/menu/new"
-          className="flex shrink-0 items-center gap-1.5 rounded-full bg-lto-surface px-4 py-2 text-sm font-bold text-lto-orange shadow-sm hover:bg-lto-peach"
+          className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-lto-orange shadow-sm hover:bg-white/90"
         >
           <PlusIcon className="h-4 w-4" />
           New Item

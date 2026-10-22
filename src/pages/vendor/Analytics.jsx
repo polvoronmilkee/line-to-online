@@ -148,7 +148,7 @@ function CategoryChart({ rows }) {
                 style={{ width: `${(row.units / max) * 100}%` }}
               />
               {hovered === row.name && (
-                <span className="pointer-events-none absolute -top-8 left-0 z-10 rounded-lg bg-lto-black px-2 py-1 text-xs whitespace-nowrap text-white shadow">
+                <span className="pointer-events-none absolute -top-8 left-0 z-10 rounded-lg bg-lto-black px-2 py-1 text-xs whitespace-nowrap text-lto-cream shadow">
                   {row.items} {row.items === 1 ? 'item' : 'items'}
                 </span>
               )}

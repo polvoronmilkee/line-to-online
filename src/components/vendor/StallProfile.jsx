@@ -54,7 +54,7 @@ function nextClosure(closures) {
 function Closure({ closure }) {
   if (!closure) return null;
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-neutral-300 bg-[#FBF8F0] p-4">
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-neutral-300 bg-lto-cream p-4">
       <div>
         <p className="text-xs text-neutral-500">Next closure</p>
         <p className="text-sm font-semibold">{closure.title}</p>
@@ -86,10 +86,10 @@ function StatusCard({ isOpen, onToggle }) {
         aria-label="Toggle stall open or closed"
         onClick={onToggle}
         className={`flex h-8 w-14 items-center rounded-full p-0.5 transition-colors ${
-          isOpen ? "justify-end bg-green-700" : "justify-start bg-neutral-400"
+          isOpen ? "justify-end bg-[#15803d]" : "justify-start bg-neutral-400"
         }`}
       >
-        <span className="h-6.5 w-6.5 rounded-full bg-lto-surface" />
+        <span className="h-6.5 w-6.5 rounded-full bg-white" />
       </button>
     </section>
   );
@@ -174,7 +174,7 @@ export default function StallProfile({
   const rows = buildRows(hours);
 
   return (
-    <div className="min-h-screen bg-[#FBF8F0] pb-12 text-neutral-700">
+    <div className="min-h-screen bg-lto-cream pb-12 text-neutral-700">
       {/* Mobile title band */}
       <div className="h-36 bg-lto-orange px-5 pt-7 md:h-auto md:bg-transparent md:px-6 md:pt-5">
         <Link to="/home" aria-label="Back to home" className="mb-2 inline-flex items-center gap-1 text-sm text-white md:text-[#C2571A]">
@@ -193,7 +193,7 @@ export default function StallProfile({
 
         {/* Logo + name + edit */}
         <div className="-mt-10 flex items-end gap-3 md:-mt-11 md:gap-4 md:px-6">
-          <div className="h-19 w-19 shrink-0 overflow-hidden rounded-2xl border-4 border-[#FBF8F0] bg-[#C2571A] md:h-26 md:w-26 md:border-[5px]">
+          <div className="h-19 w-19 shrink-0 overflow-hidden rounded-2xl border-4 border-lto-cream bg-[#C2571A] md:h-26 md:w-26 md:border-[5px]">
             {stall.logo_url && (
               <img src={stall.logo_url} alt={`${stall.name} logo`} className="h-full w-full object-cover" />
             )}

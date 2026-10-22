@@ -159,7 +159,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
 
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-black/40 md:items-center md:p-6">
-      <div role="dialog" aria-modal="true" aria-label="Business hours and closures" className="flex w-full flex-col overflow-hidden bg-[#FBF8F0] md:max-h-full md:max-w-xl md:rounded-2xl">
+      <div role="dialog" aria-modal="true" aria-label="Business hours and closures" className="flex w-full flex-col overflow-hidden bg-lto-cream md:max-h-full md:max-w-xl md:rounded-2xl">
         <div className="bg-lto-orange px-5 pb-5 pt-7">
           <h2 className="font-display mt-10 text-4xl leading-tight text-white">BUSINESS HOURS 
             <br/> AND CLOSURES
@@ -241,7 +241,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
           </section>
         </div>
 
-        <div className="border-t border-neutral-200 bg-[#FBF8F0] p-4">
+        <div className="border-t border-neutral-200 bg-lto-cream p-4">
           {error && <p role="alert" className="mb-2 text-sm text-red-700">{error}</p>}
           <div className="flex gap-3">
             <button type="button" onClick={onClose} className="h-12 flex-1 rounded-xl border border-[#C2571A] text-base text-[#C2571A]">Cancel</button>

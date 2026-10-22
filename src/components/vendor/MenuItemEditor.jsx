@@ -107,7 +107,7 @@ export default function MenuItemEditor({ item }) {
         <ChevronIcon direction="left" className="h-4 w-4" />
         Back to menu
       </Link>
-      <p className="-mx-4 -mt-1 mb-4 bg-lto-black px-4 py-2 text-sm font-bold tracking-wide text-white uppercase sm:-mx-6 sm:px-6">
+      <p className="-mx-4 -mt-1 mb-4 bg-lto-black px-4 py-2 text-sm font-bold tracking-wide text-lto-cream uppercase sm:-mx-6 sm:px-6">
         {isNew ? 'New Item' : 'Edit Item'}
       </p>
       <h2 className="font-sans text-2xl font-bold tracking-normal text-lto-black sm:text-3xl">
@@ -312,7 +312,7 @@ function Hint({ text }) {
       <span
         id={id}
         role="tooltip"
-        className={`absolute top-full right-0 z-10 mt-1 w-56 rounded-lg bg-lto-black px-3 py-2 text-xs text-white shadow-lg sm:right-auto sm:left-0 ${open ? 'block' : 'hidden group-hover:block'}`}
+        className={`absolute top-full right-0 z-10 mt-1 w-56 rounded-lg bg-lto-black px-3 py-2 text-xs text-lto-cream shadow-lg sm:right-auto sm:left-0 ${open ? 'block' : 'hidden group-hover:block'}`}
       >
         {text}
       </span>

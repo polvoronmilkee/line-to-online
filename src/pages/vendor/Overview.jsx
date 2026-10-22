@@ -110,10 +110,10 @@ function OpenSwitch() {
         onClick={toggle}
         disabled={saving}
         className={`flex h-8 w-14 shrink-0 items-center rounded-full p-0.5 transition-colors disabled:opacity-60 ${
-          stall.isOpen ? 'justify-end bg-green-700' : 'justify-start bg-neutral-400'
+          stall.isOpen ? 'justify-end bg-[#15803d]' : 'justify-start bg-neutral-400'
         }`}
       >
-        <span className="h-7 w-7 rounded-full bg-lto-surface" />
+        <span className="h-7 w-7 rounded-full bg-white" />
       </button>
     </div>
   )
