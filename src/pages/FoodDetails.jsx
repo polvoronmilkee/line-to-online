@@ -134,7 +134,7 @@ export default function FoodDetails() {
           </button>
         </div>
 
-        <div className="-mt-6 rounded-t-3xl bg-white px-5 pt-3 pb-10">
+        <div className="-mt-6 rounded-t-3xl bg-lto-surface px-5 pt-3 pb-10">
           <span className="mx-auto mb-4 block h-1 w-12 rounded-full bg-neutral-200" />
 
           <h1 className="font-sans text-2xl leading-tight font-bold text-lto-black sm:text-3xl">{item.name}</h1>

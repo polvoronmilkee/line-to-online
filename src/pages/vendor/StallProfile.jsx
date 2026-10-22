@@ -60,7 +60,7 @@ export default function StallProfilePage() {
 
   if (status === "loading") {
     return (
-      <div className="min-h-screen bg-[#FBF8F0] p-5">
+      <div className="min-h-screen bg-lto-cream p-5">
         <div className="mx-auto max-w-5xl animate-pulse space-y-4">
           <div className="h-30 rounded-2xl bg-neutral-200 md:h-50" />
           <div className="h-24 rounded-2xl bg-neutral-200" />
@@ -72,7 +72,7 @@ export default function StallProfilePage() {
 
   if (status === "error") {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#FBF8F0] p-5 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-lto-cream p-5 text-center">
         <p className="text-neutral-700">We couldn't load your stall.</p>
         <button
           type="button"

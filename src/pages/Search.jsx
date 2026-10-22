@@ -51,7 +51,7 @@ export default function Search() {
           onChange={(e) => setText(e.target.value)}
           placeholder="Search dishes, e.g. adobo"
           autoFocus
-          className="w-full rounded-2xl border-[1.5px] border-lto-orange/50 bg-white py-3.5 pr-4 pl-12 text-base text-lto-black placeholder:text-neutral-400 focus:border-lto-orange focus:ring-2 focus:ring-lto-orange/20 focus:outline-none"
+          className="w-full rounded-2xl border-[1.5px] border-lto-orange/50 bg-lto-surface py-3.5 pr-4 pl-12 text-base text-lto-black placeholder:text-neutral-400 focus:border-lto-orange focus:ring-2 focus:ring-lto-orange/20 focus:outline-none"
         />
       </label>
 

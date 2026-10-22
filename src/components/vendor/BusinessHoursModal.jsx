@@ -31,7 +31,7 @@ const closureStatus = (c) => {
   return "Ongoing";
 };
 
-const inputCls = "h-11 rounded-lg border border-neutral-300 bg-white px-2 text-sm";
+const inputCls = "h-11 rounded-lg border border-neutral-300 bg-lto-surface px-2 text-sm";
 
 export default function BusinessHoursModal({ open, stallId, hours, closures, onClose, onSaved }) {
   const [week, setWeek] = useState([]);
@@ -138,7 +138,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
   const ClosureCard = ({ c }) => {
     const s = closureStatus(c);
     return (
-      <div className={`rounded-2xl border border-neutral-300 bg-white p-4 ${s === "Past" ? "opacity-70" : ""}`}>
+      <div className={`rounded-2xl border border-neutral-300 bg-lto-surface p-4 ${s === "Past" ? "opacity-70" : ""}`}>
         <div className="flex items-start justify-between gap-3">
           <p className="text-lg font-semibold">{c.title}</p>
           <span className="rounded-lg bg-neutral-200 px-2.5 py-1 text-xs font-semibold text-neutral-700">{s}</span>
@@ -159,7 +159,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
 
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-black/40 md:items-center md:p-6">
-      <div role="dialog" aria-modal="true" aria-label="Business hours and closures" className="flex w-full flex-col overflow-hidden bg-[#FBF8F0] md:max-h-full md:max-w-xl md:rounded-2xl">
+      <div role="dialog" aria-modal="true" aria-label="Business hours and closures" className="flex w-full flex-col overflow-hidden bg-lto-cream md:max-h-full md:max-w-xl md:rounded-2xl">
         <div className="bg-lto-orange px-5 pb-5 pt-7">
           <h2 className="font-display mt-10 text-4xl leading-tight text-white">BUSINESS HOURS 
             <br/> AND CLOSURES
@@ -169,7 +169,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
           <section>
             <h3 className="mb-2 text-xl font-bold font-sans text-lto-orange">Weekly Business Hours</h3>
-            <div className="divide-y divide-neutral-100 rounded-2xl border border-neutral-300 bg-white px-4">
+            <div className="divide-y divide-neutral-100 rounded-2xl border border-neutral-300 bg-lto-surface px-4">
               {week.map((w) => (
                 <div key={w.day_of_week} className="py-2">
                   <div className="flex items-center justify-between gap-3">
@@ -202,7 +202,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
           <section className="space-y-3">
             <h3 className="text-xl font-bold font-sans text-[#C2571A]">Schedule Temporary Closure</h3>
             {form ? (
-              <div className="space-y-3 rounded-2xl border border-neutral-300 bg-white p-4">
+              <div className="space-y-3 rounded-2xl border border-neutral-300 bg-lto-surface p-4">
                 <label className="block text-sm">
                   Closure name
                   <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className={`${inputCls} mt-1 w-full`} />
@@ -241,7 +241,7 @@ export default function BusinessHoursModal({ open, stallId, hours, closures, onC
           </section>
         </div>
 
-        <div className="border-t border-neutral-200 bg-[#FBF8F0] p-4">
+        <div className="border-t border-neutral-200 bg-lto-cream p-4">
           {error && <p role="alert" className="mb-2 text-sm text-red-700">{error}</p>}
           <div className="flex gap-3">
             <button type="button" onClick={onClose} className="h-12 flex-1 rounded-xl border border-[#C2571A] text-base text-[#C2571A]">Cancel</button>

@@ -99,7 +99,7 @@ export default function Orders() {
               <h2 className="mb-3 font-sans text-lg font-bold tracking-normal text-lto-black">Finished in the last day</h2>
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {finished.map((order) => (
-                  <li key={order.id} className="flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm shadow-sm">
+                  <li key={order.id} className="flex items-center justify-between rounded-xl bg-lto-surface px-4 py-3 text-sm shadow-sm">
                     <span>
                       <span className="font-bold">{formatOrderNo(order.orderNo)}</span> {order.customerName}
                     </span>
@@ -147,7 +147,7 @@ function OrderCard({ order, onChange }) {
   const { payment } = order
 
   return (
-    <li className="rounded-2xl border-[1.5px] border-lto-orange/40 bg-white p-4 shadow-sm">
+    <li className="rounded-2xl border-[1.5px] border-lto-orange/40 bg-lto-surface p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-display text-3xl leading-none tracking-wider text-lto-orange">{formatOrderNo(order.orderNo)}</p>
@@ -210,7 +210,7 @@ function OrderCard({ order, onChange }) {
                 type="button"
                 disabled={busy}
                 onClick={() => run(() => reviewPayment(order.id, true))}
-                className="flex-1 rounded-lg bg-green-700 py-2 text-xs font-semibold text-white disabled:opacity-60"
+                className="flex-1 rounded-lg bg-[#15803d] py-2 text-xs font-semibold text-white disabled:opacity-60"
               >
                 {payment.method === 'cash' ? 'Mark paid' : 'Confirm payment'}
               </button>
@@ -219,7 +219,7 @@ function OrderCard({ order, onChange }) {
                   type="button"
                   disabled={busy}
                   onClick={() => run(() => reviewPayment(order.id, false))}
-                  className="flex-1 rounded-lg border border-red-300 bg-white py-2 text-xs font-semibold text-red-700 disabled:opacity-60"
+                  className="flex-1 rounded-lg border border-red-300 bg-lto-surface py-2 text-xs font-semibold text-red-700 disabled:opacity-60"
                 >
                   Not received
                 </button>

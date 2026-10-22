@@ -21,14 +21,14 @@ export default function Cart() {
       backTo="/home"
       action={
         lines.length > 0 && (
-          <button type="button" onClick={clear} className="text-lg text-lto-navy underline underline-offset-4">
+          <button type="button" onClick={clear} className="text-lg text-lto-ink underline underline-offset-4">
             Clear All
           </button>
         )
       }
     >
       <div className="mx-auto w-full max-w-2xl px-5 pb-56">
-        <Link to="/orders" className="mt-2 inline-block text-sm font-semibold text-lto-navy underline underline-offset-4">
+        <Link to="/orders" className="mt-2 inline-block text-sm font-semibold text-lto-ink underline underline-offset-4">
           My orders
         </Link>
 

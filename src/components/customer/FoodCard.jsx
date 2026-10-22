@@ -12,7 +12,7 @@ export default function FoodCard({ item, onSelect, showStall = false, isFavorite
   const blocked = status === 'sold-out' || status === 'unavailable'
 
   return (
-    <div className="relative h-full overflow-hidden rounded-2xl border-[1.5px] border-lto-navy/35 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <div className="relative h-full overflow-hidden rounded-2xl border-[1.5px] border-lto-navy/35 bg-lto-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <button
         type="button"
         onClick={() => onSelect(item)}
@@ -22,7 +22,7 @@ export default function FoodCard({ item, onSelect, showStall = false, isFavorite
           <FoodImage src={item.imageUrl} className="aspect-[4/3]" />
           {blocked && (
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="rounded-full bg-lto-black/80 px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">
+              <span className="rounded-full bg-black/80 px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">
                 {status === 'sold-out' ? 'Sold out' : 'Unavailable'}
               </span>
             </span>
@@ -34,7 +34,7 @@ export default function FoodCard({ item, onSelect, showStall = false, isFavorite
             {item.name}
           </span>
           {showStall && (
-            <span className="block min-h-[1lh] truncate text-[0.65rem] text-lto-navy lg:text-xs">{item.stallName}</span>
+            <span className="block min-h-[1lh] truncate text-[0.65rem] text-lto-ink lg:text-xs">{item.stallName}</span>
           )}
           <span className="block text-sm font-semibold text-lto-orange lg:text-base">₱{item.price.toFixed(2)}</span>
           <span className="mt-0.5 line-clamp-2 min-h-[2lh] text-[0.6rem] leading-snug text-neutral-600 sm:text-[0.65rem] lg:text-xs">

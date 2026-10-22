@@ -87,7 +87,7 @@ export default function StallCustomization() {
   const toolBase =
     'flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] p-2 text-center text-xs font-medium transition sm:text-sm'
   const toolClasses = (active) =>
-    `${toolBase} ${active ? 'border-lto-orange bg-lto-peach text-lto-black' : 'border-neutral-300 bg-white text-neutral-500 hover:border-lto-orange'}`
+    `${toolBase} ${active ? 'border-lto-orange bg-lto-peach text-lto-black' : 'border-neutral-300 bg-lto-surface text-neutral-500 hover:border-lto-orange'}`
   const fieldClasses =
     'w-full rounded-xl border-[1.5px] border-lto-orange/60 bg-lto-peach px-4 py-2.5 text-lto-black focus:border-lto-orange focus:outline-none'
 
@@ -146,7 +146,7 @@ export default function StallCustomization() {
             </button>
           )}
 
-          <div className="mt-4 rounded-xl border-[1.5px] border-neutral-200 bg-white p-4">
+          <div className="mt-4 rounded-xl border-[1.5px] border-neutral-200 bg-lto-surface p-4">
             {tool === 'theme' ? (
               <fieldset>
                 <legend className="mb-3 text-sm font-semibold text-neutral-600">Theme</legend>
@@ -179,7 +179,7 @@ export default function StallCustomization() {
                   type="color"
                   value={draft.color}
                   onChange={(event) => update({ color: event.target.value })}
-                  className="h-12 w-16 cursor-pointer rounded-lg border border-neutral-300 bg-white"
+                  className="h-12 w-16 cursor-pointer rounded-lg border border-neutral-300 bg-lto-surface"
                 />
                 <span className="text-sm text-neutral-600">
                   Custom color <span className="font-mono font-semibold text-lto-black uppercase">{draft.color}</span>
@@ -188,7 +188,7 @@ export default function StallCustomization() {
             )}
           </div>
 
-          <div className="mt-4 rounded-xl border-[1.5px] border-neutral-200 bg-white p-4">
+          <div className="mt-4 rounded-xl border-[1.5px] border-neutral-200 bg-lto-surface p-4">
             <p className="text-sm font-semibold text-neutral-600">Payment QR code</p>
             <p className="mt-0.5 text-xs text-neutral-500">
               Your GCash or bank QR. Customers who choose “Online via QR code” scan it and send you a screenshot.

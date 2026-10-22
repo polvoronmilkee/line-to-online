@@ -128,7 +128,7 @@ export default function Checkout() {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 rounded-t-[2rem] bg-white shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.2)]">
+      <div className="fixed inset-x-0 bottom-0 rounded-t-[2rem] bg-lto-surface shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.2)]">
         <div className="mx-auto w-full max-w-2xl px-8 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           <div className="grid grid-cols-2 gap-3">
             {[
@@ -158,7 +158,7 @@ export default function Checkout() {
               <select
                 value={chosenTime}
                 onChange={(e) => setPickupAt(e.target.value)}
-                className="rounded-xl border-[1.5px] border-lto-orange/60 bg-white px-3 py-2 text-sm font-semibold text-lto-orange"
+                className="rounded-xl border-[1.5px] border-lto-orange/60 bg-lto-surface px-3 py-2 text-sm font-semibold text-lto-orange"
               >
                 {times.map((t, index) => (
                   <option key={t.toISOString()} value={t.toISOString()}>

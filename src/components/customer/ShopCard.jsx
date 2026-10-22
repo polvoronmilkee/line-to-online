@@ -9,7 +9,7 @@ export default function ShopCard({ shop, isFavorite, onToggleFavorite, onSelect 
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border-[1.5px] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
+      className={`relative overflow-hidden rounded-2xl border-[1.5px] bg-lto-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
         shop.isOpen ? 'border-lto-navy' : 'border-lto-orange'
       }`}
     >

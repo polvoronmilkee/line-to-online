@@ -92,11 +92,12 @@ function AppBar() {
               onClick={() => setMenuOpen(false)}
               className="fixed inset-0 z-20 cursor-default"
             />
-            <div className="absolute top-12 right-0 z-30 w-52 overflow-hidden rounded-xl bg-white py-1 text-sm text-lto-black shadow-lg">
+            <div className="absolute top-12 right-0 z-30 w-52 overflow-hidden rounded-xl bg-lto-surface py-1 text-sm text-lto-black shadow-lg">
               {[
                 ['/vendor/stall', 'Stall Customization'],
                 ['/vendor/hours', 'Business Hours'],
                 ['/vendor/inventory', 'Inventory'],
+                ['/vendor/theme', 'Theme'],
               ].map(([to, label]) => (
                 <Link key={to} to={to} className="block px-4 py-2.5 hover:bg-lto-peach">
                   {label}

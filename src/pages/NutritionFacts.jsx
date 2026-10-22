@@ -39,7 +39,7 @@ export default function NutritionFacts() {
           />
         </div>
 
-        <div className="-mt-6 rounded-t-3xl bg-white px-5 pt-6 pb-10">
+        <div className="-mt-6 rounded-t-3xl bg-lto-surface px-5 pt-6 pb-10">
           <h2 className="font-sans text-xl font-bold text-lto-black">
             Nutrition Facts{' '}
             <span className="text-sm font-normal italic text-neutral-400">(per serving)</span>

@@ -56,7 +56,7 @@ function OrderList({ title, orders }) {
           <li key={order.id}>
             <Link
               to={`/orders/${order.id}`}
-              className="flex items-center gap-4 rounded-2xl border-[1.5px] border-lto-navy/30 bg-white p-4 shadow-sm transition hover:shadow-md"
+              className="flex items-center gap-4 rounded-2xl border-[1.5px] border-lto-navy/30 bg-lto-surface p-4 shadow-sm transition hover:shadow-md"
             >
               <span className="font-display text-3xl leading-none tracking-wider text-lto-orange">{formatOrderNo(order.orderNo)}</span>
               <span className="min-w-0 flex-1">

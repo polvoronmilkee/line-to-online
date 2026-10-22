@@ -117,7 +117,7 @@ export default function SignUp() {
               )}
             </span>
             <span
-              className="absolute right-0 bottom-0 flex h-5 w-5 items-center justify-center rounded-full bg-lto-black text-sm leading-none text-white"
+              className="absolute right-0 bottom-0 flex h-5 w-5 items-center justify-center rounded-full bg-black text-sm leading-none text-white"
               aria-hidden="true"
             >
               +

@@ -19,7 +19,7 @@ export default function StockCard({ item, stock, onStockChange, onAction, saving
   return (
     <article
       className={`flex gap-3 rounded-xl border-[1.5px] p-3 shadow-sm sm:gap-4 sm:p-4 ${
-        highlight ? 'border-lto-red-warning/60 bg-lto-peach' : status === 'unavailable' ? 'border-neutral-300 bg-lto-peach/60' : 'border-neutral-300 bg-white'
+        highlight ? 'border-lto-red-warning/60 bg-lto-peach' : status === 'unavailable' ? 'border-neutral-300 bg-lto-peach/60' : 'border-neutral-300 bg-lto-surface'
       }`}
     >
       <Link to={`/vendor/menu/${item.id}`} className="self-start">
@@ -42,7 +42,7 @@ export default function StockCard({ item, stock, onStockChange, onAction, saving
               min="0"
               value={stock}
               onChange={(event) => onStockChange(Math.max(0, Number.parseInt(event.target.value, 10) || 0))}
-              className={`mt-0.5 w-full rounded-lg border-[1.5px] bg-white px-3 py-1.5 text-neutral-600 focus:border-lto-orange focus:outline-none ${
+              className={`mt-0.5 w-full rounded-lg border-[1.5px] bg-lto-surface px-3 py-1.5 text-neutral-600 focus:border-lto-orange focus:outline-none ${
                 isDirty ? 'border-lto-orange' : 'border-neutral-400'
               }`}
             />

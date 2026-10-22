@@ -37,7 +37,7 @@ export default function LowStock() {
           Urgent stock alert: {urgentCount} {urgentCount === 1 ? 'item' : 'items'} running low
         </p>
       ) : (
-        <p className="mt-5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-600 shadow-sm lg:mt-8 lg:inline-block">
+        <p className="mt-5 rounded-full bg-lto-surface px-5 py-2.5 text-sm font-semibold text-neutral-600 shadow-sm lg:mt-8 lg:inline-block">
           {menuItems.length === 0 ? 'No menu items yet.' : 'No items are running low.'}
         </p>
       )}
