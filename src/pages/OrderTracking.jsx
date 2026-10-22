@@ -58,7 +58,7 @@ export default function OrderTracking() {
           {status === 'error' && (
             <>
               We couldn’t load your order.{' '}
-              <button type="button" onClick={load} className="font-semibold text-lto-orange underline">
+              <button type="button" onClick={load} className="font-semibold text-lto-primary-ink underline">
                 Try again
               </button>
             </>
@@ -75,7 +75,7 @@ export default function OrderTracking() {
       <div className="mx-auto w-full max-w-2xl">
         {stopped ? (
           <div className="px-5 pt-4 pb-10 text-center">
-            <p className="font-display text-4xl tracking-wider text-lto-orange uppercase">
+            <p className="font-display text-4xl tracking-wider text-lto-primary-ink uppercase">
               {order.status === 'rejected' ? 'Order not accepted' : 'Order cancelled'}
             </p>
             <p className="mt-2 text-sm text-neutral-600">
@@ -94,7 +94,7 @@ export default function OrderTracking() {
           </>
         )}
 
-        <div className="mt-8 rounded-t-[2.5rem] border-t-[1.5px] border-lto-orange bg-lto-cream pb-12 shadow-[0_-10px_20px_-12px_rgba(0,0,0,0.25)]">
+        <div className="mt-8 rounded-t-[2.5rem] border-t-[1.5px] border-lto-primary-line bg-lto-cream pb-12 shadow-[0_-10px_20px_-12px_rgba(0,0,0,0.25)]">
           {!stopped && (
             <section className="border-b border-neutral-200 px-8 py-8 text-center text-lto-ink">
               <p className="text-lg tracking-wide">{order.status === 'completed' ? 'Picked up' : 'Estimated Preparation Time'}</p>
@@ -182,12 +182,12 @@ function Steps({ current }) {
           <li key={status} className="relative flex w-28 flex-col items-center gap-2 text-center" aria-current={active ? 'step' : undefined}>
             <span
               className={`flex h-[6.5rem] w-[6.5rem] items-center justify-center rounded-full border-[3px] ${
-                active ? 'border-lto-orange bg-lto-peach text-lto-orange' : done ? 'border-lto-orange bg-lto-orange text-white' : 'border-lto-ink bg-lto-cream text-lto-ink'
+                active ? 'border-lto-primary-line bg-lto-primary-soft text-lto-primary-ink' : done ? 'border-lto-primary-line bg-lto-primary text-lto-on-primary' : 'border-lto-ink bg-lto-cream text-lto-ink'
               }`}
             >
               <Icon className="h-14 w-14" />
             </span>
-            <span className={`font-display text-sm leading-tight tracking-wider uppercase ${active || done ? 'text-lto-orange' : 'text-lto-ink'}`}>{label}</span>
+            <span className={`font-display text-sm leading-tight tracking-wider uppercase ${active || done ? 'text-lto-primary-ink' : 'text-lto-ink'}`}>{label}</span>
           </li>
         )
       })}
@@ -262,7 +262,7 @@ function PaymentSection({ order, userId, onChange }) {
                 setError(problem || '')
                 setFile(problem ? null : picked)
               }}
-              className="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-lto-peach file:px-3 file:py-2 file:font-semibold file:text-lto-orange"
+              className="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-lto-primary-soft file:px-3 file:py-2 file:font-semibold file:text-lto-primary-ink"
             />
           </label>
           <label className="block text-sm font-medium">
@@ -279,7 +279,7 @@ function PaymentSection({ order, userId, onChange }) {
               {error}
             </p>
           )}
-          <button type="submit" disabled={sending} className="w-full rounded-2xl bg-lto-orange py-3.5 text-sm font-bold text-white disabled:bg-neutral-400">
+          <button type="submit" disabled={sending} className="w-full rounded-2xl bg-lto-primary py-3.5 text-sm font-bold text-lto-on-primary disabled:bg-neutral-400">
             {sending ? 'Sending…' : 'Send payment screenshot'}
           </button>
         </form>
@@ -321,7 +321,7 @@ function DownloadQrButton({ url, stallName }) {
       type="button"
       onClick={handleDownload}
       disabled={saving}
-      className="mt-3 inline-flex items-center gap-2 rounded-xl border-[1.5px] border-lto-orange px-4 py-2 text-sm font-bold text-lto-orange hover:bg-lto-peach disabled:opacity-60"
+      className="mt-3 inline-flex items-center gap-2 rounded-xl border-[1.5px] border-lto-primary-line px-4 py-2 text-sm font-bold text-lto-primary-ink hover:bg-lto-primary-soft disabled:opacity-60"
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
@@ -405,7 +405,7 @@ function RatingPopups({ orderId, onDone }) {
   if (step === 'closed') {
     return (
       <div className="fixed inset-x-0 bottom-0 px-5 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <button type="button" onClick={() => setStep('rate')} className="mx-auto block w-full max-w-md rounded-2xl bg-lto-orange py-3.5 font-bold text-white shadow-lg">
+        <button type="button" onClick={() => setStep('rate')} className="mx-auto block w-full max-w-md rounded-2xl bg-lto-primary py-3.5 font-bold text-lto-on-primary shadow-lg">
           Rate your order
         </button>
       </div>
@@ -419,14 +419,14 @@ function RatingPopups({ orderId, onDone }) {
           type="button"
           onClick={close}
           aria-label="Close"
-          className="absolute -top-3 -right-3 flex h-9 w-9 items-center justify-center rounded-full bg-lto-surface text-2xl leading-none font-bold text-lto-orange shadow-md"
+          className="absolute -top-3 -right-3 flex h-9 w-9 items-center justify-center rounded-full bg-lto-surface text-2xl leading-none font-bold text-lto-primary-ink shadow-md"
         >
           ×
         </button>
 
         {step === 'ask' ? (
           <div className="text-center">
-            <p className="font-display text-3xl tracking-wider text-lto-orange uppercase">Order Completed!</p>
+            <p className="font-display text-3xl tracking-wider text-lto-primary-ink uppercase">Order Completed!</p>
             <p className="mt-2 text-sm">Would you like to leave your rating?</p>
             <Stars
               value={rating}
@@ -441,7 +441,7 @@ function RatingPopups({ orderId, onDone }) {
           </div>
         ) : (
           <div>
-            <p className="font-display text-3xl tracking-wider text-lto-orange uppercase">Ratings</p>
+            <p className="font-display text-3xl tracking-wider text-lto-primary-ink uppercase">Ratings</p>
             <Stars value={rating} onChange={setRating} />
             <label className="mt-5 block text-sm">
               What are your comments?
@@ -459,7 +459,7 @@ function RatingPopups({ orderId, onDone }) {
                 {error}
               </p>
             )}
-            <button type="button" onClick={handleSubmit} disabled={sending} className="mt-4 w-full rounded-2xl bg-lto-orange py-3 font-bold text-white disabled:bg-neutral-400">
+            <button type="button" onClick={handleSubmit} disabled={sending} className="mt-4 w-full rounded-2xl bg-lto-primary py-3 font-bold text-lto-on-primary disabled:bg-neutral-400">
               {sending ? 'Sending…' : 'Submit'}
             </button>
           </div>

@@ -24,7 +24,14 @@ export function rememberTheme(theme) {
 
 const systemIsDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
 
+// Light, dark and system use the original orange identity. Avocado and mango
+// are palette choices in the same list, so they always render in light mode.
+export function paletteForTheme(theme) {
+  return theme === 'avocado' || theme === 'mango' ? theme : 'orange'
+}
+
 export function applyTheme(theme) {
   const dark = theme === 'dark' || (theme === 'system' && systemIsDark())
   document.documentElement.classList.toggle('dark', dark)
+  document.documentElement.dataset.palette = paletteForTheme(theme)
 }

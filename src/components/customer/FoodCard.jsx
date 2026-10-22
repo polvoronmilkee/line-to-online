@@ -36,7 +36,7 @@ export default function FoodCard({ item, onSelect, showStall = false, isFavorite
           {showStall && (
             <span className="block min-h-[1lh] truncate text-[0.65rem] text-lto-ink lg:text-xs">{item.stallName}</span>
           )}
-          <span className="block text-sm font-semibold text-lto-orange lg:text-base">₱{item.price.toFixed(2)}</span>
+          <span className="block text-sm font-semibold text-lto-primary-ink lg:text-base">₱{item.price.toFixed(2)}</span>
           <span className="mt-0.5 line-clamp-2 min-h-[2lh] text-[0.6rem] leading-snug text-neutral-600 sm:text-[0.65rem] lg:text-xs">
             {item.description}
           </span>
@@ -54,7 +54,7 @@ export default function FoodCard({ item, onSelect, showStall = false, isFavorite
         >
           <StarIcon
             filled={isFavorite}
-            className={`h-6 w-6 drop-shadow ${isFavorite ? 'text-yellow-400' : 'text-lto-orange'}`}
+            className={`h-6 w-6 drop-shadow ${isFavorite ? 'text-yellow-400' : 'text-lto-primary-ink'}`}
           />
         </button>
       )}

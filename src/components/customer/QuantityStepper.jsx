@@ -8,7 +8,7 @@ export default function QuantityStepper({ quantity, min = 1, max, onDecrease, on
         onClick={onDecrease}
         disabled={quantity <= min}
         aria-label="Decrease quantity"
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-lto-peach text-lg leading-none font-bold text-lto-orange disabled:opacity-40"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-lto-primary-soft text-lg leading-none font-bold text-lto-primary-ink disabled:opacity-40"
       >
         −
       </button>
@@ -20,7 +20,7 @@ export default function QuantityStepper({ quantity, min = 1, max, onDecrease, on
         onClick={onIncrease}
         disabled={quantity >= max}
         aria-label="Increase quantity"
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-lto-peach text-lg leading-none font-bold text-lto-orange disabled:opacity-40"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-lto-primary-soft text-lg leading-none font-bold text-lto-primary-ink disabled:opacity-40"
       >
         +
       </button>

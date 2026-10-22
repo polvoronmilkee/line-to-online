@@ -106,7 +106,7 @@ function StatusCard({ isOpen, onToggle }) {
 //       <button
 //         type="button"
 //         onClick={onChange}
-//         className="h-11 rounded-xl border border-[#C2571A] px-4 text-sm text-[#C2571A]"
+//         className="h-11 rounded-xl border border-lto-primary-line px-4 text-sm text-lto-primary-strong"
 //       >
 //         Change
 //       </button>
@@ -126,8 +126,8 @@ function HoursCard({ rows, closure, onOpen }) {
         className="flex w-full flex-col gap-3 p-4 text-left md:hidden"
       >
         <span className="flex items-center justify-between">
-          <span className="text-base font-semibold text-[#C2571A]">Business Hours</span>
-          <ChevronRight className="h-5 w-5 text-[#C2571A]" />
+          <span className="text-base font-semibold text-lto-primary-strong">Business Hours</span>
+          <ChevronRight className="h-5 w-5 text-lto-primary-strong" />
         </span>
         {summary.map((g) => (
           <span key={g.days} className="flex justify-between text-sm">
@@ -141,11 +141,11 @@ function HoursCard({ rows, closure, onOpen }) {
       {/* Desktop: full list */}
       <div className="hidden flex-col gap-2 p-6 md:flex">
         <div className="mb-1 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#C2571A]">Business Hours</h2>
+          <h2 className="text-lg font-semibold text-lto-primary-strong">Business Hours</h2>
           <button
             type="button"
             onClick={onOpen}
-            className="h-11 rounded-xl bg-[#C2571A] px-5 text-sm font-medium text-white"
+            className="h-11 rounded-xl bg-lto-primary px-5 text-sm font-medium text-lto-on-primary"
           >
             Edit hours
           </button>
@@ -176,8 +176,8 @@ export default function StallProfile({
   return (
     <div className="min-h-screen bg-lto-cream pb-12 text-neutral-700">
       {/* Mobile title band */}
-      <div className="h-36 bg-lto-orange px-5 pt-7 md:h-auto md:bg-transparent md:px-6 md:pt-5">
-        <Link to="/home" aria-label="Back to home" className="mb-2 inline-flex items-center gap-1 text-sm text-white md:text-[#C2571A]">
+      <div className="h-36 bg-lto-primary px-5 pt-7 md:h-auto md:bg-transparent md:px-6 md:pt-5">
+        <Link to="/home" aria-label="Back to home" className="mb-2 inline-flex items-center gap-1 text-sm text-lto-on-primary md:text-lto-primary-strong">
           <ChevronLeft className="h-10" />
           <span>Home</span>
         </Link>
@@ -193,7 +193,7 @@ export default function StallProfile({
 
         {/* Logo + name + edit */}
         <div className="-mt-10 flex items-end gap-3 md:-mt-11 md:gap-4 md:px-6">
-          <div className="h-19 w-19 shrink-0 overflow-hidden rounded-2xl border-4 border-lto-cream bg-[#C2571A] md:h-26 md:w-26 md:border-[5px]">
+          <div className="h-19 w-19 shrink-0 overflow-hidden rounded-2xl border-4 border-lto-cream bg-lto-primary md:h-26 md:w-26 md:border-[5px]">
             {stall.logo_url && (
               <img src={stall.logo_url} alt={`${stall.name} logo`} className="h-full w-full object-cover" />
             )}
@@ -206,7 +206,7 @@ export default function StallProfile({
             type="button"
             onClick={onEditStall}
             aria-label="Edit stall details"
-            className="flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#C2571A] bg-lto-surface text-sm font-medium text-[#C2571A] md:w-auto md:px-5"
+            className="flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-lto-primary-line bg-lto-surface text-sm font-medium text-lto-primary-strong md:w-auto md:px-5"
           >
             <PencilLine className="h-5 w-5" />
             <span className="hidden md:inline">Edit stall details</span>

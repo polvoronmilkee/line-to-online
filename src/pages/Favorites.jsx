@@ -58,7 +58,7 @@ export default function Favorites() {
 
   return (
     <CustomerPage active="favorites">
-      <h1 className="mt-6 text-3xl text-lto-orange lg:mt-10 lg:text-4xl">Favorites</h1>
+      <h1 className="mt-6 text-3xl text-lto-primary-ink lg:mt-10 lg:text-4xl">Favorites</h1>
 
       {status === 'loading' && <PageMessage>Loading your favorites…</PageMessage>}
       {status === 'error' && (
@@ -74,7 +74,7 @@ export default function Favorites() {
       {status === 'ready' && isEmpty && (
         <PageMessage>
           Nothing saved yet. Tap the star on a stall or a dish to keep it here.{' '}
-          <Link to="/home" className="font-semibold text-lto-orange underline">
+          <Link to="/home" className="font-semibold text-lto-primary-ink underline">
             Find something to eat
           </Link>
         </PageMessage>

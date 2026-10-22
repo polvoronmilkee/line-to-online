@@ -75,7 +75,7 @@ export default function CustomerHome() {
       header={
         ranked.length > 0 && (
           <>
-            <p className="mt-5 mb-2 pl-4 text-sm tracking-[0.4em] text-white/90 lg:mt-8 lg:mb-3 lg:pl-0 lg:text-base">
+            <p className="mt-5 mb-2 pl-4 text-sm tracking-[0.4em] text-lto-on-primary/90 lg:mt-8 lg:mb-3 lg:pl-0 lg:text-base">
               recommended
             </p>
             <RecommendedCarousel shops={ranked.slice(0, 4)} onSelect={openStall} />
@@ -106,7 +106,7 @@ export default function CustomerHome() {
             <SectionTitle
               action={
                 stalls.length > 0 && (
-                  <Link to="/stalls" className="text-sm font-semibold text-lto-orange hover:underline">
+                  <Link to="/stalls" className="text-sm font-semibold text-lto-primary-ink hover:underline">
                     See all stalls
                   </Link>
                 )

@@ -131,7 +131,7 @@ export default function VendorLayout() {
 function LoadingScreen() {
   return (
     <main className="min-h-dvh bg-lto-cream" aria-busy="true">
-      <div className="h-44 rounded-b-3xl bg-lto-orange" />
+      <div className="h-44 rounded-b-3xl bg-lto-primary" />
       <div className="mx-auto max-w-6xl animate-pulse space-y-4 px-4 pt-6 sm:px-6 lg:px-10">
         <div className="h-24 rounded-2xl bg-neutral-200" />
         <div className="h-48 rounded-2xl bg-neutral-200" />
@@ -144,7 +144,7 @@ function ErrorScreen({ onRetry }) {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-lto-cream p-5 text-center">
       <p className="text-neutral-700">We couldn't load your stall. Check your connection and try again.</p>
-      <button type="button" onClick={onRetry} className="rounded-xl bg-lto-orange px-5 py-2.5 text-sm font-bold text-white">
+      <button type="button" onClick={onRetry} className="rounded-xl bg-lto-primary px-5 py-2.5 text-sm font-bold text-lto-on-primary">
         Try again
       </button>
     </main>

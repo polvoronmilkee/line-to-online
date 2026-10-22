@@ -4,7 +4,7 @@ import { useVendor } from '../../hooks/useVendor.js'
 import VendorPage from '../../components/vendor/VendorPage.jsx'
 
 const inputClasses =
-  'rounded-lg border-[1.5px] border-neutral-300 bg-lto-surface px-3 py-2 text-sm text-lto-black focus:border-lto-orange focus:outline-none'
+  'rounded-lg border-[1.5px] border-neutral-300 bg-lto-surface px-3 py-2 text-sm text-lto-black focus:border-lto-primary-line focus:outline-none'
 
 // "17:00" -> "5 PM", "08:30" -> "8:30 AM"
 function formatTime(value) {
@@ -107,7 +107,7 @@ export default function BusinessHours() {
                       onClick={() => setEditingDay(editingDay === entry.day ? null : entry.day)}
                       aria-label={`Edit ${entry.day} hours`}
                       aria-expanded={editingDay === entry.day}
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-600 hover:bg-lto-peach hover:text-lto-orange"
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-600 hover:bg-lto-primary-soft hover:text-lto-primary-ink"
                     >
                       <PencilIcon className="h-4 w-4" />
                     </button>
@@ -115,13 +115,13 @@ export default function BusinessHours() {
                 </div>
 
                 {editingDay === entry.day && (
-                  <div className="mt-2 flex flex-wrap items-center gap-3 rounded-xl bg-lto-peach p-3">
+                  <div className="mt-2 flex flex-wrap items-center gap-3 rounded-xl bg-lto-primary-soft p-3">
                     <label className="flex items-center gap-2 text-sm font-semibold text-lto-black">
                       <input
                         type="checkbox"
                         checked={entry.isOpen}
                         onChange={(event) => updateDay(entry.day, { isOpen: event.target.checked })}
-                        className="h-4 w-4 accent-lto-orange"
+                        className="h-4 w-4 accent-lto-primary-ink"
                       />
                       Open
                     </label>
@@ -154,7 +154,7 @@ export default function BusinessHours() {
         <section className="mt-8 lg:mt-0">
           <SectionTitle>Schedule Temporary Closure</SectionTitle>
           {closureForm ? (
-            <form onSubmit={saveClosure} className="grid gap-3 rounded-2xl border-[1.5px] border-lto-orange bg-lto-surface p-4 sm:grid-cols-2">
+            <form onSubmit={saveClosure} className="grid gap-3 rounded-2xl border-[1.5px] border-lto-primary-line bg-lto-surface p-4 sm:grid-cols-2">
               <label className="sm:col-span-2">
                 <span className="mb-1 block text-sm font-semibold text-neutral-600">Reason</span>
                 <input
@@ -229,7 +229,7 @@ export default function BusinessHours() {
                 type="button"
                 onClick={() => setShowPast((open) => !open)}
                 aria-expanded={showPast}
-                className="text-xs font-semibold tracking-wide text-neutral-500 uppercase hover:text-lto-orange"
+                className="text-xs font-semibold tracking-wide text-neutral-500 uppercase hover:text-lto-primary-ink"
               >
                 {showPast ? 'Hide' : 'Show'} past closures ({past.length})
               </button>
@@ -260,7 +260,7 @@ export default function BusinessHours() {
           type="button"
           onClick={handleCancel}
           disabled={!isDirty || saving}
-          className="flex-1 rounded-full border-[1.5px] border-lto-orange px-6 py-3 text-lg font-semibold text-lto-orange hover:bg-lto-peach disabled:opacity-50 lg:flex-none lg:px-12"
+          className="flex-1 rounded-full border-[1.5px] border-lto-primary-line px-6 py-3 text-lg font-semibold text-lto-primary-ink hover:bg-lto-primary-soft disabled:opacity-50 lg:flex-none lg:px-12"
         >
           Cancel
         </button>
@@ -268,7 +268,7 @@ export default function BusinessHours() {
           type="button"
           onClick={handleSave}
           disabled={!isDirty || saving}
-          className="flex-[1.5] rounded-full bg-lto-orange px-6 py-3 text-lg font-bold text-white uppercase shadow-md hover:brightness-95 disabled:opacity-50 lg:flex-none lg:px-12"
+          className="flex-[1.5] rounded-full bg-lto-primary px-6 py-3 text-lg font-bold text-lto-on-primary uppercase shadow-md hover:brightness-95 disabled:opacity-50 lg:flex-none lg:px-12"
         >
           {saving ? 'Saving…' : 'Save Changes'}
         </button>
@@ -279,7 +279,7 @@ export default function BusinessHours() {
 
 const statusStyles = {
   upcoming: 'bg-neutral-400 text-white',
-  ongoing: 'bg-lto-orange text-white',
+  ongoing: 'bg-lto-primary text-lto-on-primary',
   past: 'bg-neutral-200 text-neutral-500',
 }
 
@@ -307,7 +307,7 @@ function ClosureCard({ closure, onEdit, onDelete }) {
             type="button"
             onClick={onEdit}
             aria-label={`Edit ${closure.name}`}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-lto-black hover:bg-lto-peach hover:text-lto-orange"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-lto-black hover:bg-lto-primary-soft hover:text-lto-primary-ink"
           >
             <PencilIcon className="h-5 w-5" />
           </button>
@@ -318,5 +318,5 @@ function ClosureCard({ closure, onEdit, onDelete }) {
 }
 
 function SectionTitle({ children }) {
-  return <h2 className="mb-3 font-sans text-xl font-bold tracking-normal text-lto-orange lg:text-2xl">{children}</h2>
+  return <h2 className="mb-3 font-sans text-xl font-bold tracking-normal text-lto-primary-ink lg:text-2xl">{children}</h2>
 }

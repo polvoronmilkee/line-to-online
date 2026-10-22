@@ -40,13 +40,21 @@
   /* lto-logo-mango */
   --color-lto-mango-primary: #FFFAAE;   /* Primary action color (buttons, highlights) */
   --color-lto-mango-secondary: #FFF332; /* Secondary background / accents; use lto-ink for text on it */
+
+  /* Semantic theme tokens. Default = the original orange identity. */
+  --color-lto-primary: #DE6E27;        /* Headers, navs, primary buttons */
+  --color-lto-on-primary: #FFFFFF;     /* Text/icons on --color-lto-primary */
+  --color-lto-primary-ink: #DE6E27;    /* Accent text, icons, links */
+  --color-lto-primary-line: #DE6E27;   /* Borders, rings, outlines */
+  --color-lto-primary-soft: #FFF0E2;   /* Soft panels, hovers, selected states */
+  --color-lto-primary-strong: #C2571A; /* Darker accents (kept from the old vendor UI) */
 }
 
 /* Dark mode, as in the client's dark screens. Turned on by the "dark" class on
    <html> (see ThemeSync). The app's colors and the gray scale are swapped for
    dark ones, so pages don't need separate dark styles. Solid green/red
-   buttons use fixed colors (e.g. bg-[#15803d]) so they stay the same. Orange stays the same;
-   white text on orange stays white. */
+   buttons use fixed colors (e.g. bg-[#15803d]) so they stay the same. The
+   selected palette keeps its primary color; only its soft surfaces change. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 .dark {
@@ -54,6 +62,7 @@
   --color-lto-cream: #1E1F22;
   --color-lto-surface: #2A2B2F;
   --color-lto-peach: #3A2B21;
+  --color-lto-primary-soft: #3A2B21;
   --color-lto-black: #F4F4F5;
   --color-lto-ink: #F4F4F5;
 
@@ -83,6 +92,58 @@
   --color-green-700: #4ADE80;
   --color-orange-100: #3A2B21;
   --color-green-800: #86EFAC;
+}
+
+/* Colour palettes selected after login. Public/auth pages pin themselves to
+   the orange palette, so they keep the original look. */
+[data-palette="orange"] {
+  --color-lto-primary: #DE6E27;
+  --color-lto-on-primary: #FFFFFF;
+  --color-lto-primary-ink: #DE6E27;
+  --color-lto-primary-line: #DE6E27;
+  --color-lto-primary-soft: #FFF0E2;
+  --color-lto-primary-strong: #C2571A;
+}
+
+.dark[data-palette="orange"],
+.dark [data-palette="orange"] {
+  --color-lto-primary-soft: #3A2B21;
+}
+
+/* lto-logo-avocado */
+[data-palette="avocado"] {
+  --color-lto-primary: #CBE9B2;
+  --color-lto-on-primary: #2F3B2A;
+  --color-lto-primary-ink: #5C7550;
+  --color-lto-primary-line: #859F78;
+  --color-lto-primary-soft: #EEF7E6;
+  --color-lto-primary-strong: #5C7550;
+}
+
+.dark[data-palette="avocado"],
+.dark [data-palette="avocado"] {
+  --color-lto-primary-ink: #B9DBA0;
+  --color-lto-primary-line: #859F78;
+  --color-lto-primary-soft: #23301F;
+  --color-lto-primary-strong: #B9DBA0;
+}
+
+/* lto-logo-mango */
+[data-palette="mango"] {
+  --color-lto-primary: #FFFAAE;
+  --color-lto-on-primary: #3A3200;
+  --color-lto-primary-ink: #7B6600;
+  --color-lto-primary-line: #A38C00;
+  --color-lto-primary-soft: #FFFDE0;
+  --color-lto-primary-strong: #7B6600;
+}
+
+.dark[data-palette="mango"],
+.dark [data-palette="mango"] {
+  --color-lto-primary-ink: #FFE95C;
+  --color-lto-primary-line: #FFF332;
+  --color-lto-primary-soft: #3A3614;
+  --color-lto-primary-strong: #FFE95C;
 }
 
 @layer base {

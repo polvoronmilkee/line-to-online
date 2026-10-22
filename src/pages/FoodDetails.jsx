@@ -94,7 +94,7 @@ export default function FoodDetails() {
           {status === 'error' && 'We couldn’t load this dish. Check your connection.'}
         </p>
         {status !== 'loading' && (
-          <button type="button" onClick={() => navigate(`/stall/${id}`)} className="rounded-xl bg-lto-orange px-5 py-2.5 text-sm font-semibold text-white">
+          <button type="button" onClick={() => navigate(`/stall/${id}`)} className="rounded-xl bg-lto-primary px-5 py-2.5 text-sm font-semibold text-lto-on-primary">
             Back to the stall
           </button>
         )}
@@ -119,7 +119,7 @@ export default function FoodDetails() {
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Back"
-            className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-orange shadow-md hover:bg-white"
+            className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-primary-ink shadow-md hover:bg-white"
           >
             <ChevronIcon direction="left" className="h-7 w-7" />
           </button>
@@ -128,9 +128,9 @@ export default function FoodDetails() {
             onClick={() => toggleFavorite(item.id)}
             aria-label={favorites.has(item.id) ? 'Remove from favorites' : 'Add to favorites'}
             aria-pressed={favorites.has(item.id)}
-            className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-orange shadow-md hover:bg-white"
+            className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-primary-ink shadow-md hover:bg-white"
           >
-            <StarIcon filled={favorites.has(item.id)} className={`h-7 w-7 ${favorites.has(item.id) ? 'text-yellow-400' : 'text-lto-orange'}`} />
+            <StarIcon filled={favorites.has(item.id)} className={`h-7 w-7 ${favorites.has(item.id) ? 'text-yellow-400' : 'text-lto-primary-ink'}`} />
           </button>
         </div>
 
@@ -138,7 +138,7 @@ export default function FoodDetails() {
           <span className="mx-auto mb-4 block h-1 w-12 rounded-full bg-neutral-200" />
 
           <h1 className="font-sans text-2xl leading-tight font-bold text-lto-black sm:text-3xl">{item.name}</h1>
-          <p className="mt-1 text-base font-semibold text-lto-orange">₱ {item.price.toFixed(2)}</p>
+          <p className="mt-1 text-base font-semibold text-lto-primary-ink">₱ {item.price.toFixed(2)}</p>
           <p className="text-xs text-neutral-500">
             {[item.category, `about ${item.prepMinutes} mins prep`].filter(Boolean).join(' • ')}
           </p>
@@ -184,7 +184,7 @@ export default function FoodDetails() {
                 placeholder="Add your request..."
                 rows={3}
                 maxLength={200}
-                className="w-full rounded-xl border border-lto-orange/60 px-3 py-2.5 text-sm text-lto-black placeholder:text-neutral-400 focus:ring-2 focus:ring-lto-orange/30 focus:outline-none"
+                className="w-full rounded-xl border border-lto-primary-line/60 px-3 py-2.5 text-sm text-lto-black placeholder:text-neutral-400 focus:ring-2 focus:ring-lto-primary-line/30 focus:outline-none"
               />
             </>
           )}
@@ -217,7 +217,7 @@ function StallLink({ stall }) {
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-bold text-lto-black sm:text-base">{stall.name}</span>
         <span className="block text-xs text-neutral-600">
-          <span className={`font-semibold ${stall.isOpen ? 'text-green-700' : 'text-lto-orange'}`}>{stall.isOpen ? 'Open now' : 'Closed'}</span>
+          <span className={`font-semibold ${stall.isOpen ? 'text-green-700' : 'text-lto-primary-ink'}`}>{stall.isOpen ? 'Open now' : 'Closed'}</span>
           {' • View stall'}
         </span>
       </span>
@@ -238,8 +238,10 @@ function Allergens({ item, matches }) {
           return (
             <li
               key={name}
-              className={`flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-white ${
-                hit ? 'bg-lto-red-warning ring-2 ring-lto-red-warning/30' : 'bg-lto-orange'
+              className={`flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
+                hit
+                  ? 'bg-lto-red-warning text-white ring-2 ring-lto-red-warning/30'
+                  : 'bg-lto-primary text-lto-on-primary'
               }`}
             >
               {hit && <WarningIcon className="h-3.5 w-3.5" />}
@@ -268,7 +270,7 @@ function SectionHeader({ title, hint }) {
 // dish is sold out or unavailable.
 function AddToCartBar({ item, orderable, quantity, onDecrease, onIncrease, onAdd, message }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 border-t border-neutral-200 bg-lto-peach/95 backdrop-blur">
+    <div className="fixed inset-x-0 bottom-0 border-t border-neutral-200 bg-lto-primary-soft/95 backdrop-blur">
       {message && (
         <div
           role={message.error ? 'alert' : 'status'}
@@ -278,7 +280,7 @@ function AddToCartBar({ item, orderable, quantity, onDecrease, onIncrease, onAdd
         >
           <span>{message.error ?? `Added ${message.added} to your cart.`}</span>
           {message.added && (
-            <Link to="/cart" className="font-semibold text-lto-orange underline">
+            <Link to="/cart" className="font-semibold text-lto-primary-ink underline">
               View cart
             </Link>
           )}
@@ -293,7 +295,7 @@ function AddToCartBar({ item, orderable, quantity, onDecrease, onIncrease, onAdd
           type="button"
           onClick={onAdd}
           disabled={!orderable}
-          className="flex-1 rounded-xl bg-lto-orange px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-lto-orange/90 disabled:cursor-not-allowed disabled:bg-neutral-400 lg:text-base"
+          className="flex-1 rounded-xl bg-lto-primary px-6 py-3 text-sm font-semibold text-lto-on-primary shadow-sm hover:bg-lto-primary/90 disabled:cursor-not-allowed disabled:bg-neutral-400 lg:text-base"
         >
           {orderable ? 'Add to Cart' : stockStatus(item) === 'sold-out' ? 'Sold out' : 'Unavailable'}
         </button>

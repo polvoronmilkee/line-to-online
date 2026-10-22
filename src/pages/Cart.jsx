@@ -37,7 +37,7 @@ export default function Cart() {
         {lines.length === 0 && (
           <p className="mt-16 text-center text-neutral-600">
             Your cart is empty.{' '}
-            <Link to="/home" className="font-semibold text-lto-orange underline">
+            <Link to="/home" className="font-semibold text-lto-primary-ink underline">
               Find something to eat
             </Link>
           </p>
@@ -50,12 +50,12 @@ export default function Cart() {
               {stallIds.length > 1 && <h2 className="mb-2 font-sans text-sm font-bold tracking-normal text-neutral-600">{stallLines[0].stallName}</h2>}
               <ul className="space-y-5">
                 {stallLines.map((line) => (
-                  <li key={line.key} className="relative rounded-3xl border-[1.5px] border-lto-orange bg-lto-cream p-4 pr-5 shadow-[0_8px_16px_-8px_rgba(0,0,0,0.15)]">
+                  <li key={line.key} className="relative rounded-3xl border-[1.5px] border-lto-primary-line bg-lto-cream p-4 pr-5 shadow-[0_8px_16px_-8px_rgba(0,0,0,0.15)]">
                     <button
                       type="button"
                       onClick={() => remove(line.key)}
                       aria-label={`Remove ${line.name}`}
-                      className="absolute -top-3 right-1 flex h-9 w-9 items-center justify-center rounded-full bg-lto-cream text-lto-orange hover:text-red-700"
+                      className="absolute -top-3 right-1 flex h-9 w-9 items-center justify-center rounded-full bg-lto-cream text-lto-primary-ink hover:text-red-700"
                     >
                       <TrashIcon className="h-6 w-6" />
                     </button>
@@ -72,7 +72,7 @@ export default function Cart() {
                           <StepButton label={`One less ${line.name}`} disabled={line.quantity <= 1} onClick={() => setQuantity(line.key, line.quantity - 1)}>
                             −
                           </StepButton>
-                          <span className="min-w-5 text-center text-lg font-semibold text-lto-orange">{line.quantity}</span>
+                          <span className="min-w-5 text-center text-lg font-semibold text-lto-primary-ink">{line.quantity}</span>
                           <StepButton label={`One more ${line.name}`} onClick={() => setQuantity(line.key, line.quantity + 1)} solid>
                             +
                           </StepButton>
@@ -91,7 +91,7 @@ export default function Cart() {
         <div className="fixed inset-x-0 bottom-[calc(5rem_+_max(1rem,env(safe-area-inset-bottom)))] border-t border-neutral-200 bg-lto-cream lg:bottom-0">
           <div className="mx-auto w-full max-w-2xl px-5 pt-5 pb-5 lg:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
             <div className="flex items-baseline justify-between">
-              <span className="font-display text-4xl tracking-wider text-lto-orange">TOTAL</span>
+              <span className="font-display text-4xl tracking-wider text-lto-primary-ink">TOTAL</span>
               <span className="text-2xl font-semibold text-neutral-600">{peso(total)}</span>
             </div>
             {stallIds.length > 1 && (
@@ -100,7 +100,7 @@ export default function Cart() {
             <button
               type="button"
               onClick={() => navigate(`/checkout/${stallIds[0]}`)}
-              className="mt-4 w-full rounded-2xl bg-lto-orange py-4 text-base font-bold text-white shadow-md hover:brightness-95"
+              className="mt-4 w-full rounded-2xl bg-lto-primary py-4 text-base font-bold text-lto-on-primary shadow-md hover:brightness-95"
             >
               Proceed to Payment
             </button>
@@ -120,7 +120,7 @@ function StepButton({ label, disabled, onClick, solid, children }) {
       disabled={disabled}
       aria-label={label}
       className={`flex h-7 w-7 items-center justify-center rounded-full text-lg leading-none font-bold disabled:opacity-40 ${
-        solid ? 'bg-lto-orange text-white' : 'bg-lto-peach text-lto-orange'
+        solid ? 'bg-lto-primary text-lto-on-primary' : 'bg-lto-primary-soft text-lto-primary-ink'
       }`}
     >
       {children}

@@ -9,15 +9,15 @@ export default function RadioOption({ label, surcharge, selected, onSelect }) {
       className="flex w-full items-center gap-3 py-2 text-left"
     >
       <span
-        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-lto-orange ${
-          selected ? 'bg-lto-orange' : 'bg-transparent'
+        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-lto-primary-line ${
+          selected ? 'bg-lto-primary-ink' : 'bg-transparent'
         }`}
       >
         {selected && <span className="h-2 w-2 rounded-full bg-white" />}
       </span>
       <span className="flex-1 text-sm font-medium text-lto-black lg:text-base">{label}</span>
       {surcharge !== undefined && (
-        <span className="text-sm font-semibold text-lto-orange lg:text-base">
+        <span className="text-sm font-semibold text-lto-primary-ink lg:text-base">
           + ₱ {surcharge.toFixed(2)}
         </span>
       )}

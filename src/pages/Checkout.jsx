@@ -71,7 +71,7 @@ export default function Checkout() {
       <PlainPage title="Choose Payment Method" backTo="/cart">
         <p className="mt-16 px-5 text-center text-neutral-600">
           Nothing from this stall is in your cart.{' '}
-          <Link to="/cart" className="font-semibold text-lto-orange underline">
+          <Link to="/cart" className="font-semibold text-lto-primary-ink underline">
             Back to cart
           </Link>
         </p>
@@ -144,7 +144,7 @@ export default function Checkout() {
                 }}
                 aria-pressed={diningPref === value}
                 className={`rounded-xl border-[1.5px] py-2.5 text-sm font-bold ${
-                  diningPref === value ? 'border-lto-orange bg-lto-orange text-white' : 'border-lto-orange/60 text-lto-orange'
+                  diningPref === value ? 'border-lto-primary-line bg-lto-primary text-lto-on-primary' : 'border-lto-primary-line/60 text-lto-primary-ink'
                 }`}
               >
                 {label}
@@ -158,7 +158,7 @@ export default function Checkout() {
               <select
                 value={chosenTime}
                 onChange={(e) => setPickupAt(e.target.value)}
-                className="rounded-xl border-[1.5px] border-lto-orange/60 bg-lto-surface px-3 py-2 text-sm font-semibold text-lto-orange"
+                className="rounded-xl border-[1.5px] border-lto-primary-line/60 bg-lto-surface px-3 py-2 text-sm font-semibold text-lto-primary-ink"
               >
                 {times.map((t, index) => (
                   <option key={t.toISOString()} value={t.toISOString()}>
@@ -203,7 +203,7 @@ function PayButton({ onClick, disabled, children }) {
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="w-full rounded-2xl border-[1.5px] border-lto-orange py-4 text-base font-bold tracking-wide text-lto-orange uppercase hover:bg-lto-peach disabled:border-neutral-300 disabled:text-neutral-400"
+      className="w-full rounded-2xl border-[1.5px] border-lto-primary-line py-4 text-base font-bold tracking-wide text-lto-primary-ink uppercase hover:bg-lto-primary-soft disabled:border-neutral-300 disabled:text-neutral-400"
     >
       {children}
     </button>

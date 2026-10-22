@@ -136,7 +136,7 @@ function CategoryChip({ selected, onClick, children }) {
       onClick={onClick}
       aria-pressed={selected}
       className={`h-9 shrink-0 rounded-full border-[1.5px] px-4 text-sm font-medium transition ${
-        selected ? 'border-lto-orange bg-lto-orange text-white' : 'border-lto-orange/50 bg-lto-surface text-lto-orange'
+        selected ? 'border-lto-primary-line bg-lto-primary text-lto-on-primary' : 'border-lto-primary-line/50 bg-lto-surface text-lto-primary-ink'
       }`}
     >
       {children}
@@ -159,14 +159,14 @@ function ShopInfo({ shop, isFavorite, onToggleFavorite }) {
           onClick={onToggleFavorite}
           aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
           aria-pressed={isFavorite}
-          className="ml-auto flex h-9 w-9 items-center justify-center rounded-full hover:bg-lto-peach"
+          className="ml-auto flex h-9 w-9 items-center justify-center rounded-full hover:bg-lto-primary-soft"
         >
-          <StarIcon filled={isFavorite} className={`h-7 w-7 ${isFavorite ? 'text-yellow-400' : 'text-lto-orange'}`} />
+          <StarIcon filled={isFavorite} className={`h-7 w-7 ${isFavorite ? 'text-yellow-400' : 'text-lto-primary-ink'}`} />
         </button>
       </div>
 
       <p className="mt-1 text-xs text-neutral-600 sm:text-sm lg:text-base">
-        <span className={`font-semibold ${shop.isOpen ? 'text-green-700' : 'text-lto-orange'}`}>
+        <span className={`font-semibold ${shop.isOpen ? 'text-green-700' : 'text-lto-primary-ink'}`}>
           {shop.isOpen ? 'Open now' : 'Closed'}
         </span>
         {shop.prepMinutes && ` • about ${shop.prepMinutes} mins prep`}

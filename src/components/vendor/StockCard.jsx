@@ -4,7 +4,7 @@ import { categoryName, statusLabels, stockStatus } from './stock.js'
 import { useVendor } from '../../hooks/useVendor.js'
 
 const statusText = {
-  available: 'text-lto-orange',
+  available: 'text-lto-primary-ink',
   low: 'text-lto-red-warning',
   unavailable: 'text-red-600',
 }
@@ -19,7 +19,7 @@ export default function StockCard({ item, stock, onStockChange, onAction, saving
   return (
     <article
       className={`flex gap-3 rounded-xl border-[1.5px] p-3 shadow-sm sm:gap-4 sm:p-4 ${
-        highlight ? 'border-lto-red-warning/60 bg-lto-peach' : status === 'unavailable' ? 'border-neutral-300 bg-lto-peach/60' : 'border-neutral-300 bg-lto-surface'
+        highlight ? 'border-lto-red-warning/60 bg-lto-primary-soft' : status === 'unavailable' ? 'border-neutral-300 bg-lto-primary-soft/60' : 'border-neutral-300 bg-lto-surface'
       }`}
     >
       <Link to={`/vendor/menu/${item.id}`} className="self-start">
@@ -42,8 +42,8 @@ export default function StockCard({ item, stock, onStockChange, onAction, saving
               min="0"
               value={stock}
               onChange={(event) => onStockChange(Math.max(0, Number.parseInt(event.target.value, 10) || 0))}
-              className={`mt-0.5 w-full rounded-lg border-[1.5px] bg-lto-surface px-3 py-1.5 text-neutral-600 focus:border-lto-orange focus:outline-none ${
-                isDirty ? 'border-lto-orange' : 'border-neutral-400'
+              className={`mt-0.5 w-full rounded-lg border-[1.5px] bg-lto-surface px-3 py-1.5 text-neutral-600 focus:border-lto-primary-line focus:outline-none ${
+                isDirty ? 'border-lto-primary-line' : 'border-neutral-400'
               }`}
             />
           </label>
@@ -54,7 +54,7 @@ export default function StockCard({ item, stock, onStockChange, onAction, saving
               type="button"
               onClick={onAction}
               disabled={!isDirty || saving}
-              className="mt-0.5 rounded-lg bg-lto-orange px-3 py-2 text-xs font-bold tracking-wide text-white uppercase shadow-sm hover:brightness-95 disabled:bg-neutral-500"
+              className="mt-0.5 rounded-lg bg-lto-primary px-3 py-2 text-xs font-bold tracking-wide text-lto-on-primary uppercase shadow-sm hover:brightness-95 disabled:bg-neutral-500"
             >
               {saving ? 'Saving…' : actionLabel}
             </button>

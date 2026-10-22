@@ -13,21 +13,21 @@ export default function NutritionFacts() {
   return (
     <div className="min-h-dvh bg-lto-cream">
       <div className="mx-auto w-full max-w-2xl pb-10">
-        <div className="bg-lto-peach pt-[max(1rem,env(safe-area-inset-top))] pb-10">
+        <div className="bg-lto-primary-soft pt-[max(1rem,env(safe-area-inset-top))] pb-10">
           <div className="px-4 pt-2">
             <button
               type="button"
               onClick={() => navigate(-1)}
               aria-label="Back"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-lto-orange hover:bg-white/60"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-lto-primary-ink hover:bg-white/60"
             >
               <ChevronIcon direction="left" className="h-7 w-7" />
             </button>
           </div>
 
           <div className="mt-2 flex items-center gap-3 px-5">
-            <InfoIcon className="h-10 w-10 shrink-0 text-lto-orange" />
-            <h1 className="font-display text-2xl leading-tight uppercase tracking-wider text-lto-orange sm:text-3xl">
+            <InfoIcon className="h-10 w-10 shrink-0 text-lto-primary-ink" />
+            <h1 className="font-display text-2xl leading-tight uppercase tracking-wider text-lto-primary-ink sm:text-3xl">
               {item.name}
             </h1>
           </div>

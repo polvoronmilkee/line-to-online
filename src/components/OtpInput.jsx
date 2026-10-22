@@ -55,7 +55,7 @@ export default function OtpInput({ length, value, onChange, disabled }) {
           autoComplete={i === 0 ? 'one-time-code' : 'off'}
           aria-label={`Digit ${i + 1}`}
           disabled={disabled}
-          className="aspect-square w-full min-w-0 max-w-12 rounded-lg border-[1.5px] border-lto-orange/50 bg-transparent text-center font-display text-xl text-lto-orange transition focus:border-lto-orange focus:outline-none focus:ring-2 focus:ring-lto-orange/20 disabled:opacity-60 sm:rounded-xl sm:text-2xl"
+          className="aspect-square w-full min-w-0 max-w-12 rounded-lg border-[1.5px] border-lto-primary-line/50 bg-transparent text-center font-display text-xl text-lto-primary-ink transition focus:border-lto-primary-line focus:outline-none focus:ring-2 focus:ring-lto-primary-line/20 disabled:opacity-60 sm:rounded-xl sm:text-2xl"
         />
       ))}
     </div>

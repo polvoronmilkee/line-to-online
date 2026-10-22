@@ -73,7 +73,7 @@ function ArrowButton({ direction, onClick }) {
       type="button"
       onClick={onClick}
       aria-label={direction === 'left' ? 'Previous slide' : 'Next slide'}
-      className={`absolute top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-lto-surface text-lto-orange shadow-md hover:bg-lto-peach lg:flex ${side}`}
+      className={`absolute top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-lto-surface text-lto-primary-ink shadow-md hover:bg-lto-primary-soft lg:flex ${side}`}
     >
       <ChevronIcon direction={direction} className="h-5 w-5" />
     </button>

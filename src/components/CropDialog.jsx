@@ -53,7 +53,7 @@ export default function CropDialog({ job, onCancel, onDone }) {
               step={0.01}
               value={zoom}
               onChange={(event) => setZoom(Number(event.target.value))}
-              className="flex-1 accent-lto-orange"
+              className="flex-1 accent-lto-primary-ink"
             />
           </label>
           <p className="mt-1 text-xs text-neutral-500">Drag to move the photo. Pinch or use the slider to zoom.</p>
@@ -74,7 +74,7 @@ export default function CropDialog({ job, onCancel, onDone }) {
               type="button"
               onClick={handleDone}
               disabled={!area || status === 'working'}
-              className="flex-1 rounded-xl bg-lto-orange px-4 py-2.5 text-sm font-semibold text-white hover:brightness-95 disabled:opacity-60"
+              className="flex-1 rounded-xl bg-lto-primary px-4 py-2.5 text-sm font-semibold text-lto-on-primary hover:brightness-95 disabled:opacity-60"
             >
               {status === 'working' ? 'Cropping…' : 'Use Photo'}
             </button>

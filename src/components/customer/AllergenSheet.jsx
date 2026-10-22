@@ -46,7 +46,7 @@ function SheetBody({ options, initial, onClose, onSave }) {
         onClick={(event) => event.stopPropagation()}
         className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-lto-cream px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-3xl"
       >
-        <h2 id="allergen-sheet-title" className="font-sans text-2xl font-bold text-lto-orange">
+        <h2 id="allergen-sheet-title" className="font-sans text-2xl font-bold text-lto-primary-ink">
           Your Allergens
         </h2>
         <p className="mt-1 mb-4 text-sm text-neutral-600">
@@ -65,8 +65,8 @@ function SheetBody({ options, initial, onClose, onSave }) {
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggle(id)}
-                    className={`rounded-full border-[1.5px] border-lto-orange px-4 py-2 text-sm font-semibold transition ${
-                      on ? 'bg-lto-orange text-white' : 'bg-transparent text-lto-orange hover:bg-lto-orange/10'
+                    className={`rounded-full border-[1.5px] border-lto-primary-line px-4 py-2 text-sm font-semibold transition ${
+                      on ? 'bg-lto-primary text-lto-on-primary' : 'bg-transparent text-lto-primary-ink hover:bg-lto-primary-soft'
                     }`}
                   >
                     {name}
@@ -87,7 +87,7 @@ function SheetBody({ options, initial, onClose, onSave }) {
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-xl border-[1.5px] border-lto-orange px-4 py-3 text-base font-bold text-lto-orange hover:bg-lto-orange/10"
+            className="flex-1 rounded-xl border-[1.5px] border-lto-primary-line px-4 py-3 text-base font-bold text-lto-primary-ink hover:bg-lto-primary-soft"
           >
             Cancel
           </button>
@@ -95,7 +95,7 @@ function SheetBody({ options, initial, onClose, onSave }) {
             type="button"
             onClick={handleSave}
             disabled={saving || options.length === 0}
-            className="flex-1 rounded-xl bg-lto-orange px-4 py-3 text-base font-bold text-white shadow-sm hover:brightness-95 disabled:opacity-60"
+            className="flex-1 rounded-xl bg-lto-primary px-4 py-3 text-base font-bold text-lto-on-primary shadow-sm hover:brightness-95 disabled:opacity-60"
           >
             {saving ? 'Saving…' : 'Save'}
           </button>

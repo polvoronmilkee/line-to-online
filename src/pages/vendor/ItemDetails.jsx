@@ -87,7 +87,7 @@ export default function ItemDetails() {
             <Link
               to={`/vendor/menu/${item.id}`}
               aria-label="Back"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-lto-cream/80 text-lto-orange hover:bg-lto-surface"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-lto-cream/80 text-lto-primary-ink hover:bg-lto-surface"
             >
               <ChevronIcon direction="left" className="h-6 w-6" />
             </Link>
@@ -96,7 +96,7 @@ export default function ItemDetails() {
               onClick={() => setShowInfo((open) => !open)}
               aria-label="About allergens"
               aria-expanded={showInfo}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-lto-cream/80 text-lto-orange hover:bg-lto-surface"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-lto-cream/80 text-lto-primary-ink hover:bg-lto-surface"
             >
               <InfoIcon className="h-7 w-7" />
             </button>
@@ -127,7 +127,7 @@ export default function ItemDetails() {
             value={ingredients}
             onChange={(event) => setIngredients(event.target.value)}
             placeholder="e.g. Chicken, Egg, Flour, Soy sauce, Garlic"
-            className="mt-1 w-full resize-y rounded-xl border-[1.5px] border-neutral-200 bg-transparent px-3 py-2 text-base text-lto-black focus:border-lto-orange focus:outline-none"
+            className="mt-1 w-full resize-y rounded-xl border-[1.5px] border-neutral-200 bg-transparent px-3 py-2 text-base text-lto-black focus:border-lto-primary-line focus:outline-none"
           />
 
           <fieldset className="mt-4">
@@ -137,7 +137,7 @@ export default function ItemDetails() {
                 type="button"
                 onClick={detect}
                 disabled={!ingredients.trim()}
-                className="text-xs font-semibold text-lto-orange underline disabled:text-neutral-400 disabled:no-underline"
+                className="text-xs font-semibold text-lto-primary-ink underline disabled:text-neutral-400 disabled:no-underline"
               >
                 Detect from ingredients
               </button>
@@ -153,8 +153,8 @@ export default function ItemDetails() {
                     aria-pressed={isFlagged}
                     className={`rounded-lg border-[1.5px] px-4 py-1.5 text-sm font-semibold transition ${
                       isFlagged
-                        ? 'border-lto-orange bg-lto-orange text-white'
-                        : 'border-neutral-300 bg-lto-surface text-neutral-500 hover:border-lto-orange'
+                        ? 'border-lto-primary-line bg-lto-primary text-lto-on-primary'
+                        : 'border-neutral-300 bg-lto-surface text-neutral-500 hover:border-lto-primary-line'
                     }`}
                   >
                     {name}
@@ -171,7 +171,7 @@ export default function ItemDetails() {
               onChange={(event) => markAllergenFree(event.target.checked)}
               className="peer sr-only"
             />
-            <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-lto-orange text-white peer-checked:bg-lto-orange peer-focus-visible:ring-2 peer-focus-visible:ring-lto-orange/40">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-lto-primary-line text-transparent peer-checked:bg-lto-primary peer-checked:text-lto-on-primary peer-focus-visible:ring-2 peer-focus-visible:ring-lto-primary-line/40">
               <CheckIcon className="h-3 w-3" />
             </span>
             This item is allergen-free
@@ -186,7 +186,7 @@ export default function ItemDetails() {
           <div className="mt-8 flex gap-3">
             <Link
               to={`/vendor/menu/${item.id}`}
-              className="flex-1 rounded-full border-[1.5px] border-lto-orange px-4 py-3 text-center text-lg font-semibold text-lto-orange hover:bg-lto-peach"
+              className="flex-1 rounded-full border-[1.5px] border-lto-primary-line px-4 py-3 text-center text-lg font-semibold text-lto-primary-ink hover:bg-lto-primary-soft"
             >
               Cancel
             </Link>
@@ -194,7 +194,7 @@ export default function ItemDetails() {
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="flex-[1.5] rounded-full bg-lto-orange px-4 py-3 text-lg font-bold text-white uppercase shadow-md hover:brightness-95 disabled:opacity-60"
+              className="flex-[1.5] rounded-full bg-lto-primary px-4 py-3 text-lg font-bold text-lto-on-primary uppercase shadow-md hover:brightness-95 disabled:opacity-60"
             >
               {saving ? 'Saving…' : 'Save Changes'}
             </button>

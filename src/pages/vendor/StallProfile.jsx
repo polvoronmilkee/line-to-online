@@ -77,7 +77,7 @@ export default function StallProfilePage() {
         <button
           type="button"
           onClick={() => { setStatus("loading"); load(); }}
-          className="h-11 rounded-xl bg-[#C2571A] px-5 text-sm font-medium text-white"
+          className="h-11 rounded-xl bg-lto-primary px-5 text-sm font-medium text-lto-on-primary"
         >
           Try again
         </button>

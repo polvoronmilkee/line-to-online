@@ -11,7 +11,7 @@ export default function Notifications() {
   return (
     <PlainPage>
       <div className="mx-auto w-full max-w-2xl px-5 pb-40">
-        <h1 className="mt-4 flex items-center gap-4 text-5xl text-lto-orange uppercase">
+        <h1 className="mt-4 flex items-center gap-4 text-5xl text-lto-primary-ink uppercase">
           <BellIcon className="h-14 w-14 shrink-0" />
           Notification
         </h1>

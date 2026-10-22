@@ -58,7 +58,7 @@ export default function Overview() {
                 to={to}
                 className="flex items-center gap-4 rounded-2xl bg-lto-surface p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-lto-peach text-lto-orange">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-lto-primary-soft text-lto-primary-ink">
                   <Icon className="h-6 w-6" />
                 </span>
                 <span className="min-w-0">

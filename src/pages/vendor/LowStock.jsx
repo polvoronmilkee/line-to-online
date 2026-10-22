@@ -72,7 +72,7 @@ export default function LowStock() {
       <div className="mt-6 lg:mt-10 lg:flex lg:justify-end">
         <Link
           to="/vendor/inventory"
-          className="block rounded-2xl bg-lto-orange px-6 py-4 text-center font-bold tracking-wide text-white uppercase shadow-lg hover:brightness-95 lg:px-12"
+          className="block rounded-2xl bg-lto-primary px-6 py-4 text-center font-bold tracking-wide text-lto-on-primary uppercase shadow-lg hover:brightness-95 lg:px-12"
         >
           Manage Inventory
         </Link>

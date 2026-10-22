@@ -73,11 +73,11 @@ export default function Profile() {
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Back"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-lto-orange hover:bg-lto-orange/10"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-lto-primary-ink hover:bg-lto-primary-soft"
           >
             <ChevronIcon direction="left" className="h-7 w-7" />
           </button>
-          <h1 className="text-4xl text-lto-orange uppercase">Profile</h1>
+          <h1 className="text-4xl text-lto-primary-ink uppercase">Profile</h1>
         </div>
 
         <section className="mt-6 flex items-center gap-5">
@@ -97,7 +97,7 @@ export default function Profile() {
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
-          className="mt-7 h-11 w-full rounded-[20px] bg-linear-to-r from-lto-orange via-lto-cream to-lto-orange font-sans font-bold text-lto-orange shadow-md"
+          className="mt-7 h-11 w-full rounded-[20px] bg-linear-to-r from-lto-primary via-lto-cream to-lto-primary font-sans font-bold text-lto-primary-ink shadow-md"
         >
           Allergens{allergens.length > 0 && ` (${allergens.length})`}
         </button>
@@ -108,7 +108,7 @@ export default function Profile() {
               <button
                 type="button"
                 onClick={() => to && navigate(to)}
-                className="h-[60px] w-full rounded-[20px] border border-lto-orange bg-white/40 font-sans font-bold text-lto-orange shadow-md hover:bg-lto-orange/5"
+                className="h-[60px] w-full rounded-[20px] border border-lto-primary-line bg-white/40 font-sans font-bold text-lto-primary-ink shadow-md hover:bg-lto-primary-soft"
               >
                 {label}
               </button>
@@ -120,7 +120,7 @@ export default function Profile() {
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="mt-8 h-[60px] w-full rounded-[20px] bg-lto-orange font-sans text-lg font-bold text-white shadow-lg hover:brightness-95 disabled:opacity-60"
+          className="mt-8 h-[60px] w-full rounded-[20px] bg-lto-primary font-sans text-lg font-bold text-lto-on-primary shadow-lg hover:brightness-95 disabled:opacity-60"
         >
           {loggingOut ? 'Logging out…' : 'Log out'}
         </button>

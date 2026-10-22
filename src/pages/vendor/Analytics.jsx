@@ -39,7 +39,7 @@ export default function Analytics() {
       <VendorPage title="Analytics">
         <p className="rounded-2xl border-[1.5px] border-dashed border-neutral-300 p-10 text-center text-sm text-neutral-500">
           Add items to your menu to see insights here.{' '}
-          <Link to="/vendor/menu/new" className="font-semibold text-lto-orange underline">
+          <Link to="/vendor/menu/new" className="font-semibold text-lto-primary-ink underline">
             Add an item
           </Link>
         </p>
@@ -77,7 +77,7 @@ export default function Analytics() {
                 const status = stockStatus(item)
                 return (
                   <li key={item.id}>
-                    <Link to={`/vendor/menu/${item.id}`} className="flex items-center gap-3 rounded-xl p-1 hover:bg-lto-peach">
+                    <Link to={`/vendor/menu/${item.id}`} className="flex items-center gap-3 rounded-xl p-1 hover:bg-lto-primary-soft">
                       <ItemThumb item={item} className="h-14 w-14" />
                       <span className="min-w-0">
                         <span className="block truncate font-bold text-lto-black">{item.name}</span>
@@ -97,7 +97,7 @@ export default function Analytics() {
         </Card>
 
         <p className="flex items-center gap-3 rounded-2xl bg-lto-surface p-4 text-sm text-neutral-500 shadow-sm lg:col-span-3">
-          <ChartIcon className="h-6 w-6 shrink-0 text-lto-orange" />
+          <ChartIcon className="h-6 w-6 shrink-0 text-lto-primary-ink" />
           Sales, wait times and best sellers will show here once customer orders are recorded.
         </p>
       </div>
@@ -144,7 +144,7 @@ function CategoryChart({ rows }) {
               className="relative h-5 rounded bg-neutral-100 focus:outline-none"
             >
               <span
-                className={`absolute inset-y-0 left-0 rounded ${hovered === null || hovered === row.name ? 'bg-lto-orange' : 'bg-lto-orange/40'}`}
+                className={`absolute inset-y-0 left-0 rounded ${hovered === null || hovered === row.name ? 'bg-lto-primary-line' : 'bg-lto-primary-line/40'}`}
                 style={{ width: `${(row.units / max) * 100}%` }}
               />
               {hovered === row.name && (

@@ -4,7 +4,7 @@ import BottomNav from './BottomNav.jsx'
 import CustomerHeader, { container } from './CustomerHeader.jsx'
 import { useCustomerNav } from './useCustomerNav.js'
 
-// Frame for the customer pages: orange header, content, and the phone
+// Frame for the customer pages: primary header, content, and the phone
 // bottom bar. `header` goes under the header row (like the home carousel).
 export default function CustomerPage({ active = 'home', header, children }) {
   const navigate = useNavigate()
@@ -45,7 +45,7 @@ export function PageMessage({ children, onRetry }) {
         <button
           type="button"
           onClick={onRetry}
-          className="rounded-xl bg-lto-orange px-5 py-2.5 text-sm font-semibold text-white"
+          className="rounded-xl bg-lto-primary px-5 py-2.5 text-sm font-semibold text-lto-on-primary"
         >
           Try again
         </button>

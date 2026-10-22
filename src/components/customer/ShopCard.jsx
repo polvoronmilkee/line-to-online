@@ -10,7 +10,7 @@ export default function ShopCard({ shop, isFavorite, onToggleFavorite, onSelect 
   return (
     <div
       className={`relative overflow-hidden rounded-2xl border-[1.5px] bg-lto-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
-        shop.isOpen ? 'border-lto-navy' : 'border-lto-orange'
+        shop.isOpen ? 'border-lto-navy' : 'border-lto-primary-line'
       }`}
     >
       <button type="button" onClick={() => onSelect(shop)} className="block w-full text-left">
@@ -27,7 +27,7 @@ export default function ShopCard({ shop, isFavorite, onToggleFavorite, onSelect 
             <span className="line-clamp-2 text-sm leading-tight font-bold break-words text-lto-black lg:text-base">{shop.name}</span>
             <span
               className={`mt-0.5 shrink-0 text-[0.6rem] font-medium tracking-wide uppercase lg:text-[0.65rem] ${
-                shop.isOpen ? 'text-neutral-500' : 'text-lto-orange'
+                shop.isOpen ? 'text-neutral-500' : 'text-lto-primary-ink'
               }`}
             >
               {shop.isOpen ? 'Open' : 'Closed'}
@@ -49,7 +49,7 @@ export default function ShopCard({ shop, isFavorite, onToggleFavorite, onSelect 
         >
           <StarIcon
             filled={isFavorite}
-            className={`h-6 w-6 drop-shadow ${isFavorite ? 'text-yellow-400' : 'text-lto-orange'}`}
+            className={`h-6 w-6 drop-shadow ${isFavorite ? 'text-yellow-400' : 'text-lto-primary-ink'}`}
           />
         </button>
       )}
