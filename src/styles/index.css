@@ -146,6 +146,42 @@
   --color-lto-primary-strong: #FFE95C;
 }
 
+/* lto-logo-strawberry */
+[data-palette="strawberry"] {
+  --color-lto-primary: #FF8484;
+  --color-lto-on-primary: #3B1D1D;
+  --color-lto-primary-ink: #9B4444;
+  --color-lto-primary-line: #B16363;
+  --color-lto-primary-soft: #FFE9E9;
+  --color-lto-primary-strong: #9B4444;
+}
+
+.dark[data-palette="strawberry"],
+.dark [data-palette="strawberry"] {
+  --color-lto-primary-ink: #FFB3B3;
+  --color-lto-primary-line: #FF8484;
+  --color-lto-primary-soft: #3A1F1F;
+  --color-lto-primary-strong: #FFB3B3;
+}
+
+/* lto-logo-blueberry */
+[data-palette="blueberry"] {
+  --color-lto-primary: #AACBF1;
+  --color-lto-on-primary: #1E2A3A;
+  --color-lto-primary-ink: #3F6799;
+  --color-lto-primary-line: #80A7DC;
+  --color-lto-primary-soft: #EDF5FE;
+  --color-lto-primary-strong: #3F6799;
+}
+
+.dark[data-palette="blueberry"],
+.dark [data-palette="blueberry"] {
+  --color-lto-primary-ink: #B9D4F5;
+  --color-lto-primary-line: #80A7DC;
+  --color-lto-primary-soft: #1E2A3A;
+  --color-lto-primary-strong: #B9D4F5;
+}
+
 @layer base {
   body {
     @apply font-sans bg-lto-cream;

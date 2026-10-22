@@ -10,6 +10,8 @@ const OPTIONS = [
   { id: 'dark', label: 'Dark Mode', Icon: Moon },
   { id: 'avocado', label: 'Avocado', Icon: Palette, swatch: PALETTES.avocado },
   { id: 'mango', label: 'Mango', Icon: Palette, swatch: PALETTES.mango },
+  { id: 'strawberry', label: 'Strawberry', Icon: Palette, swatch: PALETTES.strawberry },
+  { id: 'blueberry', label: 'Blueberry', Icon: Palette, swatch: PALETTES.blueberry },
   { id: 'system', label: 'System Default', Icon: Settings, hint: 'Automatically adjusts the theme based on your device' },
 ]
 
