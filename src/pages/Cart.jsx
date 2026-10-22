@@ -4,6 +4,7 @@ import PlainPage from '../components/customer/PlainPage.jsx'
 import { useCart } from '../components/customer/cartContext.js'
 import { TrashIcon } from '../components/vendor/Icons.jsx'
 import { peso } from '../services/orderService.js'
+import CustomerPage from '../components/customer/CustomerPage.jsx'
 
 // "Your Cart", as in the client's cart screen. Items from more than one
 // stall are paid for one stall at a time, since each stall prepares and
@@ -16,6 +17,7 @@ export default function Cart() {
   const total = lines.reduce((sum, line) => sum + line.price * line.quantity, 0)
 
   return (
+    <CustomerPage active="cart">
     <PlainPage
       title="Your Cart"
       backTo="/home"
@@ -106,6 +108,7 @@ export default function Cart() {
         </div>
       )}
     </PlainPage>
+    </CustomerPage>
   )
 }
 

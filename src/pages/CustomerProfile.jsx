@@ -9,6 +9,7 @@ import { ChevronIcon, UserIcon } from '../components/customer/Icons.jsx'
 import { useSession } from '../hooks/useSession.js'
 import { getProfile, signOut } from '../services/authService.js'
 import { listAllergens } from '../services/customerService.js'
+import CustomerPage from '../components/customer/CustomerPage.jsx'
 
 // `to` is left out for sections that don't have a page yet.
 const MENU = [
@@ -64,6 +65,7 @@ export default function Profile() {
   const role = profile?.role ? profile.role[0].toUpperCase() + profile.role.slice(1) : 'Student'
 
   return (
+    <CustomerPage active="profile">
     <div className="min-h-dvh bg-lto-cream">
       <main className="mx-auto w-full max-w-2xl px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-32">
         <div className="flex items-center gap-3">
@@ -128,5 +130,6 @@ export default function Profile() {
 
       <AllergenSheet open={sheetOpen} options={options} initial={allergens.map((a) => a.id)} onClose={closeSheet} onSave={handleSave} />
     </div>
+    </CustomerPage>
   )
 }
