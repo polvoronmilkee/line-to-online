@@ -63,7 +63,7 @@ export default function NotificationList() {
                       {!n.isRead && <span className="sr-only"> (unread)</span>}
                     </span>
                     {n.body && <span className="block text-sm text-neutral-600">{n.body}</span>}
-                    <span className="mt-0.5 block font-serif text-xs text-neutral-500 sm:text-base">{notificationMeta(n)}</span>
+                    <span className="mt-0.5 block text-xs text-neutral-500 sm:text-sm">{notificationMeta(n)}</span>
                   </span>
                 </button>
               </li>
