@@ -1,12 +1,13 @@
 import { stockStatus } from '../../services/customerService.js'
 import FoodImage from './FoodImage.jsx'
-import { StarIcon } from './Icons.jsx'
+import { StarIcon, WarningIcon } from './Icons.jsx'
 import StockLabel from './StockLabel.jsx'
 
 // Menu item card: photo, name, price, description and stock. Sold-out and
-// unavailable dishes are grayed out with a badge. showStall adds the stall
-// name, for results that mix stalls (search, categories). The star saves the
-// dish when onToggleFavorite is given.
+// unavailable dishes are grayed out with a badge, and dishes with allergens
+// get a red flag on the photo. showStall adds the stall name, for results
+// that mix stalls (search, categories). The star saves the dish when
+// onToggleFavorite is given.
 export default function FoodCard({ item, onSelect, showStall = false, isFavorite = false, onToggleFavorite }) {
   const status = stockStatus(item)
   const blocked = status === 'sold-out' || status === 'unavailable'
@@ -20,6 +21,16 @@ export default function FoodCard({ item, onSelect, showStall = false, isFavorite
       >
         <span className="relative block w-full">
           <FoodImage src={item.imageUrl} className="aspect-[4/3]" />
+          {item.allergens?.length > 0 && (
+            <span
+              title={item.allergens.join(', ')}
+              className="absolute bottom-1.5 left-1.5 flex max-w-[calc(100%-0.75rem)] items-center gap-1 rounded-full bg-lto-red-warning px-2 py-0.5 text-[0.6rem] font-semibold text-white shadow-sm lg:text-xs"
+            >
+              <WarningIcon className="h-3 w-3 shrink-0 lg:h-3.5 lg:w-3.5" />
+              <span className="truncate">Contains allergens</span>
+              <span className="sr-only">: {item.allergens.join(', ')}</span>
+            </span>
+          )}
           {blocked && (
             <span className="absolute inset-0 flex items-center justify-center">
               <span className="rounded-full bg-black/80 px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">

@@ -9,7 +9,7 @@ import { supabase } from '../utils/supabaseClient.js'
 const STALL_FIELDS =
   'id, name, description, logo_url, banner_url, layout_theme, is_open_now, avg_prep_minutes, top_category, rating_avg, rating_count'
 
-const ITEM_FIELDS = 'user_id, menu_item_id, created_at, menu_item:menu_items(id, stall_id, name, description, price, image_url, prep_time_minutes, stock_qty, low_stock_threshold, is_available, allergen_free, stall:stalls(name))'
+const ITEM_FIELDS = 'user_id, menu_item_id, created_at, menu_item:menu_items(id, stall_id, name, description, price, image_url, prep_time_minutes, stock_qty, low_stock_threshold, is_available, allergen_free, stall:stalls(name), allergens:menu_item_allergens(allergen:allergens(name)))'
 
 function check({ data, error }) {
   if (error) throw error
@@ -139,6 +139,7 @@ function toFavoriteMenuItem(row) {
       lowStockThreshold: item.low_stock_threshold,
       isAvailable: item.is_available,
       allergenFree: item.allergen_free,
+      allergens: (item.allergens ?? []).map((entry) => entry.allergen.name).sort(),
     },
   }
 }

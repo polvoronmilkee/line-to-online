@@ -104,25 +104,25 @@ export default function OrderTracking() {
           )}
 
           <section className="px-8 pt-6 text-lto-ink">
-            <h2 className="font-sans text-xl font-medium tracking-wide">Items</h2>
+            <h2 className="font-sans text-lg font-bold tracking-normal text-lto-black">Items</h2>
             <ul className="mt-4 space-y-4">
               {order.items.map((item) => (
                 <li key={item.id} className="grid grid-cols-[1fr_auto_auto] items-start gap-4">
-                  <span className="font-serif text-lg leading-tight">
+                  <span className="min-w-0 leading-tight font-semibold text-lto-black">
                     {item.name}
-                    <span className="block font-sans text-xs text-neutral-500">
+                    <span className="mt-0.5 block text-xs font-normal text-neutral-500">
                       {item.cutlery ? 'With utensils' : 'No utensils'}
                       {item.note && ` • “${item.note}”`}
                     </span>
                   </span>
-                  <span className="font-serif">{item.quantity}x</span>
-                  <span className="w-20 text-right text-lg font-semibold">{peso(item.price * item.quantity).replace('.00', '')}</span>
+                  <span className="font-semibold">{item.quantity}x</span>
+                  <span className="w-20 text-right text-lg font-semibold text-lto-primary-ink">{peso(item.price * item.quantity).replace('.00', '')}</span>
                 </li>
               ))}
             </ul>
             <div className="mt-5 flex justify-between border-t-2 border-neutral-300 pt-5 text-xl font-semibold">
               <span>Total</span>
-              <span>{peso(order.total).replace('.00', '')}</span>
+              <span className="text-lto-primary-ink">{peso(order.total).replace('.00', '')}</span>
             </div>
             <p className="mt-1 text-xs text-neutral-500">{order.diningPref === 'dine_in' ? 'Dine in' : 'Take out'}</p>
           </section>
@@ -139,11 +139,15 @@ export default function OrderTracking() {
               You rated this order {order.review.rating}/5{order.review.comment && `: “${order.review.comment}”`}
             </p>
           )}
-          <p className="mt-8 text-center">
-            <Link to="/orders" className="text-sm font-semibold text-lto-ink underline underline-offset-4">
-              My orders
+          {/* Sits right under Cancel Order when that shows, so the two read as a pair. */}
+          <div className={`px-8 ${order.status === 'pending' ? 'mt-3' : 'mt-8'}`}>
+            <Link
+              to="/orders"
+              className="flex w-full items-center justify-center rounded-2xl border-[1.5px] border-lto-primary-line py-3.5 text-sm font-bold text-lto-primary-ink hover:bg-lto-primary-soft"
+            >
+              My Orders
             </Link>
-          </p>
+          </div>
         </div>
       </div>
 
@@ -237,7 +241,7 @@ function PaymentSection({ order, userId, onChange }) {
     <section className="mt-6 border-t border-neutral-200 px-8 pt-6 text-lto-ink">
       <div className="flex items-baseline justify-between">
         <span className="text-lg tracking-wide">{payment.method === 'qr' ? 'Online via QR code' : 'Cash upon pick-up'}</span>
-        <span className="font-semibold">{peso(payment.amount)}</span>
+        <span className="font-semibold text-lto-primary-ink">{peso(payment.amount)}</span>
       </div>
       <p className={`mt-1 text-sm ${payment.status === 'verified' ? 'font-semibold text-green-700' : payment.status === 'rejected' ? 'text-red-700' : 'text-neutral-600'}`}>
         {statusText}
@@ -361,8 +365,12 @@ function CancelOrder({ orderId, onDone }) {
           </div>
         </div>
       ) : (
-        <button type="button" onClick={() => setConfirming(true)} className="text-sm font-semibold text-red-700 underline underline-offset-4">
-          Cancel order
+        <button
+          type="button"
+          onClick={() => setConfirming(true)}
+          className="w-full rounded-2xl border-[1.5px] border-red-600 py-3.5 text-sm font-bold text-red-700 hover:bg-red-50"
+        >
+          Cancel Order
         </button>
       )}
       {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
