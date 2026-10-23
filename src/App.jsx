@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
-import { AuthProvider, GuestOnly, RequireAuth } from './components/AuthProvider.jsx'
+import { AuthProvider, GuestOnly, RequireAuth, RequireCustomer } from './components/AuthProvider.jsx'
 import CartProvider from './components/customer/CartProvider.jsx'
 import NotificationsProvider from './components/NotificationsProvider.jsx'
 import ThemeSync from './components/ThemeSync.jsx'
@@ -58,22 +58,22 @@ export default function App() {
               {/* Not GuestOnly: verifying the reset code signs the user in mid-flow. */}
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/home" element={<RequireAuth><Home /></RequireAuth>} />
-              <Route path="/profile" element={<RequireAuth><CustomerProfile /></RequireAuth>} />
-              <Route path="/stalls" element={<RequireAuth><StallList /></RequireAuth>} />
-              <Route path="/cart" element={<RequireAuth><Cart /></RequireAuth>} />
-              <Route path="/checkout/:stallId" element={<RequireAuth><Checkout /></RequireAuth>} />
-              <Route path="/orders" element={<RequireAuth><MyOrders /></RequireAuth>} />
-              <Route path="/favorites" element={<RequireAuth><Favorites /></RequireAuth>} />
-              <Route path="/notifications" element={<RequireAuth><Notifications /></RequireAuth>} />
-              <Route path="/orders/:orderId" element={<RequireAuth><OrderTracking /></RequireAuth>} />
-              <Route path="/theme" element={<RequireAuth><ThemeSettings /></RequireAuth>} />
-              <Route path="/search" element={<RequireAuth><Search /></RequireAuth>} />
-              <Route path="/category/:categoryId" element={<RequireAuth><CategoryDishes /></RequireAuth>} />
-              <Route path="/stall/:id" element={<RequireAuth><StallDetails /></RequireAuth>} />
-              <Route path="/stall/:id/food/:foodId" element={<RequireAuth><FoodDetails /></RequireAuth>} />
+              <Route path="/profile" element={<RequireCustomer><CustomerProfile /></RequireCustomer>} />
+              <Route path="/stalls" element={<RequireCustomer><StallList /></RequireCustomer>} />
+              <Route path="/cart" element={<RequireCustomer><Cart /></RequireCustomer>} />
+              <Route path="/checkout/:stallId" element={<RequireCustomer><Checkout /></RequireCustomer>} />
+              <Route path="/orders" element={<RequireCustomer><MyOrders /></RequireCustomer>} />
+              <Route path="/favorites" element={<RequireCustomer><Favorites /></RequireCustomer>} />
+              <Route path="/notifications" element={<RequireCustomer><Notifications /></RequireCustomer>} />
+              <Route path="/orders/:orderId" element={<RequireCustomer><OrderTracking /></RequireCustomer>} />
+              <Route path="/theme" element={<RequireCustomer><ThemeSettings /></RequireCustomer>} />
+              <Route path="/search" element={<RequireCustomer><Search /></RequireCustomer>} />
+              <Route path="/category/:categoryId" element={<RequireCustomer><CategoryDishes /></RequireCustomer>} />
+              <Route path="/stall/:id" element={<RequireCustomer><StallDetails /></RequireCustomer>} />
+              <Route path="/stall/:id/food/:foodId" element={<RequireCustomer><FoodDetails /></RequireCustomer>} />
               <Route
                 path="/stall/:id/food/:foodId/nutrition"
-                element={<RequireAuth><NutritionFacts /></RequireAuth>}
+                element={<RequireCustomer><NutritionFacts /></RequireCustomer>}
               />
               <Route path="/vendor/profile" element={<RequireAuth><StallProfilePage /></RequireAuth>} />
               <Route path="/vendor/setup" element={<RequireAuth><StallSetupPage /></RequireAuth>} />
