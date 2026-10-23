@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
+import { CustomerTopBar } from '../components/customer/CustomerPage.jsx'
 import FoodImage from '../components/customer/FoodImage.jsx'
 import { ChevronIcon, StarIcon } from '../components/customer/Icons.jsx'
 import QuantityStepper from '../components/customer/QuantityStepper.jsx'
@@ -87,7 +88,9 @@ export default function FoodDetails() {
 
   if (status !== 'ready') {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-lto-cream px-6 text-center text-neutral-600">
+      <div className="min-h-dvh bg-lto-cream">
+        <CustomerTopBar active="home" back width="mx-auto w-full max-w-2xl px-4" />
+      <div className="flex flex-col items-center gap-3 px-6 pt-16 text-center text-neutral-600">
         <p>
           {status === 'loading' && 'Loading dish…'}
           {status === 'missing' && 'This dish was removed from the menu.'}
@@ -99,6 +102,7 @@ export default function FoodDetails() {
           </button>
         )}
       </div>
+      </div>
     )
   }
 
@@ -107,8 +111,9 @@ export default function FoodDetails() {
 
   return (
     <div className="min-h-dvh bg-lto-cream">
-      <div className="mx-auto w-full max-w-2xl pb-28">
-        {/* Fixed-height photo edge to edge; the back button floats over it. */}
+      <CustomerTopBar active="home" back width="mx-auto w-full max-w-2xl px-4" />
+      <div className="mx-auto mt-2 w-full max-w-2xl pb-28">
+        {/* Fixed-height photo edge to edge; the favorite star floats over it. */}
         <div className="relative">
           <FoodImage
             src={item.imageUrl}
@@ -117,18 +122,10 @@ export default function FoodDetails() {
           />
           <button
             type="button"
-            onClick={() => navigate(-1)}
-            aria-label="Back"
-            className="absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-primary-ink shadow-md hover:bg-white"
-          >
-            <ChevronIcon direction="left" className="h-7 w-7" />
-          </button>
-          <button
-            type="button"
             onClick={() => toggleFavorite(item.id)}
             aria-label={favorites.has(item.id) ? 'Remove from favorites' : 'Add to favorites'}
             aria-pressed={favorites.has(item.id)}
-            className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-primary-ink shadow-md hover:bg-white"
+            className="absolute top-3 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lto-primary-ink shadow-md hover:bg-white"
           >
             <StarIcon filled={favorites.has(item.id)} className={`h-7 w-7 ${favorites.has(item.id) ? 'text-yellow-400' : 'text-lto-primary-ink'}`} />
           </button>

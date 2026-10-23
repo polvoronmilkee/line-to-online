@@ -3,9 +3,8 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import AllergenSheet from '../components/customer/AllergenSheet.jsx'
-import BottomNav from '../components/customer/BottomNav.jsx'
 import { useAllergens } from '../components/customer/AllergenContext.js'
-import { ChevronIcon, UserIcon } from '../components/customer/Icons.jsx'
+import { UserIcon } from '../components/customer/Icons.jsx'
 import { useSession } from '../hooks/useSession.js'
 import { getProfile, signOut } from '../services/authService.js'
 import { listAllergens } from '../services/customerService.js'
@@ -65,20 +64,9 @@ export default function Profile() {
   const role = profile?.role ? profile.role[0].toUpperCase() + profile.role.slice(1) : 'Student'
 
   return (
-    <CustomerPage active="profile">
-    <div className="min-h-dvh bg-lto-cream">
-      <main className="mx-auto w-full max-w-2xl px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-32">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            aria-label="Back"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-lto-primary-ink hover:bg-lto-primary-soft"
-          >
-            <ChevronIcon direction="left" className="h-7 w-7" />
-          </button>
-          <h1 className="text-4xl text-lto-primary-ink uppercase">Profile</h1>
-        </div>
+    <CustomerPage active="profile" back>
+      <div className="mx-auto w-full max-w-2xl pt-5 lg:pt-8">
+        <h1 className="text-4xl text-lto-primary-ink uppercase">Profile</h1>
 
         <section className="mt-6 flex items-center gap-5">
           <div className="flex h-[84px] w-[84px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#d9dde8] text-[#a3a8b8]">
@@ -124,12 +112,9 @@ export default function Profile() {
         >
           {loggingOut ? 'Logging out…' : 'Log out'}
         </button>
-      </main>
-
-      <BottomNav active="profile" onNavigate={(id) => navigate(`/${id}`)} />
+      </div>
 
       <AllergenSheet open={sheetOpen} options={options} initial={allergens.map((a) => a.id)} onClose={closeSheet} onSave={handleSave} />
-    </div>
     </CustomerPage>
   )
 }

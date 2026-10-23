@@ -8,13 +8,16 @@ import { useNotifications } from '../notificationsContext.js'
 import { MenuIcon } from './Icons.jsx'
 import { activeNavId, navItems } from './navItems.jsx'
 import { useVendor } from '../../hooks/useVendor.js'
+import BackButton from '../BackButton.jsx'
 
 // Shared width and side padding, so the header and content line up.
 export const container = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10'
 
 // Frame for a vendor page: the primary header with the app bar and the
-// page's title, then the page content. `actions` sits beside the title.
-export default function VendorPage({ title, actions, children }) {
+// page's title, then the back button and the page content. `actions` sits
+// beside the title. Every page but the overview has the back button (the
+// overview passes back={false}); it goes to `backTo` when given.
+export default function VendorPage({ title, actions, back = true, backTo, children }) {
   return (
     <>
       <header className="rounded-b-3xl bg-lto-primary pt-[max(1rem,env(safe-area-inset-top))] shadow-md lg:rounded-b-[2.5rem]">
@@ -26,7 +29,14 @@ export default function VendorPage({ title, actions, children }) {
           </div>
         </div>
       </header>
-      <main className={`${container} mt-6 lg:mt-10`}>{children}</main>
+      <main className={`${container} ${back ? 'mt-3' : 'mt-6 lg:mt-10'}`}>
+        {back && (
+          <div className="mb-3 lg:mb-5">
+            <BackButton to={backTo} fallback="/vendor" />
+          </div>
+        )}
+        {children}
+      </main>
     </>
   )
 }

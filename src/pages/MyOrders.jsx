@@ -1,15 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import CustomerPage, { PageMessage, SectionTitle } from '../components/customer/CustomerPage.jsx'
-import { ChevronIcon } from '../components/customer/Icons.jsx'
 import { useSession } from '../hooks/useSession.js'
 import { ACTIVE_STATUSES, formatOrderNo, formatPickup, listMyOrders, peso, statusLabels } from '../services/orderService.js'
 
 // The customer's orders: the ones still in progress first, then past ones.
 export default function MyOrders() {
   const { user } = useSession()
-  const navigate = useNavigate()
-  const location = useLocation()
   const [orders, setOrders] = useState([])
   const [status, setStatus] = useState('loading')
 
@@ -30,19 +27,8 @@ export default function MyOrders() {
   const past = orders.filter((o) => !ACTIVE_STATUSES.includes(o.status))
 
   return (
-    <CustomerPage active="cart">
-      <div className="mt-5 flex items-center gap-1 sm:mt-6 lg:mt-10">
-        {/* Opened directly (no history to go back to), it goes home instead. */}
-        <button
-          type="button"
-          onClick={() => (location.key === 'default' ? navigate('/home') : navigate(-1))}
-          aria-label="Back"
-          className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lto-primary-ink hover:bg-lto-primary-soft"
-        >
-          <ChevronIcon direction="left" className="h-7 w-7 lg:h-8 lg:w-8" />
-        </button>
-        <h1 className="text-2xl text-lto-primary-ink sm:text-3xl lg:text-4xl">My orders</h1>
-      </div>
+    <CustomerPage active="cart" back>
+      <h1 className="mt-5 text-2xl text-lto-primary-ink sm:mt-6 sm:text-3xl lg:mt-10 lg:text-4xl">My orders</h1>
 
       {status === 'loading' && <PageMessage>Loading your orders…</PageMessage>}
       {status === 'error' && <PageMessage onRetry={() => load()}>We couldn’t load your orders. Check your connection.</PageMessage>}

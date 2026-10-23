@@ -1,12 +1,34 @@
 import { useNavigate } from 'react-router'
 import { signOut } from '../../services/authService.js'
+import BackButton from '../BackButton.jsx'
 import BottomNav from './BottomNav.jsx'
 import CustomerHeader, { container } from './CustomerHeader.jsx'
 import { useCustomerNav } from './useCustomerNav.js'
 
 // Frame for the customer pages: primary header, content, and the phone
 // bottom bar. `header` goes under the header row (like the home carousel).
-export default function CustomerPage({ active = 'home', header, children }) {
+// `back` adds the chevron back button just below the header; every page but
+// the home page has it.
+export default function CustomerPage({ active = 'home', header, back = false, backTo, children }) {
+  const goToTab = useCustomerNav()
+  return (
+    <div className="min-h-dvh bg-lto-cream pb-36 lg:pb-16">
+      <CustomerTopBar active={active} back={back} backTo={backTo}>
+        {header}
+      </CustomerTopBar>
+
+      <main className={container}>{children}</main>
+
+      <BottomNav active={active} onNavigate={goToTab} />
+    </div>
+  )
+}
+
+// The header on its own, for pages with their own layout below it (food
+// details, checkout, and the other PlainPage screens). With `back`, the back
+// button sits just below it, lined up with the page's content width
+// (`width`, the full page width by default).
+export function CustomerTopBar({ active = '', back = false, backTo, width = container, children }) {
   const navigate = useNavigate()
   const goToTab = useCustomerNav()
 
@@ -16,7 +38,7 @@ export default function CustomerPage({ active = 'home', header, children }) {
   }
 
   return (
-    <div className="min-h-dvh bg-lto-cream pb-36 lg:pb-16">
+    <>
       <CustomerHeader
         department="Department"
         building="Building"
@@ -26,13 +48,14 @@ export default function CustomerPage({ active = 'home', header, children }) {
         onNavigate={goToTab}
         onLogout={handleLogout}
       >
-        {header}
+        {children}
       </CustomerHeader>
-
-      <main className={container}>{children}</main>
-
-      <BottomNav active={active} onNavigate={goToTab} />
-    </div>
+      {back && (
+        <div className={`${width} mt-3`}>
+          <BackButton to={backTo} />
+        </div>
+      )}
+    </>
   )
 }
 
