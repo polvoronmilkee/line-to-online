@@ -5,8 +5,12 @@ import { useNavigate, useSearchParams } from 'react-router'
 import AllergenSheet from '../components/customer/AllergenSheet.jsx'
 import { useAllergens } from '../components/customer/AllergenContext.js'
 import { UserIcon } from '../components/customer/Icons.jsx'
+import { PencilIcon } from '../components/vendor/Icons.jsx'
+import { useImageCrop } from '../hooks/useImageCrop.jsx'
 import { useSession } from '../hooks/useSession.js'
-import { getProfile, signOut } from '../services/authService.js'
+import { getProfile, signOut, uploadAvatar } from '../services/authService.js'
+
+const MAX_PHOTO_MB = 5
 import { listAllergens } from '../services/customerService.js'
 import CustomerPage from '../components/customer/CustomerPage.jsx'
 
@@ -31,6 +35,9 @@ export default function Profile() {
   // New accounts arrive with ?setup=allergens so they're asked right away.
   const [sheetOpen, setSheetOpen] = useState(() => searchParams.get('setup') === 'allergens')
   const [loggingOut, setLoggingOut] = useState(false)
+  const [photoSaving, setPhotoSaving] = useState(false)
+  const [photoError, setPhotoError] = useState('')
+  const cropper = useImageCrop()
 
   useEffect(() => {
     let active = true
@@ -55,6 +62,28 @@ export default function Profile() {
     closeSheet()
   }
 
+  // Opens the cropper, then uploads the cropped photo and shows it.
+  function pickPhoto(event) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    const problem = cropper.open(file, 'avatar', async (cropped) => {
+      if (cropped.size > MAX_PHOTO_MB * 1024 * 1024) return setPhotoError(`Photo must be under ${MAX_PHOTO_MB} MB.`)
+      setPhotoSaving(true)
+      setPhotoError('')
+      try {
+        const url = await uploadAvatar(user.id, cropped)
+        setProfile((current) => ({ ...current, avatar_url: url }))
+      } catch (err) {
+        console.error(err)
+        setPhotoError("We couldn't update your photo. Check your connection and try again.")
+      } finally {
+        setPhotoSaving(false)
+      }
+    })
+    setPhotoError(problem)
+  }
+
   async function handleLogout() {
     setLoggingOut(true)
     await signOut()
@@ -69,18 +98,38 @@ export default function Profile() {
         <h1 className="text-4xl text-lto-primary-ink uppercase">Profile</h1>
 
         <section className="mt-6 flex items-center gap-5">
-          <div className="flex h-[84px] w-[84px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#d9dde8] text-[#a3a8b8]">
-            {profile?.avatar_url ? (
-              <img src={profile.avatar_url} alt="" className="h-full w-full object-cover" />
-            ) : (
-              <UserIcon className="h-16 w-16" />
-            )}
-          </div>
+          {/* Tap the photo to pick a new one; it's cropped to a circle first. */}
+          <label className={`relative h-[84px] w-[84px] shrink-0 ${photoSaving ? 'cursor-wait' : 'cursor-pointer'}`}>
+            <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[#d9dde8] text-[#a3a8b8]">
+              {profile?.avatar_url ? (
+                <img src={profile.avatar_url} alt="" className={`h-full w-full object-cover ${photoSaving ? 'opacity-50' : ''}`} />
+              ) : (
+                <UserIcon className="h-16 w-16" />
+              )}
+            </span>
+            <span
+              aria-hidden="true"
+              className="absolute right-0 bottom-0 flex h-7 w-7 items-center justify-center rounded-full border-2 border-lto-cream bg-lto-primary text-lto-on-primary shadow"
+            >
+              <PencilIcon className="h-3.5 w-3.5" />
+            </span>
+            <span className="sr-only">{profile?.avatar_url ? 'Change profile photo' : 'Add a profile photo'}</span>
+            <input type="file" accept="image/*" onChange={pickPhoto} disabled={photoSaving} className="sr-only" />
+          </label>
           <div className="min-w-0">
             <p className="truncate font-sans text-2xl font-bold text-lto-black">{profile?.full_name ?? 'Name'}</p>
             <p className="text-base text-lto-black">{role}</p>
+            <label className={`mt-1 inline-block text-sm font-semibold text-lto-primary-ink underline underline-offset-4 ${photoSaving ? 'cursor-wait opacity-60' : 'cursor-pointer'}`}>
+              {photoSaving ? 'Uploading photo…' : profile?.avatar_url ? 'Change photo' : 'Add photo'}
+              <input type="file" accept="image/*" onChange={pickPhoto} disabled={photoSaving} className="sr-only" />
+            </label>
           </div>
         </section>
+        {photoError && (
+          <p role="alert" className="mt-3 text-sm text-red-700">
+            {photoError}
+          </p>
+        )}
 
         <button
           type="button"
@@ -115,6 +164,7 @@ export default function Profile() {
       </div>
 
       <AllergenSheet open={sheetOpen} options={options} initial={allergens.map((a) => a.id)} onClose={closeSheet} onSave={handleSave} />
+      {cropper.element}
     </CustomerPage>
   )
 }
