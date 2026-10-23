@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import AllergenSheet from '../components/customer/AllergenSheet.jsx'
 import { useAllergens } from '../components/customer/AllergenContext.js'
-import { UserIcon } from '../components/customer/Icons.jsx'
-import { PencilIcon } from '../components/vendor/Icons.jsx'
+import { BellIcon, ChevronIcon, StarIcon, UserIcon } from '../components/customer/Icons.jsx'
+import { AlertIcon, ClipboardIcon, InfoIcon, PaletteIcon, PencilIcon } from '../components/vendor/Icons.jsx'
 import { useImageCrop } from '../hooks/useImageCrop.jsx'
 import { useSession } from '../hooks/useSession.js'
 import { getProfile, signOut, uploadAvatar } from '../services/authService.js'
@@ -15,14 +15,19 @@ import { listAllergens } from '../services/customerService.js'
 import CustomerPage from '../components/customer/CustomerPage.jsx'
 import LogoutDialog from '../components/LogoutDialog.jsx'
 
-// `to` is left out for sections that don't have a page yet.
+// `to` is left out for sections that don't have a page yet; those show "Soon".
 const MENU = [
-  { label: 'Order History', to: '/orders' },
-  { label: 'Theme Customization', to: '/theme' },
-  { label: 'Notifications', to: '/notifications' },
-  { label: 'Loyalty Rewards' },
-  { label: 'Help & Support' },
+  { label: 'Order History', to: '/orders', Icon: ClipboardIcon },
+  { label: 'Theme Customization', to: '/theme', Icon: PaletteIcon },
+  { label: 'Notifications', to: '/notifications', Icon: BellIcon },
+  { label: 'Loyalty Rewards', Icon: StarIcon },
+  { label: 'Help & Support', Icon: InfoIcon },
 ]
+
+// Shared by the allergens and menu rows: theme colors, so they read well in
+// light and dark mode, and a small lift on hover.
+const ROW_BUTTON =
+  'group flex h-[60px] w-full items-center gap-4 rounded-[20px] bg-lto-primary px-4 text-left font-sans text-lg font-bold text-lto-on-primary shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lto-primary disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-lg disabled:hover:brightness-100'
 
 // Customer profile: name and photo, the allergen list used for dish warnings,
 // shortcuts to other pages and log out.
@@ -190,24 +195,20 @@ export default function Profile() {
           </p>
         )}
 
-        <button
-          type="button"
-          onClick={() => setSheetOpen(true)}
-          className="mt-7 h-11 w-full rounded-[20px] bg-linear-to-r from-lto-primary via-lto-cream to-lto-primary font-sans font-bold text-lto-primary-ink shadow-md"
-        >
-          Allergens{allergens.length > 0 && ` (${allergens.length})`}
-        </button>
+        <div className="mt-8">
+          <ProfileRow
+            label="Allergens"
+            Icon={AlertIcon}
+            iconClassName="bg-white text-lto-red-warning"
+            badge={allergens.length > 0 ? `${allergens.length} saved` : null}
+            onClick={() => setSheetOpen(true)}
+          />
+        </div>
 
-        <ul className="mt-8 flex flex-col gap-2.5">
-          {MENU.map(({ label, to }) => (
+        <ul className="mt-6 flex flex-col gap-3">
+          {MENU.map(({ label, to, Icon }) => (
             <li key={label}>
-              <button
-                type="button"
-                onClick={() => to && navigate(to)}
-                className="h-[60px] w-full rounded-[20px] border border-lto-primary-line bg-white/40 font-sans font-bold text-lto-primary-ink shadow-md hover:bg-lto-primary-soft"
-              >
-                {label}
-              </button>
+              <ProfileRow label={label} Icon={Icon} badge={to ? null : 'Soon'} disabled={!to} onClick={() => navigate(to)} />
             </li>
           ))}
         </ul>
@@ -215,8 +216,9 @@ export default function Profile() {
         <button
           type="button"
           onClick={() => setConfirmLogout(true)}
-          className="mt-8 h-[60px] w-full rounded-[20px] bg-lto-primary font-sans text-lg font-bold text-lto-on-primary shadow-lg hover:brightness-95"
+          className="mt-8 flex h-[60px] w-full items-center justify-center gap-3 rounded-[20px] bg-red-600 font-sans text-lg font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-xl active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
         >
+          <LogoutIcon className="h-6 w-6" />
           Log out
         </button>
       </div>
@@ -225,5 +227,30 @@ export default function Profile() {
       {cropper.element}
       <LogoutDialog open={confirmLogout} onCancel={() => setConfirmLogout(false)} onConfirm={handleLogout} />
     </CustomerPage>
+  )
+}
+
+// One profile button: icon, label, an optional pill (allergen count, "Soon")
+// and a chevron that slides right on hover. `iconClassName` recolors the
+// icon's circle (the allergens flag is red on white).
+function ProfileRow({ label, Icon, iconClassName = 'bg-lto-on-primary/15', badge, disabled = false, onClick }) {
+  return (
+    <button type="button" onClick={onClick} disabled={disabled} className={ROW_BUTTON}>
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${iconClassName}`}>
+        <Icon className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1 truncate">{label}</span>
+      {badge && <span className="shrink-0 rounded-full bg-lto-on-primary/20 px-2.5 py-0.5 text-xs font-semibold">{badge}</span>}
+      {!disabled && <ChevronIcon direction="right" className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />}
+    </button>
+  )
+}
+
+function LogoutIcon({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+      <path d="M10 8l-4 4 4 4M6 12h10" />
+    </svg>
   )
 }

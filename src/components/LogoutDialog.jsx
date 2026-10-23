@@ -54,7 +54,7 @@ export default function LogoutDialog({ open, onCancel, onConfirm, message = 'You
             type="button"
             onClick={handleConfirm}
             disabled={busy}
-            className="flex-1 rounded-2xl bg-lto-primary py-3 text-sm font-bold text-lto-on-primary shadow-md hover:brightness-95 disabled:opacity-60"
+            className="flex-1 rounded-2xl bg-red-600 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:opacity-60"
           >
             {busy ? 'Logging out…' : 'Log Out'}
           </button>
