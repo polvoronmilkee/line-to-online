@@ -67,11 +67,40 @@ export async function signIn({ email, password }) {
   return data.user
 }
 
-// Supabase removes the session from this device even when the sign-out
-// request fails (e.g. offline), so the user is logged out either way.
+// Logs out on the server, not just on this device:
+// - Supabase revokes the user's sessions and refresh tokens on its server
+//   (scope 'global', so every device), through a POST with the token in a
+//   header. A copied token can't be refreshed after this, and there's no
+//   cookie or GET link another site could use to force a log out.
+// - Push alerts for this device and live updates stop.
+// - This device's stored session and the account's data (cart, pending
+//   photo, rating pop-up flags) are removed, so the next person on a shared
+//   device finds nothing. Theme and "remember me" are device settings, so
+//   they stay.
+// Supabase clears the session here even when the server call fails (e.g.
+// offline), so the user is always logged out on this device.
 export async function signOut() {
+  const userId = (await supabase.auth.getSession()).data.session?.user.id
   await stopPushAlerts()
-  await supabase.auth.signOut()
+  await supabase.removeAllChannels()
+  const { error } = await supabase.auth.signOut({ scope: 'global' })
+  if (error) {
+    // The server didn't get the log out, so that session stays usable until
+    // its access token expires. This device is still signed out.
+    console.warn('Server sign-out failed; signed out on this device only.', error)
+  }
+  clearAccountData(userId)
+}
+
+function clearAccountData(userId) {
+  try {
+    if (userId) localStorage.removeItem(`lto-cart-${userId}`)
+    for (const key of Object.keys(sessionStorage)) {
+      if (key.startsWith('lto-rating-dismissed-') || key === PENDING_AVATAR_KEY) sessionStorage.removeItem(key)
+    }
+  } catch {
+    // Storage is blocked; there's nothing stored to clear.
+  }
 }
 
 export async function getTheme(userId) {
