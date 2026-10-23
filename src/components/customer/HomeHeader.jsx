@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import LogoutDialog from '../LogoutDialog.jsx'
 import { CountBadge } from './BottomNav.jsx'
 import { useCart } from './cartContext.js'
 import { useNotifications } from '../notificationsContext.js'
@@ -18,6 +19,7 @@ export default function HomeHeader({
   onLogout,
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [confirmLogout, setConfirmLogout] = useState(false)
   const cartCount = useCart().count
   const { unread } = useNotifications()
 
@@ -96,7 +98,10 @@ export default function HomeHeader({
               </Link>
               <button
                 type="button"
-                onClick={onLogout}
+                onClick={() => {
+                  setMenuOpen(false)
+                  setConfirmLogout(true)
+                }}
                 className="block w-full px-4 py-2.5 text-left hover:bg-lto-primary-soft"
               >
                 Log Out
@@ -105,6 +110,7 @@ export default function HomeHeader({
           </>
         )}
       </div>
+      <LogoutDialog open={confirmLogout} onCancel={() => setConfirmLogout(false)} onConfirm={onLogout} />
     </div>
   )
 }

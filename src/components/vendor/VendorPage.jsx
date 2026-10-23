@@ -9,6 +9,7 @@ import { MenuIcon } from './Icons.jsx'
 import { activeNavId, navItems } from './navItems.jsx'
 import { useVendor } from '../../hooks/useVendor.js'
 import BackButton from '../BackButton.jsx'
+import LogoutDialog from '../LogoutDialog.jsx'
 
 // Shared width and side padding, so the header and content line up.
 export const container = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10'
@@ -46,6 +47,7 @@ function AppBar() {
   const active = activeNavId(useLocation().pathname)
   const palette = usePalette()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [confirmLogout, setConfirmLogout] = useState(false)
   const { unread } = useNotifications()
 
   return (
@@ -117,7 +119,10 @@ function AppBar() {
               ))}
               <button
                 type="button"
-                onClick={logout}
+                onClick={() => {
+                  setMenuOpen(false)
+                  setConfirmLogout(true)
+                }}
                 className="block w-full border-t border-neutral-100 px-4 py-2.5 text-left hover:bg-lto-primary-soft"
               >
                 Log Out
@@ -126,6 +131,12 @@ function AppBar() {
           </>
         )}
       </div>
+      <LogoutDialog
+        open={confirmLogout}
+        onCancel={() => setConfirmLogout(false)}
+        onConfirm={logout}
+        message="You’ll need to log in again to manage your stall and orders."
+      />
     </div>
   )
 }

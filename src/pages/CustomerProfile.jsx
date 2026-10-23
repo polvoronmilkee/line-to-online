@@ -13,6 +13,7 @@ import { getProfile, signOut, uploadAvatar } from '../services/authService.js'
 const MAX_PHOTO_MB = 5
 import { listAllergens } from '../services/customerService.js'
 import CustomerPage from '../components/customer/CustomerPage.jsx'
+import LogoutDialog from '../components/LogoutDialog.jsx'
 
 // `to` is left out for sections that don't have a page yet.
 const MENU = [
@@ -34,7 +35,7 @@ export default function Profile() {
   const [options, setOptions] = useState([])
   // New accounts arrive with ?setup=allergens so they're asked right away.
   const [sheetOpen, setSheetOpen] = useState(() => searchParams.get('setup') === 'allergens')
-  const [loggingOut, setLoggingOut] = useState(false)
+  const [confirmLogout, setConfirmLogout] = useState(false)
   const [photoSaving, setPhotoSaving] = useState(false)
   const [photoError, setPhotoError] = useState('')
   const cropper = useImageCrop()
@@ -85,7 +86,6 @@ export default function Profile() {
   }
 
   async function handleLogout() {
-    setLoggingOut(true)
     await signOut()
     navigate('/login', { replace: true })
   }
@@ -155,16 +155,16 @@ export default function Profile() {
 
         <button
           type="button"
-          onClick={handleLogout}
-          disabled={loggingOut}
-          className="mt-8 h-[60px] w-full rounded-[20px] bg-lto-primary font-sans text-lg font-bold text-lto-on-primary shadow-lg hover:brightness-95 disabled:opacity-60"
+          onClick={() => setConfirmLogout(true)}
+          className="mt-8 h-[60px] w-full rounded-[20px] bg-lto-primary font-sans text-lg font-bold text-lto-on-primary shadow-lg hover:brightness-95"
         >
-          {loggingOut ? 'Logging out…' : 'Log out'}
+          Log out
         </button>
       </div>
 
       <AllergenSheet open={sheetOpen} options={options} initial={allergens.map((a) => a.id)} onClose={closeSheet} onSave={handleSave} />
       {cropper.element}
+      <LogoutDialog open={confirmLogout} onCancel={() => setConfirmLogout(false)} onConfirm={handleLogout} />
     </CustomerPage>
   )
 }
