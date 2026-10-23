@@ -50,20 +50,20 @@ export default function NotificationList() {
       )}
 
       {groups.map((group) => (
-        <section key={group.label} className="mt-8">
-          <h2 className="font-sans text-2xl font-semibold tracking-normal text-lto-primary-ink/45">{group.label}</h2>
-          <ul className="mt-3 space-y-5">
+        <section key={group.label} className="mt-6 sm:mt-8">
+          <h2 className="font-sans text-lg font-semibold tracking-normal text-lto-primary-ink/45 sm:text-2xl">{group.label}</h2>
+          <ul className="mt-2 space-y-4 sm:mt-3 sm:space-y-5">
             {group.items.map((n) => (
               <li key={n.id}>
-                <button type="button" onClick={() => open(n)} className="flex w-full gap-4 text-left">
-                  <span className={`mt-3 h-2.5 w-2.5 shrink-0 rounded-full ${n.isRead ? 'bg-lto-black' : 'bg-lto-primary-ink'}`} aria-hidden="true" />
-                  <span className="min-w-0">
-                    <span className={`block text-xl leading-snug text-lto-black ${n.isRead ? '' : 'font-semibold'}`}>
+                <button type="button" onClick={() => open(n)} className="flex w-full gap-3 rounded-xl text-left sm:gap-4">
+                  <span className={`mt-2 h-2.5 w-2.5 shrink-0 rounded-full sm:mt-3 ${n.isRead ? 'bg-lto-black' : 'bg-lto-primary-ink'}`} aria-hidden="true" />
+                  <span className="min-w-0 flex-1 break-words">
+                    <span className={`block text-base leading-snug text-lto-black sm:text-xl ${n.isRead ? '' : 'font-semibold'}`}>
                       {n.title}
                       {!n.isRead && <span className="sr-only"> (unread)</span>}
                     </span>
                     {n.body && <span className="block text-sm text-neutral-600">{n.body}</span>}
-                    <span className="block font-serif text-base text-neutral-500">{notificationMeta(n)}</span>
+                    <span className="mt-0.5 block font-serif text-xs text-neutral-500 sm:text-base">{notificationMeta(n)}</span>
                   </span>
                 </button>
               </li>
