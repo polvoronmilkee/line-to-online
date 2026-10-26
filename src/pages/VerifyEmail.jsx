@@ -35,7 +35,7 @@ export default function VerifyEmail() {
     setVerifying(true)
     try {
       const user = await verifyEmailOtp({ email, token })
-      const photo = takePendingAvatar()
+      const photo = takePendingAvatar(email)
       if (photo) {
         // The account is already verified, so a failed upload shouldn't block it.
         await uploadAvatar(user.id, photo).catch(() =>

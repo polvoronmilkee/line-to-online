@@ -32,7 +32,7 @@ export default function CategoryDishes() {
   }, [load])
 
   return (
-    <CustomerPage active="home">
+    <CustomerPage active="home" back>
       <section className="mt-6 lg:mt-10">
         <SectionTitle>{category ? category.name : 'category'}</SectionTitle>
 

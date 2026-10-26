@@ -79,7 +79,7 @@ export default function SignUp() {
         password: form.password,
       })
       setRememberMe(remember)
-      setPendingAvatar(photoFile)
+      setPendingAvatar(photoFile, email)
       navigate('/verify-email', { state: { email } })
     } catch (err) {
       if (err instanceof EmailExistsError) {

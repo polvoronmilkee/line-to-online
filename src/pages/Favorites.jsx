@@ -57,7 +57,7 @@ export default function Favorites() {
   const isEmpty = stalls.length === 0 && items.length === 0
 
   return (
-    <CustomerPage active="favorites">
+    <CustomerPage active="favorites" back>
       <h1 className="mt-6 text-3xl text-lto-primary-ink lg:mt-10 lg:text-4xl">Favorites</h1>
 
       {status === 'loading' && <PageMessage>Loading your favorites…</PageMessage>}

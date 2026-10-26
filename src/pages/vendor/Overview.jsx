@@ -29,7 +29,7 @@ export default function Overview() {
   ]
 
   return (
-    <VendorPage title={firstName ? `Hi, ${firstName}!` : 'Overview'}>
+    <VendorPage title={firstName ? `Hi, ${firstName}!` : 'Overview'} back={false}>
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
         <OpenSwitch />
         {stats.map(({ label, value, to, alert }) => (

@@ -27,8 +27,8 @@ export default function MyOrders() {
   const past = orders.filter((o) => !ACTIVE_STATUSES.includes(o.status))
 
   return (
-    <CustomerPage active="cart">
-      <h1 className="mt-6 text-3xl text-lto-primary-ink lg:mt-10 lg:text-4xl">My orders</h1>
+    <CustomerPage active="cart" back>
+      <h1 className="mt-5 text-2xl text-lto-primary-ink sm:mt-6 sm:text-3xl lg:mt-10 lg:text-4xl">My orders</h1>
 
       {status === 'loading' && <PageMessage>Loading your orders…</PageMessage>}
       {status === 'error' && <PageMessage onRetry={() => load()}>We couldn’t load your orders. Check your connection.</PageMessage>}
@@ -51,22 +51,23 @@ function OrderList({ title, orders }) {
   return (
     <section className="mt-5">
       <SectionTitle>{title}</SectionTitle>
-      <ul className="grid gap-3 lg:grid-cols-2">
+      <ul className="grid gap-3 md:grid-cols-2">
         {orders.map((order) => (
           <li key={order.id}>
+            {/* Stall name leads; the order number is a small label under it. */}
             <Link
               to={`/orders/${order.id}`}
-              className="flex items-center gap-4 rounded-2xl border-[1.5px] border-lto-navy/30 bg-lto-surface p-4 shadow-sm transition hover:shadow-md"
+              className="flex items-start gap-3 rounded-2xl border-[1.5px] border-lto-navy/30 bg-lto-surface p-3 shadow-sm transition hover:shadow-md sm:p-4"
             >
-              <span className="font-display text-3xl leading-none tracking-wider text-lto-primary-ink">{formatOrderNo(order.orderNo)}</span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold text-lto-black">{order.stall?.name}</span>
-                <span className="block text-xs text-neutral-500">
-                  {formatPickup(order.pickupAt)} • {peso(order.total)}
+                <span className="block truncate text-sm font-semibold text-lto-black sm:text-base">{order.stall?.name}</span>
+                <span className="block text-xs font-semibold tracking-wide text-lto-primary-ink">Order {formatOrderNo(order.orderNo)}</span>
+                <span className="mt-0.5 block text-xs text-neutral-500">
+                  {formatPickup(order.pickupAt)} • <span className="font-semibold text-lto-primary-ink">{peso(order.total)}</span>
                 </span>
               </span>
               <span
-                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                className={`shrink-0 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold sm:px-2.5 sm:py-1 sm:text-xs ${
                   order.status === 'ready'
                     ? 'bg-green-100 text-green-800'
                     : order.status === 'rejected' || order.status === 'cancelled'

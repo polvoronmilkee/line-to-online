@@ -26,7 +26,7 @@ export default function StallList() {
   const openCount = stalls.filter((s) => s.isOpen).length
 
   return (
-    <CustomerPage active="home">
+    <CustomerPage active="home" back>
       <section className="mt-6 lg:mt-10">
         <SectionTitle>
           all stalls{status === 'ready' && stalls.length > 0 && ` • ${openCount} open now`}

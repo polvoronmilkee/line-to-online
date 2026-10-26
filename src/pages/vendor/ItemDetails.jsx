@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
-import { CheckIcon, ChevronIcon, InfoIcon } from '../../components/vendor/Icons.jsx'
+import { CheckIcon, InfoIcon } from '../../components/vendor/Icons.jsx'
 import ItemThumb from '../../components/vendor/ItemThumb.jsx'
 import { useVendor } from '../../hooks/useVendor.js'
-import { container } from '../../components/vendor/VendorPage.jsx'
+import VendorPage from '../../components/vendor/VendorPage.jsx'
 
 // Words in an ingredient list that point to each allergen, keyed by the
 // allergen's name in the database. Names without an entry match themselves.
@@ -80,17 +80,10 @@ export default function ItemDetails() {
   }
 
   return (
-    <div className={`${container} pt-[max(1rem,env(safe-area-inset-top))] lg:pt-10`}>
-      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-10">
+    <VendorPage title="Item Details" backTo={`/vendor/menu/${item.id}`}>
+      <div className="pb-10 lg:grid lg:grid-cols-2 lg:items-start lg:gap-10">
         <div className="relative lg:sticky lg:top-10">
-          <div className="absolute inset-x-0 top-0 z-10 flex justify-between p-2">
-            <Link
-              to={`/vendor/menu/${item.id}`}
-              aria-label="Back"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-lto-cream/80 text-lto-primary-ink hover:bg-lto-surface"
-            >
-              <ChevronIcon direction="left" className="h-6 w-6" />
-            </Link>
+          <div className="absolute inset-x-0 top-0 z-10 flex justify-end p-2">
             <button
               type="button"
               onClick={() => setShowInfo((open) => !open)}
@@ -201,7 +194,7 @@ export default function ItemDetails() {
           </div>
         </div>
       </div>
-    </div>
+    </VendorPage>
   )
 }
 

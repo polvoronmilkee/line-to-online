@@ -68,7 +68,7 @@ export default function StallDetails() {
   const shown = category ? menu.filter((item) => item.categoryId === category) : menu
 
   return (
-    <CustomerPage active="home">
+    <CustomerPage active="home" back>
       {status === 'loading' && <PageMessage>Loading stall…</PageMessage>}
       {status === 'missing' && <PageMessage>This stall doesn&apos;t exist anymore.</PageMessage>}
       {status === 'error' && (

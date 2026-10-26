@@ -1,27 +1,26 @@
-import { useNavigate } from 'react-router'
-import { ChevronIcon } from './Icons.jsx'
+import BackButton from '../BackButton.jsx'
+import BottomNav from './BottomNav.jsx'
+import { CustomerTopBar } from './CustomerPage.jsx'
+import { useCustomerNav } from './useCustomerNav.js'
 
-// Full-screen customer page without the primary header, as in the client's
-// cart, payment and waiting screens: a back arrow, a big title, content.
-export default function PlainPage({ title, backTo, action, children }) {
-  const navigate = useNavigate()
+// Customer page with a big title, as in the client's cart, payment and
+// waiting screens: the shared header, then a back arrow, a big title and the
+// content. `nav` adds the phone bottom bar; pages with their own bottom bar
+// (checkout's place-order button) leave it off.
+export default function PlainPage({ title, backTo, action, active = '', nav = false, children }) {
+  const goToTab = useCustomerNav()
   return (
     <div className="min-h-dvh bg-lto-cream">
-      <div className="mx-auto w-full max-w-2xl px-5 pt-[max(1rem,env(safe-area-inset-top))]">
+      <CustomerTopBar active={active} />
+      <div className="mx-auto mt-3 w-full max-w-2xl px-5">
         <div className="flex h-14 items-center justify-between">
-          <button
-            type="button"
-            onClick={() => (backTo ? navigate(backTo) : navigate(-1))}
-            aria-label="Back"
-            className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-lto-primary-ink hover:bg-lto-primary-soft"
-          >
-            <ChevronIcon direction="left" className="h-8 w-8" />
-          </button>
+          <BackButton to={backTo} />
           {action}
         </div>
         {title && <h1 className="mt-4 text-4xl leading-[1.05] text-lto-primary-ink uppercase sm:text-5xl">{title}</h1>}
       </div>
       {children}
+      {nav && <BottomNav active={active} onNavigate={goToTab} />}
     </div>
   )
 }

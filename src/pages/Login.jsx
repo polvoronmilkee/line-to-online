@@ -10,6 +10,7 @@ import { getRememberMe, setRememberMe, supabase } from '../utils/supabaseClient.
 import { getProfile, resendSignUpOtp, signIn, signOut } from '../services/authService.js'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const CPU_EMAIL = /^[^\s@]+@cpu\.edu\.ph$/i
 
 export default function Login() {
   const navigate = useNavigate()
@@ -23,6 +24,16 @@ export default function Login() {
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
+  // Switching between the customer and vendor log in keeps this page open,
+  // so clear the other side's messages (like the CPU email one, which only
+  // applies to customers).
+  const [shownFor, setShownFor] = useState(isVendor)
+  if (shownFor !== isVendor) {
+    setShownFor(isVendor)
+    setFieldErrors({})
+    setError('')
+  }
+
   // Already logged in. Skipped mid-submit so the role check below can finish.
   if (session && !submitting) return <Navigate to="/home" replace />
 
@@ -34,6 +45,8 @@ export default function Login() {
     const errors = {}
     if (!cleanEmail) errors.email = 'This field is required'
     else if (!EMAIL.test(cleanEmail)) errors.email = 'Enter a valid email address'
+    // Customers are CPU students and staff only.
+    else if (!isVendor && !CPU_EMAIL.test(cleanEmail)) errors.email = 'Use your CPU email (@cpu.edu.ph)'
     if (!password) errors.password = 'This field is required'
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors)
@@ -50,6 +63,19 @@ export default function Login() {
       if (isVendor && profile?.role !== 'vendor') {
         await signOut()
         setError('This is not a vendor account. Log in as a CPU Customer instead.')
+        setSubmitting(false)
+        return
+      }
+
+      // Vendor accounts can't be used as customers, even with a CPU email.
+      // If the role can't be checked, don't let the login through.
+      if (!isVendor && (!profile || profile.role === 'vendor')) {
+        await signOut()
+        setError(
+          profile
+            ? 'This is a vendor account. Log in as a Vendor instead.'
+            : 'We couldn’t check your account. Check your connection and try again.',
+        )
         setSubmitting(false)
         return
       }

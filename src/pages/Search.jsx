@@ -41,7 +41,7 @@ export default function Search() {
   const current = results.query === query ? results : { items: [], status: query ? 'loading' : 'idle' }
 
   return (
-    <CustomerPage active="search">
+    <CustomerPage active="search" back>
       <label className="relative mt-6 block lg:mt-10">
         <span className="sr-only">Search dishes</span>
         <SearchIcon className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-lto-primary-ink" />
