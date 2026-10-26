@@ -211,7 +211,7 @@ function StallLink({ stall }) {
     <Link
       to={`/stall/${stall.id}`}
       className="mt-4 flex items-center gap-3 rounded-2xl border-[1.5px] p-2.5 pr-3 transition hover:shadow-md"
-      style={{ borderColor: color, backgroundColor: `color-mix(in srgb, ${color} 15%, white)` }}
+      style={{ borderColor: color, backgroundColor: `color-mix(in srgb, ${color} 15%, var(--color-lto-surface))` }}
     >
       <StallLogo stall={stall} className="h-12 w-12 border-2" />
       <span className="min-w-0 flex-1">
