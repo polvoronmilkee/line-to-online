@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import PlainPage from '../components/customer/PlainPage.jsx'
 import { useCart } from '../components/customer/cartContext.js'
-import { CANCEL_MINUTES, NO_RESPONSE_MINUTES, formatTime, getStallSchedule, orderErrorMessage, peso, placeOrder } from '../services/orderService.js'
+import { formatTime, getStallSchedule, orderErrorMessage, peso, placeOrder } from '../services/orderService.js'
 
 const STEP_MINUTES = 15
 
@@ -59,7 +59,6 @@ export default function Checkout() {
   const [pickupAt, setPickupAt] = useState('')
   const [error, setError] = useState('')
   const [placing, setPlacing] = useState(null) // the payment method being placed
-  const [confirming, setConfirming] = useState(null) // the payment method awaiting the cancel notice
 
   useEffect(() => {
     getStallSchedule(stallId)
@@ -86,17 +85,10 @@ export default function Checkout() {
   const hasQr = Boolean(schedule?.stall?.payment_qr_url)
   const closed = schedule && times.length === 0
 
-  // Shows the cancel-time notice first; the order is placed from there.
-  function pay(paymentMethod) {
+  async function pay(paymentMethod) {
     setError('')
     if (!diningPref) return setError('Choose dine-in or take-out first.')
     if (!chosenTime) return setError('This stall isn’t taking orders right now.')
-    setConfirming(paymentMethod)
-  }
-
-  async function confirmOrder() {
-    const paymentMethod = confirming
-    setConfirming(null)
     setPlacing(paymentMethod)
     try {
       const orderId = await placeOrder({ stallId, pickupAt: new Date(chosenTime), diningPref, paymentMethod, lines })
@@ -201,32 +193,7 @@ export default function Checkout() {
           </div>
         </div>
       </div>
-      {confirming && <CancelNotice onConfirm={confirmOrder} onBack={() => setConfirming(null)} />}
     </PlainPage>
-  )
-}
-
-// Shown before the order is placed, so customers know how long they can
-// still cancel.
-function CancelNotice({ onConfirm, onBack }) {
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
-      <div role="alertdialog" aria-modal="true" aria-labelledby="cancel-notice-title" aria-describedby="cancel-notice-body" className="w-full max-w-md rounded-2xl bg-lto-surface p-6 shadow-xl">
-        <h2 id="cancel-notice-title" className="text-2xl text-lto-primary-ink uppercase">Before you order</h2>
-        <p id="cancel-notice-body" className="mt-3 text-sm text-lto-black">
-          You can cancel this order within <strong>{CANCEL_MINUTES} minutes</strong> after placing it, as long as the stall hasn’t
-          accepted it yet. After that, you can only cancel if the stall still hasn’t accepted it after {NO_RESPONSE_MINUTES} minutes.
-        </p>
-        <div className="mt-6 flex gap-3">
-          <button type="button" onClick={onBack} className="h-12 flex-1 rounded-xl border-[1.5px] border-neutral-300 text-sm font-semibold text-lto-black">
-            Go back
-          </button>
-          <button type="button" onClick={onConfirm} autoFocus className="h-12 flex-[1.4] rounded-xl bg-lto-primary text-sm font-bold text-lto-on-primary">
-            Place order
-          </button>
-        </div>
-      </div>
-    </div>
   )
 }
 
