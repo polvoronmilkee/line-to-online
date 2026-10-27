@@ -120,6 +120,16 @@ export async function listMyOrders(userId) {
   return rows.map(toOrder)
 }
 
+// Customers can cancel only before the stall accepts the order: within
+// CANCEL_MINUTES of placing it, or again once NO_RESPONSE_MINUTES pass without
+// the stall accepting it. The database enforces the same limits.
+export const CANCEL_MINUTES = 2
+export const NO_RESPONSE_MINUTES = 10
+
+const minutesAfterPlacing = (order, minutes) => new Date(order.createdAt.getTime() + minutes * 60_000)
+export const cancelDeadline = (order) => minutesAfterPlacing(order, CANCEL_MINUTES)
+export const noResponseAt = (order) => minutesAfterPlacing(order, NO_RESPONSE_MINUTES)
+
 export async function cancelOrder(id) {
   check(await supabase.rpc('set_order_status', { p_order_id: id, p_status: 'cancelled' }))
 }

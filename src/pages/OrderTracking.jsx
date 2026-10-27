@@ -4,11 +4,15 @@ import { StarIcon } from '../components/customer/Icons.jsx'
 import PlainPage from '../components/customer/PlainPage.jsx'
 import { useSession } from '../hooks/useSession.js'
 import {
+  CANCEL_MINUTES,
+  NO_RESPONSE_MINUTES,
+  cancelDeadline,
   cancelOrder,
   checkProofPhoto,
   formatOrderNo,
   formatPickup,
   getOrder,
+  noResponseAt,
   orderErrorMessage,
   peso,
   submitPaymentProof,
@@ -133,7 +137,7 @@ export default function OrderTracking() {
           </section>
 
           {order.payment && !stopped && <PaymentSection order={order} userId={user.id} onChange={load} />}
-          {order.status === 'pending' && <CancelOrder orderId={order.id} onDone={load} />}
+          {order.status === 'pending' && <CancelOrder orderId={order.id} deadline={cancelDeadline(order)} reopensAt={noResponseAt(order)} onDone={load} />}
           {order.review && (
             <p className="mt-6 px-8 text-center text-sm text-neutral-600">
               You rated this order {order.review.rating}/5{order.review.comment && `: “${order.review.comment}”`}
@@ -335,9 +339,35 @@ function DownloadQrButton({ url, stallName }) {
   )
 }
 
-function CancelOrder({ orderId, onDone }) {
+const secondsUntil = (date, now) => Math.max(0, Math.ceil((date.getTime() - now) / 1000))
+const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+
+// While the stall hasn't accepted the order: cancelling is open for
+// CANCEL_MINUTES after placing it, with a countdown, then closed until
+// NO_RESPONSE_MINUTES have passed, when it opens again in case the stall
+// never saw the order.
+function CancelOrder({ orderId, deadline, reopensAt, onDone }) {
   const [confirming, setConfirming] = useState(false)
   const [error, setError] = useState('')
+  const [now, setNow] = useState(() => Date.now())
+  const secondsLeft = secondsUntil(deadline, now)
+  const secondsToReopen = secondsUntil(reopensAt, now)
+
+  useEffect(() => {
+    if (secondsToReopen === 0) return
+    const timer = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(timer)
+  }, [secondsToReopen])
+
+  if (secondsLeft === 0 && secondsToReopen > 0 && !error) {
+    return (
+      <p className="mt-6 px-8 text-center text-sm text-neutral-500">
+        The {CANCEL_MINUTES} minutes to cancel have passed. If the stall still hasn’t accepted your order in{' '}
+        {clock(secondsToReopen)}, you can cancel it then.
+      </p>
+    )
+  }
+  const stallSilent = secondsToReopen === 0
 
   async function handleCancel() {
     setError('')
@@ -352,6 +382,11 @@ function CancelOrder({ orderId, onDone }) {
 
   return (
     <div className="mt-6 px-8 text-center">
+      {stallSilent && !confirming && (
+        <p className="mb-2 text-sm text-neutral-600">
+          The stall hasn’t accepted your order after {NO_RESPONSE_MINUTES} minutes. You can cancel it now.
+        </p>
+      )}
       {confirming ? (
         <div className="rounded-2xl border border-red-200 bg-lto-surface p-4">
           <p className="font-semibold text-lto-black">Cancel this order?</p>
@@ -370,7 +405,7 @@ function CancelOrder({ orderId, onDone }) {
           onClick={() => setConfirming(true)}
           className="w-full rounded-2xl border-[1.5px] border-red-600 py-3.5 text-sm font-bold text-red-700 hover:bg-red-50"
         >
-          Cancel Order
+          {stallSilent ? 'Cancel Order' : `Cancel Order (${clock(secondsLeft)} left)`}
         </button>
       )}
       {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
